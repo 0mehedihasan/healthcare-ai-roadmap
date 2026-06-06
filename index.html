@@ -7,9 +7,6 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&family=DM+Mono:wght@400;500&family=Playfair+Display:wght@700;900&display=swap" rel="stylesheet">
 <style>
-/* ============================================================
-   CSS VARIABLES & RESET
-   ============================================================ */
 :root {
   --bg: #f5f4f0;
   --bg-card: #ffffff;
@@ -28,275 +25,115 @@
   --shadow-sm: 0 1px 4px rgba(0,0,0,0.07);
   --shadow-md: 0 4px 20px rgba(0,0,0,0.09);
   --shadow-lg: 0 8px 40px rgba(0,0,0,0.12);
-  --r-sm: 8px;
-  --r-md: 12px;
-  --r-lg: 16px;
-  --r-xl: 22px;
-  --sidebar-w: 248px;
-  --header-h: 68px;
+  --r-sm: 8px; --r-md: 12px; --r-lg: 16px; --r-xl: 22px;
+  --sidebar-w: 248px; --header-h: 68px;
   --font: 'DM Sans', -apple-system, sans-serif;
   --font-mono: 'DM Mono', monospace;
   --font-display: 'Playfair Display', Georgia, serif;
 }
 [data-theme="dark"] {
-  --bg: #0d1117;
-  --bg-card: #161b22;
-  --bg-sidebar: #080c12;
-  --bg-header: rgba(13,17,23,0.94);
-  --text: #e6edf3;
-  --text-2: #8b949e;
-  --text-3: #484f58;
-  --border: #21262d;
-  --border-2: #1a1f26;
-  --accent: #14b8a6;
-  --accent-h: #0d9488;
-  --accent-glow: rgba(20,184,166,0.12);
-  --sidebar-text: #8b949e;
-  --sidebar-text-2: #30363d;
-  --shadow-sm: 0 1px 4px rgba(0,0,0,0.3);
-  --shadow-md: 0 4px 20px rgba(0,0,0,0.4);
+  --bg: #0d1117; --bg-card: #161b22; --bg-sidebar: #080c12;
+  --bg-header: rgba(13,17,23,0.94); --text: #e6edf3;
+  --text-2: #8b949e; --text-3: #484f58; --border: #21262d; --border-2: #1a1f26;
+  --sidebar-text: #8b949e; --sidebar-text-2: #30363d;
+  --shadow-sm: 0 1px 4px rgba(0,0,0,0.3); --shadow-md: 0 4px 20px rgba(0,0,0,0.4);
   --shadow-lg: 0 8px 40px rgba(0,0,0,0.5);
+  --accent-glow: rgba(20,184,166,0.12);
 }
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth;font-size:15px}
 body{font-family:var(--font);background:var(--bg);color:var(--text);line-height:1.6;min-height:100vh;transition:background .3s,color .3s}
-
-/* ============================================================
-   LAYOUT
-   ============================================================ */
 .layout{display:flex;min-height:100vh}
 
-/* ============================================================
-   SIDEBAR
-   ============================================================ */
-.sidebar{
-  width:var(--sidebar-w);background:var(--bg-sidebar);
-  position:fixed;top:0;left:0;bottom:0;
-  display:flex;flex-direction:column;
-  z-index:100;overflow-y:auto;
-  transition:transform .3s cubic-bezier(.4,0,.2,1);
-}
-.sidebar-logo{
-  padding:22px 18px 16px;
-  border-bottom:1px solid rgba(255,255,255,0.05);
-}
-.sidebar-logo-mark{
-  display:flex;align-items:center;gap:10px;margin-bottom:6px;
-}
-.logo-icon{
-  width:32px;height:32px;border-radius:8px;
-  background:linear-gradient(135deg,var(--accent),#6366f1);
-  display:flex;align-items:center;justify-content:center;
-  font-size:16px;flex-shrink:0;
-}
-.sidebar-logo h2{
-  font-size:12px;font-weight:700;
-  color:var(--accent);letter-spacing:.1em;text-transform:uppercase;
-}
+/* SIDEBAR */
+.sidebar{width:var(--sidebar-w);background:var(--bg-sidebar);position:fixed;top:0;left:0;bottom:0;display:flex;flex-direction:column;z-index:100;overflow-y:auto;transition:transform .3s cubic-bezier(.4,0,.2,1)}
+.sidebar-logo{padding:22px 18px 16px;border-bottom:1px solid rgba(255,255,255,0.05)}
+.sidebar-logo-mark{display:flex;align-items:center;gap:10px;margin-bottom:6px}
+.logo-icon{width:32px;height:32px;border-radius:8px;background:linear-gradient(135deg,var(--accent),#6366f1);display:flex;align-items:center;justify-content:center;font-size:16px;flex-shrink:0}
+.sidebar-logo h2{font-size:12px;font-weight:700;color:var(--accent);letter-spacing:.1em;text-transform:uppercase}
 .sidebar-logo p{font-size:11px;color:var(--sidebar-text-2);margin-top:1px}
-
-.sidebar-section-label{
-  padding:14px 18px 6px;
-  font-size:10px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;
-  color:var(--sidebar-text-2);
-}
+.sidebar-section-label{padding:14px 18px 6px;font-size:10px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--sidebar-text-2)}
 .sidebar-nav{flex:1;padding:4px 0 8px}
-.nav-item{
-  display:flex;align-items:center;gap:10px;
-  padding:7px 18px;color:var(--sidebar-text);
-  font-size:12px;cursor:pointer;
-  border:none;background:none;width:100%;text-align:left;
-  transition:background .15s,color .15s;
-  text-decoration:none;border-left:2px solid transparent;
-}
+.nav-item{display:flex;align-items:center;gap:10px;padding:7px 18px;color:var(--sidebar-text);font-size:12px;cursor:pointer;border:none;background:none;width:100%;text-align:left;transition:background .15s,color .15s;text-decoration:none;border-left:2px solid transparent}
 .nav-item:hover{background:rgba(255,255,255,0.04);color:#fff}
 .nav-item.active{background:rgba(20,184,166,0.1);color:var(--accent);border-left-color:var(--accent)}
 .nav-dot{width:7px;height:7px;border-radius:50%;flex-shrink:0;opacity:.5;transition:opacity .2s}
 .nav-item.active .nav-dot,.nav-item.done .nav-dot{opacity:1}
-.nav-badge{
-  margin-left:auto;font-size:10px;font-family:var(--font-mono);
-  color:var(--sidebar-text-2);min-width:32px;text-align:right;
-}
+.nav-badge{margin-left:auto;font-size:10px;font-family:var(--font-mono);color:var(--sidebar-text-2);min-width:32px;text-align:right}
 .nav-item.active .nav-badge{color:var(--accent)}
-
-.sidebar-footer{
-  padding:12px 16px;border-top:1px solid rgba(255,255,255,0.05);
-  display:flex;gap:6px;flex-wrap:wrap;
-}
-.sidebar-footer button{
-  flex:1;font-size:10.5px;padding:6px 8px;
-  border-radius:var(--r-sm);border:1px solid rgba(255,255,255,0.08);
-  background:transparent;color:var(--sidebar-text-2);cursor:pointer;
-  transition:all .15s;font-family:var(--font);
-}
+.sidebar-footer{padding:12px 16px;border-top:1px solid rgba(255,255,255,0.05);display:flex;gap:6px;flex-wrap:wrap}
+.sidebar-footer button{flex:1;font-size:10.5px;padding:6px 8px;border-radius:var(--r-sm);border:1px solid rgba(255,255,255,0.08);background:transparent;color:var(--sidebar-text-2);cursor:pointer;transition:all .15s;font-family:var(--font)}
 .sidebar-footer button:hover{background:rgba(255,255,255,0.06);color:#fff}
 
-/* ============================================================
-   MAIN CONTENT
-   ============================================================ */
+/* MAIN */
 .main{margin-left:var(--sidebar-w);flex:1;display:flex;flex-direction:column;min-width:0}
 
-/* ============================================================
-   HEADER
-   ============================================================ */
-.header{
-  position:sticky;top:0;z-index:90;
-  background:var(--bg-header);backdrop-filter:blur(20px);
-  border-bottom:1px solid var(--border);
-  padding:0 24px;height:var(--header-h);
-  display:flex;align-items:center;gap:14px;
-  box-shadow:var(--shadow-sm);
-}
+/* HEADER */
+.header{position:sticky;top:0;z-index:90;background:var(--bg-header);backdrop-filter:blur(20px);border-bottom:1px solid var(--border);padding:0 24px;height:var(--header-h);display:flex;align-items:center;gap:14px;box-shadow:var(--shadow-sm)}
 .search-wrap{flex:1;max-width:440px;position:relative}
-.search-icon{
-  position:absolute;left:12px;top:50%;transform:translateY(-50%);
-  color:var(--text-3);font-size:14px;pointer-events:none;
-}
-#search-input{
-  width:100%;padding:8px 12px 8px 36px;
-  border:1.5px solid var(--border);border-radius:var(--r-md);
-  font-family:var(--font);font-size:13px;
-  background:var(--bg-card);color:var(--text);
-  outline:none;transition:border .15s,box-shadow .15s;
-}
+.search-icon{position:absolute;left:12px;top:50%;transform:translateY(-50%);color:var(--text-3);font-size:14px;pointer-events:none}
+#search-input{width:100%;padding:8px 12px 8px 36px;border:1.5px solid var(--border);border-radius:var(--r-md);font-family:var(--font);font-size:13px;background:var(--bg-card);color:var(--text);outline:none;transition:border .15s,box-shadow .15s}
 #search-input:focus{border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-glow)}
-.search-kbd{
-  position:absolute;right:10px;top:50%;transform:translateY(-50%);
-  font-size:10px;color:var(--text-3);background:var(--bg);
-  border:1px solid var(--border);border-radius:4px;padding:1px 5px;
-  font-family:var(--font-mono);pointer-events:none;
-}
+.search-kbd{position:absolute;right:10px;top:50%;transform:translateY(-50%);font-size:10px;color:var(--text-3);background:var(--bg);border:1px solid var(--border);border-radius:4px;padding:1px 5px;font-family:var(--font-mono);pointer-events:none}
 .header-actions{display:flex;align-items:center;gap:8px;margin-left:auto}
-.btn-icon{
-  width:34px;height:34px;display:flex;align-items:center;justify-content:center;
-  border-radius:var(--r-sm);border:1.5px solid var(--border);
-  background:var(--bg-card);color:var(--text-2);
-  cursor:pointer;font-size:14px;transition:all .15s;
-}
+.btn-icon{width:34px;height:34px;display:flex;align-items:center;justify-content:center;border-radius:var(--r-sm);border:1.5px solid var(--border);background:var(--bg-card);color:var(--text-2);cursor:pointer;font-size:14px;transition:all .15s}
 .btn-icon:hover{background:var(--bg);color:var(--text);border-color:var(--accent)}
-.btn-login{
-  padding:7px 16px;border-radius:var(--r-sm);
-  border:1.5px solid var(--accent);background:var(--accent);
-  color:#fff;font-size:13px;font-weight:600;cursor:pointer;
-  transition:all .15s;font-family:var(--font);
-}
+.btn-login{padding:7px 16px;border-radius:var(--r-sm);border:1.5px solid var(--accent);background:var(--accent);color:#fff;font-size:13px;font-weight:600;cursor:pointer;transition:all .15s;font-family:var(--font)}
 .btn-login:hover{background:var(--accent-h);border-color:var(--accent-h)}
 .auth-status{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--text-2)}
 .auth-dot{width:7px;height:7px;border-radius:50%;background:#22c55e}
-.btn-logout{
-  font-size:11.5px;padding:5px 10px;border-radius:var(--r-sm);
-  border:1.5px solid var(--border);background:transparent;
-  color:var(--text-2);cursor:pointer;font-family:var(--font);transition:all .15s;
-}
+.btn-logout{font-size:11.5px;padding:5px 10px;border-radius:var(--r-sm);border:1.5px solid var(--border);background:transparent;color:var(--text-2);cursor:pointer;font-family:var(--font);transition:all .15s}
 .btn-logout:hover{border-color:#ef4444;color:#ef4444}
 
-/* ============================================================
-   STATS BAR
-   ============================================================ */
-.stats-bar{
-  background:var(--bg-card);border-bottom:1px solid var(--border);
-  padding:16px 24px;
-  display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:10px;
-}
-.stat-card{
-  text-align:center;padding:12px;border-radius:var(--r-md);
-  background:var(--bg);border:1.5px solid var(--border-2);
-  transition:border-color .2s;
-}
+/* STATS BAR */
+.stats-bar{background:var(--bg-card);border-bottom:1px solid var(--border);padding:16px 24px;display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:10px}
+.stat-card{text-align:center;padding:12px;border-radius:var(--r-md);background:var(--bg);border:1.5px solid var(--border-2);transition:border-color .2s}
 .stat-card:hover{border-color:var(--accent)}
 .stat-val{font-size:24px;font-weight:700;color:var(--text);line-height:1;font-family:var(--font-display)}
 .stat-lbl{font-size:10.5px;color:var(--text-3);margin-top:4px;text-transform:uppercase;letter-spacing:.06em}
 .stat-card.hi .stat-val{color:var(--accent)}
 .stat-card.gr .stat-val{color:#22c55e}
 
-/* ============================================================
-   PROGRESS
-   ============================================================ */
-.overall-progress{
-  background:var(--bg-card);border-bottom:1px solid var(--border);
-  padding:10px 24px;display:flex;align-items:center;gap:14px;
-}
+/* PROGRESS */
+.overall-progress{background:var(--bg-card);border-bottom:1px solid var(--border);padding:10px 24px;display:flex;align-items:center;gap:14px}
 .prog-label{font-size:11.5px;color:var(--text-3);min-width:130px;font-family:var(--font-mono)}
 .prog-track{flex:1;height:5px;background:var(--border);border-radius:3px;overflow:hidden}
 .prog-fill{height:100%;border-radius:3px;background:linear-gradient(90deg,var(--accent),#6366f1);transition:width .5s ease}
 .prog-pct{font-size:13px;font-weight:700;color:var(--text);min-width:40px;text-align:right;font-family:var(--font-mono)}
 
-/* ============================================================
-   SYNC BAR
-   ============================================================ */
-.sync-bar{
-  padding:5px 24px;background:var(--bg);border-bottom:1px solid var(--border-2);
-  display:flex;align-items:center;gap:10px;font-size:11px;color:var(--text-3);
-}
-.sync-dot{width:6px;height:6px;border-radius:50%;background:#22c55e;transition:background .3s}
+/* SYNC BAR */
+.sync-bar{padding:5px 24px;background:var(--bg);border-bottom:1px solid var(--border-2);display:flex;align-items:center;gap:10px;font-size:11px;color:var(--text-3)}
+.sync-dot{width:6px;height:6px;border-radius:50%;background:#22c55e;transition:background .3s;flex-shrink:0}
 .sync-dot.syncing{background:#f59e0b;animation:pulse 1s infinite}
 .sync-dot.error{background:#ef4444}
 @keyframes pulse{0%,100%{opacity:1}50%{opacity:.3}}
+.sync-retry{margin-left:6px;font-size:10px;color:var(--accent);cursor:pointer;text-decoration:underline;text-underline-offset:2px}
 
-/* ============================================================
-   PAGE BODY
-   ============================================================ */
+/* PAGE BODY */
 .page-body{padding:20px 24px;display:flex;gap:20px;align-items:flex-start}
 
-/* ============================================================
-   FOCUS CARD
-   ============================================================ */
-.focus-card{
-  background:linear-gradient(135deg,#0d1117 0%,#161b22 100%);
-  border-radius:var(--r-xl);padding:20px 22px;margin-bottom:18px;
-  border:1px solid rgba(20,184,166,0.2);position:relative;overflow:hidden;
-}
-.focus-card::before{
-  content:'';position:absolute;top:-30px;right:-30px;
-  width:100px;height:100px;border-radius:50%;
-  background:rgba(20,184,166,0.07);
-}
-.focus-card::after{
-  content:'';position:absolute;bottom:-40px;left:30px;
-  width:80px;height:80px;border-radius:50%;
-  background:rgba(99,102,241,0.07);
-}
-.focus-eyebrow{
-  font-size:9.5px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;
-  color:var(--accent);margin-bottom:6px;
-}
+/* FOCUS CARD */
+.focus-card{background:linear-gradient(135deg,#0d1117 0%,#161b22 100%);border-radius:var(--r-xl);padding:20px 22px;margin-bottom:18px;border:1px solid rgba(20,184,166,0.2);position:relative;overflow:hidden}
+.focus-card::before{content:'';position:absolute;top:-30px;right:-30px;width:100px;height:100px;border-radius:50%;background:rgba(20,184,166,0.07)}
+.focus-card::after{content:'';position:absolute;bottom:-40px;left:30px;width:80px;height:80px;border-radius:50%;background:rgba(99,102,241,0.07)}
+.focus-eyebrow{font-size:9.5px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--accent);margin-bottom:6px}
 .focus-title{font-size:16px;font-weight:700;color:#fff;margin-bottom:3px;font-family:var(--font-display)}
 .focus-sub{font-size:12.5px;color:#4a5568}
 .focus-bar-track{margin-top:14px;height:3px;background:rgba(255,255,255,0.08);border-radius:2px}
 .focus-bar-fill{height:100%;border-radius:2px;background:var(--accent);transition:width .5s}
 .focus-stats{font-size:11px;color:#4a5568;margin-top:5px}
 
-/* ============================================================
-   LEVELS
-   ============================================================ */
+/* LEVELS */
 .levels-wrap{flex:1;min-width:0}
-
-.level-card{
-  background:var(--bg-card);border-radius:var(--r-lg);
-  border:1.5px solid var(--border);margin-bottom:10px;
-  overflow:hidden;box-shadow:var(--shadow-sm);
-  transition:box-shadow .2s,border-color .2s;
-}
+.level-card{background:var(--bg-card);border-radius:var(--r-lg);border:1.5px solid var(--border);margin-bottom:10px;overflow:hidden;box-shadow:var(--shadow-sm);transition:box-shadow .2s,border-color .2s}
 .level-card:hover{box-shadow:var(--shadow-md)}
 .level-card.completed{border-left:3px solid #22c55e}
 .level-card.in-progress{border-left:3px solid var(--accent)}
-
-.level-header{
-  display:flex;align-items:center;gap:14px;padding:14px 18px;
-  cursor:pointer;user-select:none;transition:background .15s;
-}
+.level-header{display:flex;align-items:center;gap:14px;padding:14px 18px;cursor:pointer;user-select:none;transition:background .15s}
 .level-header:hover{background:var(--bg)}
-.level-badge{
-  width:38px;height:38px;border-radius:50%;
-  display:flex;align-items:center;justify-content:center;
-  font-size:12px;font-weight:700;flex-shrink:0;
-  box-shadow:0 2px 8px rgba(0,0,0,0.12);
-}
+.level-badge{width:38px;height:38px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;flex-shrink:0;box-shadow:0 2px 8px rgba(0,0,0,0.12)}
 .level-meta{flex:1;min-width:0}
-.level-title-text{
-  font-size:14.5px;font-weight:600;color:var(--text);
-  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
-}
+.level-title-text{font-size:14.5px;font-weight:600;color:var(--text);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .level-goal{font-size:12px;color:var(--text-3);margin-top:2px}
 .level-right{display:flex;align-items:center;gap:10px;flex-shrink:0}
 .mini-prog{display:flex;align-items:center;gap:8px}
@@ -305,40 +142,19 @@ body{font-family:var(--font);background:var(--bg);color:var(--text);line-height:
 .mini-count{font-size:11px;color:var(--text-3);min-width:34px;text-align:right;font-family:var(--font-mono)}
 .chevron{color:var(--text-3);font-size:13px;transition:transform .2s}
 .chevron.open{transform:rotate(180deg)}
-
 .level-body{display:none;border-top:1px solid var(--border-2)}
 .level-body.open{display:block}
 
-/* ============================================================
-   SECTIONS & TASKS
-   ============================================================ */
+/* SECTIONS & TASKS */
 .section{padding:0 18px}
 .section+.section{border-top:1px solid var(--border-2)}
-.section-title{
-  font-size:10px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;
-  color:var(--text-3);padding:12px 0 7px;
-}
-.task-item{
-  display:flex;align-items:flex-start;gap:11px;
-  padding:9px 0;border-bottom:1px solid var(--border-2);
-  transition:background .1s;
-}
+.section-title{font-size:10px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--text-3);padding:12px 0 7px}
+.task-item{display:flex;align-items:flex-start;gap:11px;padding:9px 0;border-bottom:1px solid var(--border-2);transition:background .1s}
 .task-item:last-child{border-bottom:none}
-.task-item.hidden{display:none}
-
-.task-cb{
-  width:17px;height:17px;border-radius:4px;border:1.5px solid var(--border);
-  flex-shrink:0;margin-top:2px;cursor:pointer;
-  display:flex;align-items:center;justify-content:center;
-  transition:all .15s;background:var(--bg);
-}
+.task-cb{width:17px;height:17px;border-radius:4px;border:1.5px solid var(--border);flex-shrink:0;margin-top:2px;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:all .15s;background:var(--bg)}
 .task-cb.auth-req{cursor:not-allowed;opacity:.45}
 .task-cb.checked{background:var(--accent);border-color:var(--accent)}
-.task-cb.checked::after{
-  content:'';width:4px;height:8px;
-  border:2px solid #fff;border-top:none;border-left:none;
-  transform:rotate(45deg) translateY(-1px);display:block;
-}
+.task-cb.checked::after{content:'';width:4px;height:8px;border:2px solid #fff;border-top:none;border-left:none;transform:rotate(45deg) translateY(-1px);display:block}
 .task-info{flex:1;min-width:0}
 .task-title-text{font-size:13.5px;color:var(--text);line-height:1.5;font-weight:500;transition:color .15s}
 .task-title-text.done{text-decoration:line-through;color:var(--text-3)}
@@ -352,197 +168,83 @@ body{font-family:var(--font);background:var(--bg);color:var(--text);line-height:
 [data-theme=dark] .tag-tool{background:rgba(22,101,52,.18);color:#4ade80}
 [data-theme=dark] .tag-resource{background:rgba(30,64,175,.18);color:#60a5fa}
 
-/* ============================================================
-   DELIVERABLE & NOTES
-   ============================================================ */
-.deliverable{
-  margin:14px 0;padding:14px 16px;
-  background:linear-gradient(135deg,rgba(20,184,166,.07),rgba(99,102,241,.05));
-  border:1.5px solid rgba(20,184,166,.2);border-radius:var(--r-md);
-  display:flex;gap:12px;align-items:flex-start;
-}
+/* DELIVERABLE & NOTES */
+.deliverable{margin:14px 0;padding:14px 16px;background:linear-gradient(135deg,rgba(20,184,166,.07),rgba(99,102,241,.05));border:1.5px solid rgba(20,184,166,.2);border-radius:var(--r-md);display:flex;gap:12px;align-items:flex-start}
 .deliverable-icon{font-size:18px;flex-shrink:0;margin-top:1px}
 .deliverable-text{font-size:12.5px;color:var(--text);line-height:1.6}
 .deliverable-text strong{color:var(--accent);font-weight:600}
-
-.notes-section{
-  padding:14px 18px;border-top:1px solid var(--border-2);background:var(--bg);
-}
-.notes-lbl{
-  font-size:10px;font-weight:600;text-transform:uppercase;letter-spacing:.08em;
-  color:var(--text-3);margin-bottom:7px;
-}
-.notes-ta{
-  width:100%;min-height:64px;padding:9px 11px;
-  border:1.5px solid var(--border);border-radius:var(--r-sm);
-  font-family:var(--font);font-size:12.5px;color:var(--text);
-  background:var(--bg-card);resize:vertical;outline:none;transition:border .15s;
-}
+.notes-section{padding:14px 18px;border-top:1px solid var(--border-2);background:var(--bg)}
+.notes-lbl{font-size:10px;font-weight:600;text-transform:uppercase;letter-spacing:.08em;color:var(--text-3);margin-bottom:7px}
+.notes-ta{width:100%;min-height:64px;padding:9px 11px;border:1.5px solid var(--border);border-radius:var(--r-sm);font-family:var(--font);font-size:12.5px;color:var(--text);background:var(--bg-card);resize:vertical;outline:none;transition:border .15s}
 .notes-ta:focus{border-color:var(--accent)}
 .notes-ta:disabled{opacity:.45;cursor:not-allowed}
 .notes-status{font-size:10.5px;color:var(--text-3);margin-top:3px;text-align:right}
 
-/* ============================================================
-   RIGHT PANEL
-   ============================================================ */
-.right-panel{
-  width:252px;flex-shrink:0;
-  position:sticky;top:calc(var(--header-h) + 8px);
-}
-.panel-card{
-  background:var(--bg-card);border:1.5px solid var(--border);
-  border-radius:var(--r-lg);padding:14px 16px;margin-bottom:12px;
-  box-shadow:var(--shadow-sm);
-}
-.panel-title{
-  font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.1em;
-  color:var(--text-3);margin-bottom:12px;
-}
-
-/* Achievements */
+/* RIGHT PANEL */
+.right-panel{width:252px;flex-shrink:0;position:sticky;top:calc(var(--header-h) + 8px)}
+.panel-card{background:var(--bg-card);border:1.5px solid var(--border);border-radius:var(--r-lg);padding:14px 16px;margin-bottom:12px;box-shadow:var(--shadow-sm)}
+.panel-title{font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.1em;color:var(--text-3);margin-bottom:12px}
 .badge-grid{display:grid;grid-template-columns:1fr 1fr;gap:7px}
-.achieve-badge{
-  padding:9px;border-radius:var(--r-md);border:1.5px solid var(--border);
-  background:var(--bg);text-align:center;opacity:.3;transition:all .2s;
-}
+.achieve-badge{padding:9px;border-radius:var(--r-md);border:1.5px solid var(--border);background:var(--bg);text-align:center;opacity:.3;transition:all .2s}
 .achieve-badge.earned{opacity:1;border-color:var(--accent);background:rgba(20,184,166,.07)}
 .badge-icon{font-size:20px}
 .badge-name{font-size:9.5px;color:var(--text-3);margin-top:3px}
-
-/* Milestone */
 .milestone-list{display:flex;flex-direction:column;gap:8px}
 .milestone-item{display:flex;align-items:flex-start;gap:9px;font-size:12px}
-.milestone-dot{
-  width:9px;height:9px;border-radius:50%;border:2px solid var(--border);
-  flex-shrink:0;margin-top:4px;transition:all .2s;
-}
+.milestone-dot{width:9px;height:9px;border-radius:50%;border:2px solid var(--border);flex-shrink:0;margin-top:4px;transition:all .2s}
 .milestone-dot.done{background:var(--accent);border-color:var(--accent)}
 .milestone-text{color:var(--text-2);line-height:1.4}
 .milestone-year{font-size:10px;color:var(--text-3)}
-
-/* Resources */
 .resource-list{display:flex;flex-direction:column;gap:5px}
-.resource-link{
-  display:flex;align-items:center;gap:8px;padding:7px 10px;
-  border-radius:var(--r-sm);background:var(--bg);color:var(--text-2);
-  font-size:12px;text-decoration:none;transition:all .15s;
-  border:1.5px solid transparent;
-}
+.resource-link{display:flex;align-items:center;gap:8px;padding:7px 10px;border-radius:var(--r-sm);background:var(--bg);color:var(--text-2);font-size:12px;text-decoration:none;transition:all .15s;border:1.5px solid transparent}
 .resource-link:hover{background:var(--bg-card);color:var(--accent);border-color:rgba(20,184,166,.2)}
 
-/* ============================================================
-   MODALS
-   ============================================================ */
-.modal-overlay{
-  position:fixed;inset:0;background:rgba(0,0,0,.55);
-  backdrop-filter:blur(6px);z-index:1000;
-  display:flex;align-items:center;justify-content:center;padding:20px;
-  opacity:0;pointer-events:none;transition:opacity .2s;
-}
+/* MODALS */
+.modal-overlay{position:fixed;inset:0;background:rgba(0,0,0,.55);backdrop-filter:blur(6px);z-index:1000;display:flex;align-items:center;justify-content:center;padding:20px;opacity:0;pointer-events:none;transition:opacity .2s}
 .modal-overlay.open{opacity:1;pointer-events:all}
-.modal{
-  background:var(--bg-card);border-radius:var(--r-xl);padding:30px;
-  width:100%;max-width:400px;box-shadow:var(--shadow-lg);
-  transform:translateY(16px) scale(.98);transition:transform .2s;
-}
+.modal{background:var(--bg-card);border-radius:var(--r-xl);padding:30px;width:100%;max-width:400px;box-shadow:var(--shadow-lg);transform:translateY(16px) scale(.98);transition:transform .2s}
 .modal-overlay.open .modal{transform:translateY(0) scale(1)}
 .modal h2{font-size:20px;font-weight:700;color:var(--text);margin-bottom:5px;font-family:var(--font-display)}
 .modal p{font-size:13px;color:var(--text-2);margin-bottom:20px}
 .form-group{margin-bottom:14px}
-.form-label{
-  display:block;font-size:11px;font-weight:600;color:var(--text-2);
-  margin-bottom:5px;text-transform:uppercase;letter-spacing:.06em;
-}
-.form-input{
-  width:100%;padding:10px 13px;border:1.5px solid var(--border);
-  border-radius:var(--r-md);font-family:var(--font);font-size:14px;
-  color:var(--text);background:var(--bg);outline:none;transition:border .15s;
-}
+.form-label{display:block;font-size:11px;font-weight:600;color:var(--text-2);margin-bottom:5px;text-transform:uppercase;letter-spacing:.06em}
+.form-input{width:100%;padding:10px 13px;border:1.5px solid var(--border);border-radius:var(--r-md);font-family:var(--font);font-size:14px;color:var(--text);background:var(--bg);outline:none;transition:border .15s}
 .form-input:focus{border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-glow)}
 .form-error{font-size:12px;color:#ef4444;margin-top:7px;display:none}
 .form-error.show{display:block}
-.btn-primary{
-  width:100%;padding:11px;background:var(--accent);color:#fff;
-  font-size:14px;font-weight:600;border:none;border-radius:var(--r-md);
-  cursor:pointer;transition:all .15s;font-family:var(--font);
-}
+.btn-primary{width:100%;padding:11px;background:var(--accent);color:#fff;font-size:14px;font-weight:600;border:none;border-radius:var(--r-md);cursor:pointer;transition:all .15s;font-family:var(--font)}
 .btn-primary:hover{background:var(--accent-h)}
 .btn-primary:disabled{opacity:.5;cursor:not-allowed}
-.btn-secondary{
-  width:100%;padding:10px;background:transparent;color:var(--text-2);
-  font-size:13px;border:1.5px solid var(--border);border-radius:var(--r-md);
-  cursor:pointer;margin-top:7px;transition:all .15s;font-family:var(--font);
-}
+.btn-secondary{width:100%;padding:10px;background:transparent;color:var(--text-2);font-size:13px;border:1.5px solid var(--border);border-radius:var(--r-md);cursor:pointer;margin-top:7px;transition:all .15s;font-family:var(--font)}
 .btn-secondary:hover{background:var(--bg)}
 
-/* Setup modal */
-.setup-modal{max-width:500px}
-.setup-step{
-  background:var(--bg);border-radius:var(--r-md);padding:11px 13px;
-  margin-bottom:8px;border-left:3px solid var(--accent);
-}
-.setup-step h4{font-size:13px;font-weight:600;color:var(--text);margin-bottom:3px}
-.setup-step p{font-size:11.5px;color:var(--text-2);margin-bottom:0}
-.setup-step code{
-  font-family:var(--font-mono);font-size:10.5px;
-  background:rgba(0,0,0,.08);padding:1px 5px;border-radius:3px;
-}
-[data-theme=dark] .setup-step code{background:rgba(255,255,255,.08)}
+/* LOADING OVERLAY */
+.loading-overlay{position:fixed;inset:0;background:var(--bg);z-index:999;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;transition:opacity .4s}
+.loading-overlay.hidden{opacity:0;pointer-events:none}
+.loading-spinner{width:36px;height:36px;border:3px solid var(--border);border-top-color:var(--accent);border-radius:50%;animation:spin .7s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.loading-text{font-size:13px;color:var(--text-3);font-family:var(--font-mono)}
 
-/* ============================================================
-   TOAST
-   ============================================================ */
-.toast-container{
-  position:fixed;bottom:22px;right:22px;z-index:2000;
-  display:flex;flex-direction:column;gap:7px;
-}
-.toast{
-  background:var(--bg-card);border:1.5px solid var(--border);
-  border-radius:var(--r-md);padding:11px 15px;font-size:13px;color:var(--text);
-  box-shadow:var(--shadow-lg);display:flex;align-items:center;gap:9px;
-  animation:slideIn .3s ease,fadeOut .3s ease 3.7s forwards;max-width:300px;
-}
+/* TOAST */
+.toast-container{position:fixed;bottom:22px;right:22px;z-index:2000;display:flex;flex-direction:column;gap:7px}
+.toast{background:var(--bg-card);border:1.5px solid var(--border);border-radius:var(--r-md);padding:11px 15px;font-size:13px;color:var(--text);box-shadow:var(--shadow-lg);display:flex;align-items:center;gap:9px;animation:slideIn .3s ease,fadeOut .3s ease 3.7s forwards;max-width:300px}
 .toast.success{border-left:3px solid #22c55e}
 .toast.error{border-left:3px solid #ef4444}
 .toast.info{border-left:3px solid var(--accent)}
 @keyframes slideIn{from{opacity:0;transform:translateX(16px)}to{opacity:1;transform:translateX(0)}}
 @keyframes fadeOut{from{opacity:1}to{opacity:0;pointer-events:none}}
-
-/* ============================================================
-   SEARCH HIGHLIGHT
-   ============================================================ */
 mark.hl{background:rgba(20,184,166,.25);border-radius:2px;color:inherit}
-
-/* ============================================================
-   NO RESULTS
-   ============================================================ */
 .no-results{text-align:center;padding:40px 20px;color:var(--text-3);font-size:14px}
 .no-results span{font-size:32px;display:block;margin-bottom:10px}
-
-/* ============================================================
-   MOBILE
-   ============================================================ */
-.mobile-toggle{
-  display:none;position:fixed;bottom:20px;left:20px;z-index:200;
-  width:44px;height:44px;border-radius:50%;background:var(--accent);
-  color:#fff;border:none;cursor:pointer;font-size:18px;box-shadow:var(--shadow-md);
-  align-items:center;justify-content:center;
-}
-.sidebar-overlay{
-  display:none;position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:99;
-}
+.mobile-toggle{display:none;position:fixed;bottom:20px;left:20px;z-index:200;width:44px;height:44px;border-radius:50%;background:var(--accent);color:#fff;border:none;cursor:pointer;font-size:18px;box-shadow:var(--shadow-md);align-items:center;justify-content:center}
+.sidebar-overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:99}
 @media(max-width:1100px){.right-panel{display:none}}
 @media(max-width:768px){
-  .sidebar{transform:translateX(-100%)}
-  .sidebar.open{transform:translateX(0)}
-  .main{margin-left:0}
-  .mobile-toggle{display:flex}
+  .sidebar{transform:translateX(-100%)}.sidebar.open{transform:translateX(0)}
+  .main{margin-left:0}.mobile-toggle{display:flex}
   .sidebar-overlay{display:block;opacity:0;pointer-events:none;transition:opacity .3s}
   .sidebar-overlay.open{opacity:1;pointer-events:all}
-  .page-body{padding:14px}
-  .stats-bar,.overall-progress{padding:12px 14px}
-  .header{padding:0 14px}
-  .search-kbd{display:none}
+  .page-body{padding:14px}.stats-bar,.overall-progress{padding:12px 14px}.header{padding:0 14px}.search-kbd{display:none}
 }
 ::-webkit-scrollbar{width:5px;height:5px}
 ::-webkit-scrollbar-track{background:transparent}
@@ -552,16 +254,18 @@ mark.hl{background:rgba(20,184,166,.25);border-radius:2px;color:inherit}
 </head>
 <body>
 
+<!-- LOADING OVERLAY -->
+<div class="loading-overlay" id="loading-overlay">
+  <div class="loading-spinner"></div>
+  <div class="loading-text">Loading progress from Sheets…</div>
+</div>
+
 <div class="layout">
-  <!-- SIDEBAR -->
   <aside class="sidebar" id="main-sidebar">
     <div class="sidebar-logo">
       <div class="sidebar-logo-mark">
         <div class="logo-icon">🧠</div>
-        <div>
-          <h2>Healthcare AI</h2>
-          <p>Research Roadmap</p>
-        </div>
+        <div><h2>Healthcare AI</h2><p>Research Roadmap</p></div>
       </div>
     </div>
     <div class="sidebar-section-label">Levels</div>
@@ -570,13 +274,10 @@ mark.hl{background:rgba(20,184,166,.25);border-radius:2px;color:inherit}
       <button onclick="exportProgress()">⬇ Export</button>
       <button onclick="importProgress()">⬆ Import</button>
       <button onclick="resetProgress()">↺ Reset</button>
-      <button onclick="showSetupModal()">⚙ Sheets</button>
     </div>
   </aside>
 
-  <!-- MAIN -->
   <div class="main">
-    <!-- HEADER -->
     <header class="header">
       <div class="search-wrap">
         <span class="search-icon">🔍</span>
@@ -589,65 +290,38 @@ mark.hl{background:rgba(20,184,166,.25);border-radius:2px;color:inherit}
       </div>
     </header>
 
-    <!-- STATS BAR -->
     <div class="stats-bar">
-      <div class="stat-card hi">
-        <div class="stat-val" id="stat-done">0</div>
-        <div class="stat-lbl">Completed</div>
-      </div>
-      <div class="stat-card">
-        <div class="stat-val" id="stat-total">0</div>
-        <div class="stat-lbl">Total Tasks</div>
-      </div>
-      <div class="stat-card">
-        <div class="stat-val" id="stat-pct">0%</div>
-        <div class="stat-lbl">Progress</div>
-      </div>
-      <div class="stat-card gr">
-        <div class="stat-val" id="stat-levels">0/13</div>
-        <div class="stat-lbl">Levels Done</div>
-      </div>
-      <div class="stat-card">
-        <div class="stat-val" id="stat-remaining">0</div>
-        <div class="stat-lbl">Remaining</div>
-      </div>
+      <div class="stat-card hi"><div class="stat-val" id="stat-done">0</div><div class="stat-lbl">Completed</div></div>
+      <div class="stat-card"><div class="stat-val" id="stat-total">0</div><div class="stat-lbl">Total Tasks</div></div>
+      <div class="stat-card"><div class="stat-val" id="stat-pct">0%</div><div class="stat-lbl">Progress</div></div>
+      <div class="stat-card gr"><div class="stat-val" id="stat-levels">0/13</div><div class="stat-lbl">Levels Done</div></div>
+      <div class="stat-card"><div class="stat-val" id="stat-remaining">0</div><div class="stat-lbl">Remaining</div></div>
     </div>
 
-    <!-- OVERALL PROGRESS -->
     <div class="overall-progress">
       <span class="prog-label">Overall Roadmap</span>
-      <div class="prog-track">
-        <div class="prog-fill" id="overall-fill" style="width:0%"></div>
-      </div>
+      <div class="prog-track"><div class="prog-fill" id="overall-fill" style="width:0%"></div></div>
       <span class="prog-pct" id="overall-pct">0%</span>
     </div>
 
-    <!-- SYNC BAR -->
     <div class="sync-bar">
       <div class="sync-dot" id="sync-dot"></div>
-      <span id="sync-text">Local mode</span>
+      <span id="sync-text">Connecting…</span>
       <span style="margin-left:auto;font-size:10px;opacity:.6">Healthcare AI Research Roadmap · Mehedi Hassan</span>
     </div>
 
-    <!-- PAGE BODY -->
     <div class="page-body">
       <div class="levels-wrap">
-        <!-- FOCUS CARD -->
         <div class="focus-card">
           <div class="focus-eyebrow" id="focus-label">Current Focus</div>
           <div class="focus-title" id="focus-title">Loading…</div>
           <div class="focus-sub" id="focus-goal"></div>
-          <div class="focus-bar-track">
-            <div class="focus-bar-fill" id="focus-fill" style="width:0%"></div>
-          </div>
+          <div class="focus-bar-track"><div class="focus-bar-fill" id="focus-fill" style="width:0%"></div></div>
           <div class="focus-stats" id="focus-pct"></div>
         </div>
-
-        <!-- LEVELS -->
         <div id="levels-container"></div>
       </div>
 
-      <!-- RIGHT PANEL -->
       <div class="right-panel">
         <div class="panel-card">
           <div class="panel-title">🏅 Achievements</div>
@@ -656,26 +330,11 @@ mark.hl{background:rgba(20,184,166,.25);border-radius:2px;color:inherit}
         <div class="panel-card">
           <div class="panel-title">🎯 Milestones</div>
           <div class="milestone-list">
-            <div class="milestone-item">
-              <div class="milestone-dot" id="ms-0"></div>
-              <div><div class="milestone-text">Master research foundations</div><div class="milestone-year">Level 0–2 done</div></div>
-            </div>
-            <div class="milestone-item">
-              <div class="milestone-dot" id="ms-1"></div>
-              <div><div class="milestone-text">Medical imaging proficiency</div><div class="milestone-year">Level 3–5 done</div></div>
-            </div>
-            <div class="milestone-item">
-              <div class="milestone-dot" id="ms-2"></div>
-              <div><div class="milestone-text">Advanced AI techniques</div><div class="milestone-year">Level 6–9 done</div></div>
-            </div>
-            <div class="milestone-item">
-              <div class="milestone-dot" id="ms-3"></div>
-              <div><div class="milestone-text">Multimodal & frontier AI</div><div class="milestone-year">Level 10–11 done</div></div>
-            </div>
-            <div class="milestone-item">
-              <div class="milestone-dot" id="ms-4"></div>
-              <div><div class="milestone-text">PhD-ready researcher</div><div class="milestone-year">All levels done</div></div>
-            </div>
+            <div class="milestone-item"><div class="milestone-dot" id="ms-0"></div><div><div class="milestone-text">Master research foundations</div><div class="milestone-year">Level 0–2 done</div></div></div>
+            <div class="milestone-item"><div class="milestone-dot" id="ms-1"></div><div><div class="milestone-text">Medical imaging proficiency</div><div class="milestone-year">Level 3–5 done</div></div></div>
+            <div class="milestone-item"><div class="milestone-dot" id="ms-2"></div><div><div class="milestone-text">Advanced AI techniques</div><div class="milestone-year">Level 6–9 done</div></div></div>
+            <div class="milestone-item"><div class="milestone-dot" id="ms-3"></div><div><div class="milestone-text">Multimodal & frontier AI</div><div class="milestone-year">Level 10–11 done</div></div></div>
+            <div class="milestone-item"><div class="milestone-dot" id="ms-4"></div><div><div class="milestone-text">PhD-ready researcher</div><div class="milestone-year">All levels done</div></div></div>
           </div>
         </div>
         <div class="panel-card">
@@ -695,11 +354,8 @@ mark.hl{background:rgba(20,184,166,.25);border-radius:2px;color:inherit}
   </div>
 </div>
 
-<!-- MOBILE TOGGLE -->
 <button class="mobile-toggle" onclick="toggleSidebar()">☰</button>
 <div class="sidebar-overlay" id="sidebar-overlay" onclick="closeSidebar()"></div>
-
-<!-- TOAST CONTAINER -->
 <div class="toast-container" id="toast-container"></div>
 
 <!-- LOGIN MODAL -->
@@ -721,66 +377,35 @@ mark.hl{background:rgba(20,184,166,.25);border-radius:2px;color:inherit}
   </div>
 </div>
 
-<!-- SETUP MODAL -->
-<div class="modal-overlay" id="setup-modal">
-  <div class="modal setup-modal">
-    <h2>Google Sheets Sync</h2>
-    <p>Connect your progress to Google Sheets for persistent storage across devices.</p>
-    <div class="setup-step">
-      <h4>Step 1: Create a Google Sheet</h4>
-      <p>Go to sheets.google.com and create a new spreadsheet.</p>
-    </div>
-    <div class="setup-step">
-      <h4>Step 2: Open Apps Script</h4>
-      <p>Extensions → Apps Script. Paste the <code>apps-script.js</code> code.</p>
-    </div>
-    <div class="setup-step">
-      <h4>Step 3: Deploy as Web App</h4>
-      <p>Deploy → New deployment → Web App → Execute as: Me → Anyone can access → Deploy.</p>
-    </div>
-    <div class="setup-step">
-      <h4>Step 4: Paste the Web App URL</h4>
-      <p>Copy the deployment URL and paste it below.</p>
-    </div>
-    <div class="form-group" style="margin-top:14px">
-      <label class="form-label">Google Apps Script URL</label>
-      <input class="form-input" type="url" id="gas-url-input" placeholder="https://script.google.com/macros/s/...">
-    </div>
-    <button class="btn-primary" onclick="saveGasUrl()">Connect & Sync</button>
-    <button class="btn-secondary" onclick="hideSetupModal()">Cancel</button>
-  </div>
-</div>
-
 <script>
 "use strict";
-// ============================================================
-// CREDENTIALS
-// ============================================================
-const VALID_USERNAME = "0mehedihasan";
-// SHA-256 of "research2026!"
-const PASSWORD_HASH = "4f7884c51d13e5f9fa01064085cb63ca1c16cfc92f72daef8c6a93d0ddc6a16c";
 
 // ============================================================
-// CONFIG
+// HARDCODED CONFIG — no setup modal needed
 // ============================================================
+const GAS_URL = "https://script.google.com/macros/s/AKfycbxOMdJzYSKIzgjKVcbxjAywxkQxdQqdAxi6d5vnmSYK1wX7VBF-kyHygPhEqOblyDJ9jA/exec";
+
+const VALID_USERNAME = "0mehedihasan";
+const PASSWORD_HASH  = "4f7884c51d13e5f9fa01064085cb63ca1c16cfc92f72daef8c6a93d0ddc6a16c";
+
 const CONFIG = {
-  SESSION_KEY: "hcar_session_v2",
-  THEME_KEY: "hcar_theme_v2",
-  SYNC_DEBOUNCE: 1600,
+  SESSION_KEY:    "hcar_session_v3",
+  THEME_KEY:      "hcar_theme_v2",
+  SYNC_DEBOUNCE:  1200,   // ms after last change before saving
 };
 
 // ============================================================
-// STATE
+// STATE — single source of truth, always mirrors Sheets
 // ============================================================
 const STATE = {
   isAuthenticated: false,
-  completedTasks: {},
-  notes: {},
-  gasUrl: "",
-  syncStatus: "idle",
-  lastSynced: null,
-  searchQuery: "",
-  theme: "light",
+  completedTasks:  {},
+  notes:           {},
+  syncStatus:      "idle",
+  lastSynced:      null,
+  searchQuery:     "",
+  theme:           "light",
+  pendingSave:     false,
 };
 
 // ============================================================
@@ -1194,88 +819,99 @@ async function attemptLogin(user, pass) {
 function logout() { setAuth(false); showToast("Logged out","info"); renderAll(); }
 
 // ============================================================
-// GOOGLE SHEETS SYNC
+// SYNC — always direct to Google Sheets, no localStorage
 // ============================================================
 let syncTimer = null;
-function getGasUrl() { return localStorage.getItem("hcar_gas_url") || ""; }
-function setGasUrl(url) { localStorage.setItem("hcar_gas_url", url); }
+let saveInFlight = false;
+let pendingSaveAfterInflight = false;
 
 function setSyncStatus(status, msg) {
   STATE.syncStatus = status;
   const dot = document.getElementById("sync-dot");
   const txt = document.getElementById("sync-text");
-  if (!dot||!txt) return;
-  dot.className = "sync-dot" + (status==="syncing"?" syncing":status==="error"?" error":"");
-  if (status==="success") {
+  if (!dot || !txt) return;
+  dot.className = "sync-dot" + (status==="syncing"?" syncing": status==="error"?" error":"");
+
+  if (status === "success") {
     STATE.lastSynced = new Date();
-    txt.textContent = "Synced " + fmtTimeAgo(STATE.lastSynced);
-  } else if (status==="syncing") {
-    txt.textContent = "Syncing…";
-  } else if (status==="error") {
-    txt.textContent = msg || "Sync error";
+    txt.innerHTML = "Synced " + fmtTimeAgo(STATE.lastSynced);
+  } else if (status === "syncing") {
+    txt.textContent = "Saving to Sheets…";
+  } else if (status === "error") {
+    txt.innerHTML = (msg || "Sync error") + ' <span class="sync-retry" onclick="retrySave()">Retry</span>';
   } else {
-    txt.textContent = getGasUrl() ? "Connected to Google Sheets" : "Local mode (no Google Sheets configured)";
+    txt.textContent = "Connected to Google Sheets";
   }
 }
 
 async function loadFromSheets() {
-  const url = getGasUrl();
-  if (!url) return;
   setSyncStatus("syncing");
+  document.getElementById("loading-overlay").classList.remove("hidden");
   try {
-    const res = await fetch(url + "?action=load");
+    const res  = await fetch(GAS_URL + "?action=load");
     const data = await res.json();
     if (data.success && data.data) {
       STATE.completedTasks = data.data.completedTasks || {};
-      STATE.notes = data.data.notes || {};
+      STATE.notes          = data.data.notes          || {};
       if (data.data.lastUpdated) STATE.lastSynced = new Date(data.data.lastUpdated);
       setSyncStatus("success");
       renderAll();
-      showToast("Progress loaded from Google Sheets","success");
-    } else { setSyncStatus("error","Load failed"); }
-  } catch(e) { setSyncStatus("error","Connection error"); }
+    } else {
+      setSyncStatus("error", "Load failed");
+      showToast("Could not load from Sheets: " + (data.error||"unknown"), "error");
+    }
+  } catch(e) {
+    setSyncStatus("error", "Network error");
+    showToast("Network error — check connection", "error");
+  } finally {
+    const overlay = document.getElementById("loading-overlay");
+    overlay.classList.add("hidden");
+    setTimeout(() => overlay.style.display = "none", 450);
+  }
 }
 
 async function saveToSheets() {
-  const url = getGasUrl();
-  if (!url) {
-    localStorage.setItem("hcar_progress", JSON.stringify({
-      completedTasks: STATE.completedTasks, notes: STATE.notes,
-      lastUpdated: new Date().toISOString()
-    }));
-    setSyncStatus("success"); return;
-  }
+  // If a save is already in-flight, queue one more after it finishes
+  if (saveInFlight) { pendingSaveAfterInflight = true; return; }
+  saveInFlight = true;
   setSyncStatus("syncing");
   try {
-    const res = await fetch(url, {
-      method:"POST", headers:{"Content-Type":"application/json"},
-      body: JSON.stringify({ action:"save", completedTasks:STATE.completedTasks, notes:STATE.notes, meta:{lastUpdated:new Date().toISOString()} })
+    const res  = await fetch(GAS_URL, {
+      method:  "POST",
+      headers: { "Content-Type": "application/json" },
+      body:    JSON.stringify({
+        action:         "save",
+        completedTasks: STATE.completedTasks,
+        notes:          STATE.notes,
+        meta:           { lastUpdated: new Date().toISOString() }
+      })
     });
     const data = await res.json();
-    data.success ? setSyncStatus("success") : setSyncStatus("error","Save failed");
+    if (data.success) {
+      setSyncStatus("success");
+    } else {
+      setSyncStatus("error", "Save failed");
+      showToast("Save failed — " + (data.error||"unknown"), "error");
+    }
   } catch(e) {
-    localStorage.setItem("hcar_progress", JSON.stringify({
-      completedTasks:STATE.completedTasks, notes:STATE.notes,
-      lastUpdated: new Date().toISOString()
-    }));
-    setSyncStatus("error","Saved locally (offline)");
+    setSyncStatus("error", "Network error");
+    showToast("Save failed — check connection", "error");
+  } finally {
+    saveInFlight = false;
+    // If a change happened while we were saving, save again immediately
+    if (pendingSaveAfterInflight) {
+      pendingSaveAfterInflight = false;
+      await saveToSheets();
+    }
   }
 }
 
+function retrySave() { saveToSheets(); }
+
+// Debounce: wait for user to stop clicking before saving
 function debounceSave() {
   clearTimeout(syncTimer);
   syncTimer = setTimeout(() => saveToSheets(), CONFIG.SYNC_DEBOUNCE);
-}
-
-function loadLocalProgress() {
-  const saved = localStorage.getItem("hcar_progress");
-  if (saved) {
-    try {
-      const d = JSON.parse(saved);
-      STATE.completedTasks = d.completedTasks || {};
-      STATE.notes = d.notes || {};
-    } catch(e) {}
-  }
 }
 
 // ============================================================
@@ -1284,26 +920,26 @@ function loadLocalProgress() {
 function taskKey(lvlId, si, ti) { return `${lvlId}-${si}-${ti}`; }
 
 function countLevel(lvl) {
-  let total=0,done=0;
+  let total=0, done=0;
   lvl.sections.forEach((sec,si) => {
     sec.tasks.forEach((_,ti) => {
       total++;
       if (STATE.completedTasks[taskKey(lvl.id,si,ti)]) done++;
     });
   });
-  return {total,done};
+  return {total, done};
 }
 
 function countAll() {
-  let total=0,done=0;
+  let total=0, done=0;
   LEVELS.forEach(l => { const c=countLevel(l); total+=c.total; done+=c.done; });
-  return {total,done};
+  return {total, done};
 }
 
 function activeFocus() {
   for (const l of LEVELS) {
     const {total,done} = countLevel(l);
-    if (done<total) return l;
+    if (done < total) return l;
   }
   return LEVELS[LEVELS.length-1];
 }
@@ -1311,8 +947,8 @@ function activeFocus() {
 function fmtTimeAgo(d) {
   if (!d) return "never";
   const s = Math.floor((Date.now()-d)/1000);
-  if (s<60) return "just now";
-  if (s<3600) return Math.floor(s/60)+"m ago";
+  if (s < 60)   return "just now";
+  if (s < 3600) return Math.floor(s/60)+"m ago";
   return Math.floor(s/3600)+"h ago";
 }
 
@@ -1320,11 +956,10 @@ function esc(s) {
   return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
 }
 function escRe(s) { return s.replace(/[.*+?^${}()|[\]\\]/g,"\\$&"); }
-
 function hl(text, q) {
   if (!q) return esc(text);
   const e = esc(text);
-  return e.replace(new RegExp("("+escRe(esc(q))+")","gi"), '<mark class="hl">$1</mark>');
+  return e.replace(new RegExp("("+escRe(esc(q))+")","gi"),'<mark class="hl">$1</mark>');
 }
 
 // ============================================================
@@ -1340,23 +975,22 @@ function renderAll() {
 
 function renderStats() {
   const {total,done} = countAll();
-  const pct = total>0 ? Math.round(done/total*100) : 0;
+  const pct      = total>0 ? Math.round(done/total*100) : 0;
   const lvlsDone = LEVELS.filter(l => { const c=countLevel(l); return c.done===c.total; }).length;
 
-  document.getElementById("stat-done").textContent = done;
-  document.getElementById("stat-total").textContent = total;
-  document.getElementById("stat-pct").textContent = pct+"%";
-  document.getElementById("stat-levels").textContent = lvlsDone+"/"+LEVELS.length;
+  document.getElementById("stat-done").textContent      = done;
+  document.getElementById("stat-total").textContent     = total;
+  document.getElementById("stat-pct").textContent       = pct+"%";
+  document.getElementById("stat-levels").textContent    = lvlsDone+"/"+LEVELS.length;
   document.getElementById("stat-remaining").textContent = total-done;
-  document.getElementById("overall-fill").style.width = pct+"%";
-  document.getElementById("overall-pct").textContent = pct+"%";
+  document.getElementById("overall-fill").style.width   = pct+"%";
+  document.getElementById("overall-pct").textContent    = pct+"%";
 
-  // milestones
-  const lvl2done = LEVELS.slice(0,3).every(l=>{const c=countLevel(l);return c.done===c.total;});
-  const lvl5done = LEVELS.slice(3,6).every(l=>{const c=countLevel(l);return c.done===c.total;});
-  const lvl9done = LEVELS.slice(6,10).every(l=>{const c=countLevel(l);return c.done===c.total;});
+  const lvl2done  = LEVELS.slice(0,3).every(l=>{const c=countLevel(l);return c.done===c.total;});
+  const lvl5done  = LEVELS.slice(3,6).every(l=>{const c=countLevel(l);return c.done===c.total;});
+  const lvl9done  = LEVELS.slice(6,10).every(l=>{const c=countLevel(l);return c.done===c.total;});
   const lvl11done = LEVELS.slice(10,12).every(l=>{const c=countLevel(l);return c.done===c.total;});
-  const alldone = pct===100;
+  const alldone   = pct===100;
   ["ms-0","ms-1","ms-2","ms-3","ms-4"].forEach((id,i)=>{
     const el = document.getElementById(id);
     if (el) el.classList.toggle("done",[lvl2done,lvl5done,lvl9done,lvl11done,alldone][i]);
@@ -1366,15 +1000,15 @@ function renderStats() {
 }
 
 function renderFocus() {
-  const lvl = activeFocus();
+  const lvl  = activeFocus();
   const {total,done} = countLevel(lvl);
-  const pct = total>0 ? Math.round(done/total*100) : 100;
-  document.getElementById("focus-label").textContent = lvl.label;
-  document.getElementById("focus-title").textContent = lvl.title;
-  document.getElementById("focus-goal").textContent = lvl.goal;
-  document.getElementById("focus-fill").style.width = pct+"%";
+  const pct  = total>0 ? Math.round(done/total*100) : 100;
+  document.getElementById("focus-label").textContent   = lvl.label;
+  document.getElementById("focus-title").textContent   = lvl.title;
+  document.getElementById("focus-goal").textContent    = lvl.goal;
+  document.getElementById("focus-fill").style.width    = pct+"%";
   document.getElementById("focus-fill").style.background = lvl.color;
-  document.getElementById("focus-pct").textContent = pct+"% complete · "+(total-done)+" tasks remaining";
+  document.getElementById("focus-pct").textContent     = pct+"% complete · "+(total-done)+" tasks remaining";
 }
 
 function renderNav() {
@@ -1382,10 +1016,9 @@ function renderNav() {
   nav.innerHTML = "";
   LEVELS.forEach(lvl => {
     const {total,done} = countLevel(lvl);
-    const pct = total>0 ? Math.round(done/total*100) : 0;
     const isDone = done===total;
     const btn = document.createElement("button");
-    btn.className = "nav-item" + (isDone?" done":"");
+    btn.className = "nav-item"+(isDone?" done":"");
     btn.dataset.levelId = lvl.id;
     btn.innerHTML = `
       <span class="nav-dot" style="background:${lvl.color}"></span>
@@ -1407,7 +1040,7 @@ function renderLevels() {
       const lvlMatch = lvl.title.toLowerCase().includes(q) || lvl.goal.toLowerCase().includes(q);
       const matchSecs = lvl.sections.map(sec => {
         const secMatch = sec.title.toLowerCase().includes(q);
-        const tasks = sec.tasks.filter(t =>
+        const tasks    = sec.tasks.filter(t =>
           t.title.toLowerCase().includes(q) || t.desc.toLowerCase().includes(q) || t.tags.some(tg=>tg.includes(q))
         );
         return {sec, tasks: lvlMatch||secMatch ? sec.tasks : tasks, hasMatch: secMatch||tasks.length>0||lvlMatch};
@@ -1429,9 +1062,9 @@ function renderLevels() {
 
 function buildCard(lvl, sections, q) {
   const {total,done} = countLevel(lvl);
-  const pct = total>0 ? Math.round(done/total*100) : 0;
+  const pct    = total>0 ? Math.round(done/total*100) : 0;
   const isDone = done===total;
-  const inProg = done>0&&done<total;
+  const inProg = done>0 && done<total;
 
   const card = document.createElement("div");
   card.className = "level-card"+(isDone?" completed":inProg?" in-progress":"");
@@ -1458,17 +1091,17 @@ function buildCard(lvl, sections, q) {
     </div>
     <div class="level-body" id="body-${lvl.id}">
       ${sections.map((sec,si) => {
-        const tasks = sec._tasks || sec.tasks;
         const origSec = lvl.sections.find(s=>s.title===sec.title);
-        const origSi = lvl.sections.indexOf(origSec);
+        const origSi  = lvl.sections.indexOf(origSec);
+        const tasks   = sec._tasks || sec.tasks;
         return `
         <div class="section">
           <div class="section-title">${hl(sec.title,q)}</div>
-          ${tasks.map((task,ti) => {
-            const origTi = origSec ? origSec.tasks.indexOf(task) : ti;
-            const key = taskKey(lvl.id, origSi>=0?origSi:si, origTi>=0?origTi:ti);
+          ${tasks.map((task) => {
+            const origTi = origSec ? origSec.tasks.indexOf(task) : 0;
+            const key    = taskKey(lvl.id, origSi>=0?origSi:si, origTi>=0?origTi:0);
             const checked = !!STATE.completedTasks[key];
-            const authOk = STATE.isAuthenticated;
+            const authOk  = STATE.isAuthenticated;
             return `
             <div class="task-item" id="task-${key}">
               <div class="task-cb${checked?" checked":""}${!authOk?" auth-req":""}"
@@ -1510,49 +1143,60 @@ function toggleLevel(id) {
   const chev = document.getElementById("chev-"+id);
   if (!body) return;
   const open = body.classList.contains("open");
-  body.classList.toggle("open",!open);
-  chev.classList.toggle("open",!open);
+  body.classList.toggle("open", !open);
+  chev.classList.toggle("open", !open);
 }
 
 function scrollToLevel(id) {
   const card = document.getElementById("level-card-"+id);
   if (!card) return;
   card.scrollIntoView({behavior:"smooth",block:"start"});
-  const body = document.getElementById("body-"+id);
-  if (body&&!body.classList.contains("open")) toggleLevel(id);
-  document.querySelectorAll(".nav-item").forEach(el=>el.classList.toggle("active",el.dataset.levelId==id));
+  if (!document.getElementById("body-"+id).classList.contains("open")) toggleLevel(id);
+  document.querySelectorAll(".nav-item").forEach(el=>el.classList.toggle("active", el.dataset.levelId==id));
   if (window.innerWidth<=768) closeSidebar();
 }
 
 // ============================================================
-// TASK TOGGLE
+// TASK TOGGLE — change UI instantly, then sync to Sheets
 // ============================================================
 function toggleTask(key, levelId) {
   if (!STATE.isAuthenticated) { showLoginModal(); return; }
+
+  // Toggle in state
   STATE.completedTasks[key] = !STATE.completedTasks[key];
   if (!STATE.completedTasks[key]) delete STATE.completedTasks[key];
+  const isChecked = !!STATE.completedTasks[key];
 
+  // Update UI instantly (no re-render needed)
   const row = document.getElementById("task-"+key);
   if (row) {
-    row.querySelector(".task-cb")?.classList.toggle("checked",!!STATE.completedTasks[key]);
-    row.querySelector(".task-title-text")?.classList.toggle("done",!!STATE.completedTasks[key]);
+    row.querySelector(".task-cb")?.classList.toggle("checked", isChecked);
+    row.querySelector(".task-title-text")?.classList.toggle("done", isChecked);
   }
 
+  // Update level card progress instantly
   const lvl = LEVELS.find(l=>l.id===levelId);
   if (lvl) {
     const {total,done} = countLevel(lvl);
-    const pct = total>0?Math.round(done/total*100):0;
+    const pct  = total>0 ? Math.round(done/total*100) : 0;
     const card = document.getElementById("level-card-"+levelId);
-    card?.querySelector(".mini-fill")?.style.setProperty("width",pct+"%");
-    const cnt = card?.querySelector(".mini-count");
-    if (cnt) cnt.textContent = done+"/"+total;
-    card?.classList.toggle("completed",done===total);
-    card?.classList.toggle("in-progress",done>0&&done<total);
-    const badge = card?.querySelector(".level-badge");
-    if (badge) badge.textContent = done===total ? "✓" : "L"+levelId;
+    if (card) {
+      card.querySelector(".mini-fill")?.style.setProperty("width", pct+"%");
+      const cnt = card.querySelector(".mini-count");
+      if (cnt) cnt.textContent = done+"/"+total;
+      card.classList.toggle("completed", done===total);
+      card.classList.toggle("in-progress", done>0&&done<total);
+      const badge = card.querySelector(".level-badge");
+      if (badge) badge.textContent = done===total ? "✓" : "L"+levelId;
+    }
   }
 
-  renderStats(); renderFocus(); renderNav(); debounceSave();
+  renderStats();
+  renderFocus();
+  renderNav();
+
+  // Debounce the actual Sheets save
+  debounceSave();
 }
 
 // ============================================================
@@ -1562,7 +1206,9 @@ function saveNotes(levelId) {
   if (!STATE.isAuthenticated) return;
   const ta = document.getElementById("notes-"+levelId);
   if (!ta) return;
-  STATE.notes[levelId] = ta.value.replace(/<[^>]*>/g,"");
+  const val = ta.value.replace(/<[^>]*>/g,"");
+  if (STATE.notes[levelId] === val) return; // no change
+  STATE.notes[levelId] = val;
   const st = document.getElementById("nstatus-"+levelId);
   if (st) st.textContent = "Saving…";
   debounceSave();
@@ -1582,54 +1228,40 @@ function updateAuthUI() {
 
 function showLoginModal() {
   document.getElementById("login-modal").classList.add("open");
-  setTimeout(()=>document.getElementById("login-username")?.focus(),80);
+  setTimeout(()=>document.getElementById("login-username")?.focus(), 80);
 }
 function hideLoginModal() {
   document.getElementById("login-modal").classList.remove("open");
   document.getElementById("login-error").classList.remove("show");
-  document.getElementById("login-username").value="";
-  document.getElementById("login-password").value="";
+  document.getElementById("login-username").value = "";
+  document.getElementById("login-password").value = "";
 }
 
 async function submitLogin() {
-  const btn = document.getElementById("login-btn");
-  const err = document.getElementById("login-error");
+  const btn  = document.getElementById("login-btn");
+  const err  = document.getElementById("login-error");
   const user = document.getElementById("login-username").value;
   const pass = document.getElementById("login-password").value;
-  btn.disabled=true; btn.textContent="Verifying…"; err.classList.remove("show");
-  const ok = await attemptLogin(user,pass);
+  btn.disabled = true; btn.textContent = "Verifying…"; err.classList.remove("show");
+  const ok = await attemptLogin(user, pass);
   if (ok) {
     setAuth(true); hideLoginModal();
     showToast("Welcome back, Mehedi! 🎉","success");
     renderAll();
-    if (getGasUrl()) loadFromSheets();
   } else {
     err.classList.add("show");
-    btn.disabled=false; btn.textContent="Login";
+    btn.disabled = false; btn.textContent = "Login";
   }
-}
-
-function showSetupModal() {
-  document.getElementById("setup-modal").classList.add("open");
-  document.getElementById("gas-url-input").value = getGasUrl();
-}
-function hideSetupModal() { document.getElementById("setup-modal").classList.remove("open"); }
-
-function saveGasUrl() {
-  const url = document.getElementById("gas-url-input").value.trim();
-  setGasUrl(url); hideSetupModal();
-  if (url) { showToast("Google Sheets connected!","success"); loadFromSheets(); }
-  else { setSyncStatus("idle"); showToast("Running in local mode","info"); }
 }
 
 // ============================================================
 // EXPORT / IMPORT / RESET
 // ============================================================
 function exportProgress() {
-  const data = { completedTasks:STATE.completedTasks, notes:STATE.notes, exportedAt:new Date().toISOString(), version:"2.0" };
-  const url = URL.createObjectURL(new Blob([JSON.stringify(data,null,2)],{type:"application/json"}));
-  const a = document.createElement("a");
-  a.href=url; a.download="healthcare-ai-roadmap-"+new Date().toISOString().slice(0,10)+".json";
+  const data = { completedTasks:STATE.completedTasks, notes:STATE.notes, exportedAt:new Date().toISOString(), version:"3.0" };
+  const url  = URL.createObjectURL(new Blob([JSON.stringify(data,null,2)],{type:"application/json"}));
+  const a    = document.createElement("a");
+  a.href = url; a.download = "healthcare-ai-roadmap-"+new Date().toISOString().slice(0,10)+".json";
   a.click(); URL.revokeObjectURL(url);
   showToast("Progress exported","success");
 }
@@ -1637,15 +1269,17 @@ function exportProgress() {
 function importProgress() {
   if (!STATE.isAuthenticated) { showLoginModal(); return; }
   const input = document.createElement("input");
-  input.type="file"; input.accept=".json";
+  input.type = "file"; input.accept = ".json";
   input.onchange = async e => {
-    const file = e.target.files[0]; if(!file) return;
+    const file = e.target.files[0]; if (!file) return;
     try {
       const d = JSON.parse(await file.text());
       if (d.completedTasks) {
-        STATE.completedTasks=d.completedTasks; STATE.notes=d.notes||{};
-        debounceSave(); renderAll();
-        showToast("Progress imported!","success");
+        STATE.completedTasks = d.completedTasks;
+        STATE.notes = d.notes || {};
+        await saveToSheets();
+        renderAll();
+        showToast("Progress imported and saved to Sheets!","success");
       } else showToast("Invalid file format","error");
     } catch { showToast("Failed to parse file","error"); }
   };
@@ -1654,31 +1288,33 @@ function importProgress() {
 
 function resetProgress() {
   if (!STATE.isAuthenticated) { showLoginModal(); return; }
-  if (!confirm("Reset ALL progress? This cannot be undone.")) return;
-  STATE.completedTasks={}; STATE.notes={};
-  debounceSave(); renderAll();
-  showToast("Progress reset","info");
+  if (!confirm("Reset ALL progress? This will clear Google Sheets too.")) return;
+  STATE.completedTasks = {};
+  STATE.notes = {};
+  saveToSheets();
+  renderAll();
+  showToast("Progress reset and cleared from Sheets","info");
 }
 
 // ============================================================
 // ACHIEVEMENTS
 // ============================================================
 const ACHV = [
-  {icon:"🌱",name:"First Step",cond:(d)=>d>=1},
-  {icon:"🔟",name:"Ten Down",cond:(d)=>d>=10},
-  {icon:"🔬",name:"Scientist",cond:(_,l)=>l>=1},
-  {icon:"🤖",name:"ML Ready",cond:(_,l)=>l>=2},
-  {icon:"⚡",name:"Halfway",cond:(_,__,p)=>p>=50},
-  {icon:"🧠",name:"3D Expert",cond:(_,l)=>l>=6},
-  {icon:"🎯",name:"Almost",cond:(_,__,p)=>p>=90},
-  {icon:"🏆",name:"PhD Ready",cond:(_,__,p)=>p>=100},
+  {icon:"🌱",name:"First Step",  cond:(d)=>d>=1},
+  {icon:"🔟",name:"Ten Down",    cond:(d)=>d>=10},
+  {icon:"🔬",name:"Scientist",   cond:(_,l)=>l>=1},
+  {icon:"🤖",name:"ML Ready",    cond:(_,l)=>l>=2},
+  {icon:"⚡",name:"Halfway",     cond:(_,__,p)=>p>=50},
+  {icon:"🧠",name:"3D Expert",   cond:(_,l)=>l>=6},
+  {icon:"🎯",name:"Almost",      cond:(_,__,p)=>p>=90},
+  {icon:"🏆",name:"PhD Ready",   cond:(_,__,p)=>p>=100},
 ];
 
 function renderAchievements(done, lvls, pct) {
   const grid = document.getElementById("achievements-grid");
   if (!grid) return;
   grid.innerHTML = ACHV.map(a => {
-    const earned = a.cond(done,lvls,pct);
+    const earned = a.cond(done, lvls, pct);
     return `<div class="achieve-badge${earned?" earned":""}" title="${a.name}">
       <div class="badge-icon">${a.icon}</div>
       <div class="badge-name">${a.name}</div>
@@ -1694,13 +1330,13 @@ function initTheme() {
   applyTheme(t);
 }
 function applyTheme(t) {
-  STATE.theme=t;
-  document.documentElement.dataset.theme=t;
-  localStorage.setItem(CONFIG.THEME_KEY,t);
+  STATE.theme = t;
+  document.documentElement.dataset.theme = t;
+  localStorage.setItem(CONFIG.THEME_KEY, t);
   const btn = document.getElementById("theme-toggle");
-  if (btn) btn.textContent = t==="dark"?"☀️":"🌙";
+  if (btn) btn.textContent = t==="dark" ? "☀️" : "🌙";
 }
-function toggleTheme() { applyTheme(STATE.theme==="dark"?"light":"dark"); }
+function toggleTheme() { applyTheme(STATE.theme==="dark" ? "light" : "dark"); }
 
 // ============================================================
 // SEARCH
@@ -1708,9 +1344,9 @@ function toggleTheme() { applyTheme(STATE.theme==="dark"?"light":"dark"); }
 function initSearch() {
   const inp = document.getElementById("search-input");
   if (!inp) return;
-  inp.addEventListener("input",()=>{ STATE.searchQuery=inp.value; renderLevels(); });
-  document.addEventListener("keydown",e=>{
-    if (e.key==="/"&&document.activeElement!==inp) { e.preventDefault(); inp.focus(); }
+  inp.addEventListener("input", () => { STATE.searchQuery = inp.value; renderLevels(); });
+  document.addEventListener("keydown", e => {
+    if (e.key==="/" && document.activeElement!==inp) { e.preventDefault(); inp.focus(); }
     if (e.key==="Escape") { inp.value=""; STATE.searchQuery=""; renderLevels(); }
   });
 }
@@ -1723,7 +1359,7 @@ function showToast(msg, type="info") {
   const t = document.createElement("div");
   t.className = "toast "+type; t.textContent = msg;
   c.appendChild(t);
-  setTimeout(()=>t.remove(),4300);
+  setTimeout(() => t.remove(), 4300);
 }
 
 // ============================================================
@@ -1739,40 +1375,42 @@ function closeSidebar() {
 }
 
 // ============================================================
-// PERIODIC SYNC LABEL
+// PERIODIC SYNC LABEL UPDATE
 // ============================================================
-setInterval(()=>{
-  if (STATE.lastSynced&&STATE.syncStatus==="success") {
+setInterval(() => {
+  if (STATE.lastSynced && STATE.syncStatus==="success") {
     const el = document.getElementById("sync-text");
-    if (el) el.textContent = "Synced "+fmtTimeAgo(STATE.lastSynced);
+    if (el) el.textContent = "Synced " + fmtTimeAgo(STATE.lastSynced);
   }
-},30000);
+}, 30000);
 
 // ============================================================
-// BOOT
+// BOOT — load from Sheets on every page open
 // ============================================================
-document.addEventListener("DOMContentLoaded",()=>{
+document.addEventListener("DOMContentLoaded", () => {
   initTheme();
   STATE.isAuthenticated = isAuth();
-  loadLocalProgress();
   initSearch();
-  renderAll();
-  setSyncStatus("idle");
-  if (getGasUrl()) loadFromSheets();
 
-  document.getElementById("login-password")?.addEventListener("keydown",e=>{
-    if(e.key==="Enter") submitLogin();
+  // Render skeleton immediately so page isn't blank
+  renderAll();
+
+  // Load real data from Sheets
+  loadFromSheets();
+
+  document.getElementById("login-password")?.addEventListener("keydown", e => {
+    if (e.key==="Enter") submitLogin();
   });
-  document.getElementById("login-username")?.addEventListener("keydown",e=>{
-    if(e.key==="Enter") document.getElementById("login-password")?.focus();
+  document.getElementById("login-username")?.addEventListener("keydown", e => {
+    if (e.key==="Enter") document.getElementById("login-password")?.focus();
   });
 });
 
-// Globals for inline handlers
-Object.assign(window,{
-  toggleLevel,scrollToLevel,toggleTask,showLoginModal,hideLoginModal,submitLogin,
-  showSetupModal,hideSetupModal,saveGasUrl,logout,toggleTheme,toggleSidebar,
-  closeSidebar,exportProgress,importProgress,resetProgress,saveNotes
+// Expose to inline handlers
+Object.assign(window, {
+  toggleLevel, scrollToLevel, toggleTask, showLoginModal, hideLoginModal,
+  submitLogin, logout, toggleTheme, toggleSidebar, closeSidebar,
+  exportProgress, importProgress, resetProgress, saveNotes, retrySave
 });
 </script>
 </body>
