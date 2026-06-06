@@ -1,0 +1,1779 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Healthcare AI Research Roadmap — Mehedi</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&family=DM+Mono:wght@400;500&family=Playfair+Display:wght@700;900&display=swap" rel="stylesheet">
+<style>
+/* ============================================================
+   CSS VARIABLES & RESET
+   ============================================================ */
+:root {
+  --bg: #f5f4f0;
+  --bg-card: #ffffff;
+  --bg-sidebar: #0d1117;
+  --bg-header: rgba(245,244,240,0.92);
+  --text: #1a1a2e;
+  --text-2: #4a4a6a;
+  --text-3: #8888aa;
+  --border: #e0ddd6;
+  --border-2: #ebe9e3;
+  --accent: #14b8a6;
+  --accent-h: #0d9488;
+  --accent-glow: rgba(20,184,166,0.18);
+  --sidebar-text: #c8ccd4;
+  --sidebar-text-2: #5a6070;
+  --shadow-sm: 0 1px 4px rgba(0,0,0,0.07);
+  --shadow-md: 0 4px 20px rgba(0,0,0,0.09);
+  --shadow-lg: 0 8px 40px rgba(0,0,0,0.12);
+  --r-sm: 8px;
+  --r-md: 12px;
+  --r-lg: 16px;
+  --r-xl: 22px;
+  --sidebar-w: 248px;
+  --header-h: 68px;
+  --font: 'DM Sans', -apple-system, sans-serif;
+  --font-mono: 'DM Mono', monospace;
+  --font-display: 'Playfair Display', Georgia, serif;
+}
+[data-theme="dark"] {
+  --bg: #0d1117;
+  --bg-card: #161b22;
+  --bg-sidebar: #080c12;
+  --bg-header: rgba(13,17,23,0.94);
+  --text: #e6edf3;
+  --text-2: #8b949e;
+  --text-3: #484f58;
+  --border: #21262d;
+  --border-2: #1a1f26;
+  --accent: #14b8a6;
+  --accent-h: #0d9488;
+  --accent-glow: rgba(20,184,166,0.12);
+  --sidebar-text: #8b949e;
+  --sidebar-text-2: #30363d;
+  --shadow-sm: 0 1px 4px rgba(0,0,0,0.3);
+  --shadow-md: 0 4px 20px rgba(0,0,0,0.4);
+  --shadow-lg: 0 8px 40px rgba(0,0,0,0.5);
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;font-size:15px}
+body{font-family:var(--font);background:var(--bg);color:var(--text);line-height:1.6;min-height:100vh;transition:background .3s,color .3s}
+
+/* ============================================================
+   LAYOUT
+   ============================================================ */
+.layout{display:flex;min-height:100vh}
+
+/* ============================================================
+   SIDEBAR
+   ============================================================ */
+.sidebar{
+  width:var(--sidebar-w);background:var(--bg-sidebar);
+  position:fixed;top:0;left:0;bottom:0;
+  display:flex;flex-direction:column;
+  z-index:100;overflow-y:auto;
+  transition:transform .3s cubic-bezier(.4,0,.2,1);
+}
+.sidebar-logo{
+  padding:22px 18px 16px;
+  border-bottom:1px solid rgba(255,255,255,0.05);
+}
+.sidebar-logo-mark{
+  display:flex;align-items:center;gap:10px;margin-bottom:6px;
+}
+.logo-icon{
+  width:32px;height:32px;border-radius:8px;
+  background:linear-gradient(135deg,var(--accent),#6366f1);
+  display:flex;align-items:center;justify-content:center;
+  font-size:16px;flex-shrink:0;
+}
+.sidebar-logo h2{
+  font-size:12px;font-weight:700;
+  color:var(--accent);letter-spacing:.1em;text-transform:uppercase;
+}
+.sidebar-logo p{font-size:11px;color:var(--sidebar-text-2);margin-top:1px}
+
+.sidebar-section-label{
+  padding:14px 18px 6px;
+  font-size:10px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;
+  color:var(--sidebar-text-2);
+}
+.sidebar-nav{flex:1;padding:4px 0 8px}
+.nav-item{
+  display:flex;align-items:center;gap:10px;
+  padding:7px 18px;color:var(--sidebar-text);
+  font-size:12px;cursor:pointer;
+  border:none;background:none;width:100%;text-align:left;
+  transition:background .15s,color .15s;
+  text-decoration:none;border-left:2px solid transparent;
+}
+.nav-item:hover{background:rgba(255,255,255,0.04);color:#fff}
+.nav-item.active{background:rgba(20,184,166,0.1);color:var(--accent);border-left-color:var(--accent)}
+.nav-dot{width:7px;height:7px;border-radius:50%;flex-shrink:0;opacity:.5;transition:opacity .2s}
+.nav-item.active .nav-dot,.nav-item.done .nav-dot{opacity:1}
+.nav-badge{
+  margin-left:auto;font-size:10px;font-family:var(--font-mono);
+  color:var(--sidebar-text-2);min-width:32px;text-align:right;
+}
+.nav-item.active .nav-badge{color:var(--accent)}
+
+.sidebar-footer{
+  padding:12px 16px;border-top:1px solid rgba(255,255,255,0.05);
+  display:flex;gap:6px;flex-wrap:wrap;
+}
+.sidebar-footer button{
+  flex:1;font-size:10.5px;padding:6px 8px;
+  border-radius:var(--r-sm);border:1px solid rgba(255,255,255,0.08);
+  background:transparent;color:var(--sidebar-text-2);cursor:pointer;
+  transition:all .15s;font-family:var(--font);
+}
+.sidebar-footer button:hover{background:rgba(255,255,255,0.06);color:#fff}
+
+/* ============================================================
+   MAIN CONTENT
+   ============================================================ */
+.main{margin-left:var(--sidebar-w);flex:1;display:flex;flex-direction:column;min-width:0}
+
+/* ============================================================
+   HEADER
+   ============================================================ */
+.header{
+  position:sticky;top:0;z-index:90;
+  background:var(--bg-header);backdrop-filter:blur(20px);
+  border-bottom:1px solid var(--border);
+  padding:0 24px;height:var(--header-h);
+  display:flex;align-items:center;gap:14px;
+  box-shadow:var(--shadow-sm);
+}
+.search-wrap{flex:1;max-width:440px;position:relative}
+.search-icon{
+  position:absolute;left:12px;top:50%;transform:translateY(-50%);
+  color:var(--text-3);font-size:14px;pointer-events:none;
+}
+#search-input{
+  width:100%;padding:8px 12px 8px 36px;
+  border:1.5px solid var(--border);border-radius:var(--r-md);
+  font-family:var(--font);font-size:13px;
+  background:var(--bg-card);color:var(--text);
+  outline:none;transition:border .15s,box-shadow .15s;
+}
+#search-input:focus{border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-glow)}
+.search-kbd{
+  position:absolute;right:10px;top:50%;transform:translateY(-50%);
+  font-size:10px;color:var(--text-3);background:var(--bg);
+  border:1px solid var(--border);border-radius:4px;padding:1px 5px;
+  font-family:var(--font-mono);pointer-events:none;
+}
+.header-actions{display:flex;align-items:center;gap:8px;margin-left:auto}
+.btn-icon{
+  width:34px;height:34px;display:flex;align-items:center;justify-content:center;
+  border-radius:var(--r-sm);border:1.5px solid var(--border);
+  background:var(--bg-card);color:var(--text-2);
+  cursor:pointer;font-size:14px;transition:all .15s;
+}
+.btn-icon:hover{background:var(--bg);color:var(--text);border-color:var(--accent)}
+.btn-login{
+  padding:7px 16px;border-radius:var(--r-sm);
+  border:1.5px solid var(--accent);background:var(--accent);
+  color:#fff;font-size:13px;font-weight:600;cursor:pointer;
+  transition:all .15s;font-family:var(--font);
+}
+.btn-login:hover{background:var(--accent-h);border-color:var(--accent-h)}
+.auth-status{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--text-2)}
+.auth-dot{width:7px;height:7px;border-radius:50%;background:#22c55e}
+.btn-logout{
+  font-size:11.5px;padding:5px 10px;border-radius:var(--r-sm);
+  border:1.5px solid var(--border);background:transparent;
+  color:var(--text-2);cursor:pointer;font-family:var(--font);transition:all .15s;
+}
+.btn-logout:hover{border-color:#ef4444;color:#ef4444}
+
+/* ============================================================
+   STATS BAR
+   ============================================================ */
+.stats-bar{
+  background:var(--bg-card);border-bottom:1px solid var(--border);
+  padding:16px 24px;
+  display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:10px;
+}
+.stat-card{
+  text-align:center;padding:12px;border-radius:var(--r-md);
+  background:var(--bg);border:1.5px solid var(--border-2);
+  transition:border-color .2s;
+}
+.stat-card:hover{border-color:var(--accent)}
+.stat-val{font-size:24px;font-weight:700;color:var(--text);line-height:1;font-family:var(--font-display)}
+.stat-lbl{font-size:10.5px;color:var(--text-3);margin-top:4px;text-transform:uppercase;letter-spacing:.06em}
+.stat-card.hi .stat-val{color:var(--accent)}
+.stat-card.gr .stat-val{color:#22c55e}
+
+/* ============================================================
+   PROGRESS
+   ============================================================ */
+.overall-progress{
+  background:var(--bg-card);border-bottom:1px solid var(--border);
+  padding:10px 24px;display:flex;align-items:center;gap:14px;
+}
+.prog-label{font-size:11.5px;color:var(--text-3);min-width:130px;font-family:var(--font-mono)}
+.prog-track{flex:1;height:5px;background:var(--border);border-radius:3px;overflow:hidden}
+.prog-fill{height:100%;border-radius:3px;background:linear-gradient(90deg,var(--accent),#6366f1);transition:width .5s ease}
+.prog-pct{font-size:13px;font-weight:700;color:var(--text);min-width:40px;text-align:right;font-family:var(--font-mono)}
+
+/* ============================================================
+   SYNC BAR
+   ============================================================ */
+.sync-bar{
+  padding:5px 24px;background:var(--bg);border-bottom:1px solid var(--border-2);
+  display:flex;align-items:center;gap:10px;font-size:11px;color:var(--text-3);
+}
+.sync-dot{width:6px;height:6px;border-radius:50%;background:#22c55e;transition:background .3s}
+.sync-dot.syncing{background:#f59e0b;animation:pulse 1s infinite}
+.sync-dot.error{background:#ef4444}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.3}}
+
+/* ============================================================
+   PAGE BODY
+   ============================================================ */
+.page-body{padding:20px 24px;display:flex;gap:20px;align-items:flex-start}
+
+/* ============================================================
+   FOCUS CARD
+   ============================================================ */
+.focus-card{
+  background:linear-gradient(135deg,#0d1117 0%,#161b22 100%);
+  border-radius:var(--r-xl);padding:20px 22px;margin-bottom:18px;
+  border:1px solid rgba(20,184,166,0.2);position:relative;overflow:hidden;
+}
+.focus-card::before{
+  content:'';position:absolute;top:-30px;right:-30px;
+  width:100px;height:100px;border-radius:50%;
+  background:rgba(20,184,166,0.07);
+}
+.focus-card::after{
+  content:'';position:absolute;bottom:-40px;left:30px;
+  width:80px;height:80px;border-radius:50%;
+  background:rgba(99,102,241,0.07);
+}
+.focus-eyebrow{
+  font-size:9.5px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;
+  color:var(--accent);margin-bottom:6px;
+}
+.focus-title{font-size:16px;font-weight:700;color:#fff;margin-bottom:3px;font-family:var(--font-display)}
+.focus-sub{font-size:12.5px;color:#4a5568}
+.focus-bar-track{margin-top:14px;height:3px;background:rgba(255,255,255,0.08);border-radius:2px}
+.focus-bar-fill{height:100%;border-radius:2px;background:var(--accent);transition:width .5s}
+.focus-stats{font-size:11px;color:#4a5568;margin-top:5px}
+
+/* ============================================================
+   LEVELS
+   ============================================================ */
+.levels-wrap{flex:1;min-width:0}
+
+.level-card{
+  background:var(--bg-card);border-radius:var(--r-lg);
+  border:1.5px solid var(--border);margin-bottom:10px;
+  overflow:hidden;box-shadow:var(--shadow-sm);
+  transition:box-shadow .2s,border-color .2s;
+}
+.level-card:hover{box-shadow:var(--shadow-md)}
+.level-card.completed{border-left:3px solid #22c55e}
+.level-card.in-progress{border-left:3px solid var(--accent)}
+
+.level-header{
+  display:flex;align-items:center;gap:14px;padding:14px 18px;
+  cursor:pointer;user-select:none;transition:background .15s;
+}
+.level-header:hover{background:var(--bg)}
+.level-badge{
+  width:38px;height:38px;border-radius:50%;
+  display:flex;align-items:center;justify-content:center;
+  font-size:12px;font-weight:700;flex-shrink:0;
+  box-shadow:0 2px 8px rgba(0,0,0,0.12);
+}
+.level-meta{flex:1;min-width:0}
+.level-title-text{
+  font-size:14.5px;font-weight:600;color:var(--text);
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+}
+.level-goal{font-size:12px;color:var(--text-3);margin-top:2px}
+.level-right{display:flex;align-items:center;gap:10px;flex-shrink:0}
+.mini-prog{display:flex;align-items:center;gap:8px}
+.mini-track{width:72px;height:4px;background:var(--border);border-radius:2px;overflow:hidden}
+.mini-fill{height:100%;border-radius:2px;transition:width .4s}
+.mini-count{font-size:11px;color:var(--text-3);min-width:34px;text-align:right;font-family:var(--font-mono)}
+.chevron{color:var(--text-3);font-size:13px;transition:transform .2s}
+.chevron.open{transform:rotate(180deg)}
+
+.level-body{display:none;border-top:1px solid var(--border-2)}
+.level-body.open{display:block}
+
+/* ============================================================
+   SECTIONS & TASKS
+   ============================================================ */
+.section{padding:0 18px}
+.section+.section{border-top:1px solid var(--border-2)}
+.section-title{
+  font-size:10px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;
+  color:var(--text-3);padding:12px 0 7px;
+}
+.task-item{
+  display:flex;align-items:flex-start;gap:11px;
+  padding:9px 0;border-bottom:1px solid var(--border-2);
+  transition:background .1s;
+}
+.task-item:last-child{border-bottom:none}
+.task-item.hidden{display:none}
+
+.task-cb{
+  width:17px;height:17px;border-radius:4px;border:1.5px solid var(--border);
+  flex-shrink:0;margin-top:2px;cursor:pointer;
+  display:flex;align-items:center;justify-content:center;
+  transition:all .15s;background:var(--bg);
+}
+.task-cb.auth-req{cursor:not-allowed;opacity:.45}
+.task-cb.checked{background:var(--accent);border-color:var(--accent)}
+.task-cb.checked::after{
+  content:'';width:4px;height:8px;
+  border:2px solid #fff;border-top:none;border-left:none;
+  transform:rotate(45deg) translateY(-1px);display:block;
+}
+.task-info{flex:1;min-width:0}
+.task-title-text{font-size:13.5px;color:var(--text);line-height:1.5;font-weight:500;transition:color .15s}
+.task-title-text.done{text-decoration:line-through;color:var(--text-3)}
+.task-desc{font-size:11.5px;color:var(--text-2);margin-top:3px;line-height:1.55}
+.task-tags{display:flex;flex-wrap:wrap;gap:4px;margin-top:5px}
+.tag{font-size:10px;padding:2px 8px;border-radius:20px;font-weight:500}
+.tag-concept{background:#ede9fe;color:#5b21b6}
+.tag-tool{background:#dcfce7;color:#166534}
+.tag-resource{background:#dbeafe;color:#1e40af}
+[data-theme=dark] .tag-concept{background:rgba(91,33,182,.18);color:#a78bfa}
+[data-theme=dark] .tag-tool{background:rgba(22,101,52,.18);color:#4ade80}
+[data-theme=dark] .tag-resource{background:rgba(30,64,175,.18);color:#60a5fa}
+
+/* ============================================================
+   DELIVERABLE & NOTES
+   ============================================================ */
+.deliverable{
+  margin:14px 0;padding:14px 16px;
+  background:linear-gradient(135deg,rgba(20,184,166,.07),rgba(99,102,241,.05));
+  border:1.5px solid rgba(20,184,166,.2);border-radius:var(--r-md);
+  display:flex;gap:12px;align-items:flex-start;
+}
+.deliverable-icon{font-size:18px;flex-shrink:0;margin-top:1px}
+.deliverable-text{font-size:12.5px;color:var(--text);line-height:1.6}
+.deliverable-text strong{color:var(--accent);font-weight:600}
+
+.notes-section{
+  padding:14px 18px;border-top:1px solid var(--border-2);background:var(--bg);
+}
+.notes-lbl{
+  font-size:10px;font-weight:600;text-transform:uppercase;letter-spacing:.08em;
+  color:var(--text-3);margin-bottom:7px;
+}
+.notes-ta{
+  width:100%;min-height:64px;padding:9px 11px;
+  border:1.5px solid var(--border);border-radius:var(--r-sm);
+  font-family:var(--font);font-size:12.5px;color:var(--text);
+  background:var(--bg-card);resize:vertical;outline:none;transition:border .15s;
+}
+.notes-ta:focus{border-color:var(--accent)}
+.notes-ta:disabled{opacity:.45;cursor:not-allowed}
+.notes-status{font-size:10.5px;color:var(--text-3);margin-top:3px;text-align:right}
+
+/* ============================================================
+   RIGHT PANEL
+   ============================================================ */
+.right-panel{
+  width:252px;flex-shrink:0;
+  position:sticky;top:calc(var(--header-h) + 8px);
+}
+.panel-card{
+  background:var(--bg-card);border:1.5px solid var(--border);
+  border-radius:var(--r-lg);padding:14px 16px;margin-bottom:12px;
+  box-shadow:var(--shadow-sm);
+}
+.panel-title{
+  font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.1em;
+  color:var(--text-3);margin-bottom:12px;
+}
+
+/* Achievements */
+.badge-grid{display:grid;grid-template-columns:1fr 1fr;gap:7px}
+.achieve-badge{
+  padding:9px;border-radius:var(--r-md);border:1.5px solid var(--border);
+  background:var(--bg);text-align:center;opacity:.3;transition:all .2s;
+}
+.achieve-badge.earned{opacity:1;border-color:var(--accent);background:rgba(20,184,166,.07)}
+.badge-icon{font-size:20px}
+.badge-name{font-size:9.5px;color:var(--text-3);margin-top:3px}
+
+/* Milestone */
+.milestone-list{display:flex;flex-direction:column;gap:8px}
+.milestone-item{display:flex;align-items:flex-start;gap:9px;font-size:12px}
+.milestone-dot{
+  width:9px;height:9px;border-radius:50%;border:2px solid var(--border);
+  flex-shrink:0;margin-top:4px;transition:all .2s;
+}
+.milestone-dot.done{background:var(--accent);border-color:var(--accent)}
+.milestone-text{color:var(--text-2);line-height:1.4}
+.milestone-year{font-size:10px;color:var(--text-3)}
+
+/* Resources */
+.resource-list{display:flex;flex-direction:column;gap:5px}
+.resource-link{
+  display:flex;align-items:center;gap:8px;padding:7px 10px;
+  border-radius:var(--r-sm);background:var(--bg);color:var(--text-2);
+  font-size:12px;text-decoration:none;transition:all .15s;
+  border:1.5px solid transparent;
+}
+.resource-link:hover{background:var(--bg-card);color:var(--accent);border-color:rgba(20,184,166,.2)}
+
+/* ============================================================
+   MODALS
+   ============================================================ */
+.modal-overlay{
+  position:fixed;inset:0;background:rgba(0,0,0,.55);
+  backdrop-filter:blur(6px);z-index:1000;
+  display:flex;align-items:center;justify-content:center;padding:20px;
+  opacity:0;pointer-events:none;transition:opacity .2s;
+}
+.modal-overlay.open{opacity:1;pointer-events:all}
+.modal{
+  background:var(--bg-card);border-radius:var(--r-xl);padding:30px;
+  width:100%;max-width:400px;box-shadow:var(--shadow-lg);
+  transform:translateY(16px) scale(.98);transition:transform .2s;
+}
+.modal-overlay.open .modal{transform:translateY(0) scale(1)}
+.modal h2{font-size:20px;font-weight:700;color:var(--text);margin-bottom:5px;font-family:var(--font-display)}
+.modal p{font-size:13px;color:var(--text-2);margin-bottom:20px}
+.form-group{margin-bottom:14px}
+.form-label{
+  display:block;font-size:11px;font-weight:600;color:var(--text-2);
+  margin-bottom:5px;text-transform:uppercase;letter-spacing:.06em;
+}
+.form-input{
+  width:100%;padding:10px 13px;border:1.5px solid var(--border);
+  border-radius:var(--r-md);font-family:var(--font);font-size:14px;
+  color:var(--text);background:var(--bg);outline:none;transition:border .15s;
+}
+.form-input:focus{border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-glow)}
+.form-error{font-size:12px;color:#ef4444;margin-top:7px;display:none}
+.form-error.show{display:block}
+.btn-primary{
+  width:100%;padding:11px;background:var(--accent);color:#fff;
+  font-size:14px;font-weight:600;border:none;border-radius:var(--r-md);
+  cursor:pointer;transition:all .15s;font-family:var(--font);
+}
+.btn-primary:hover{background:var(--accent-h)}
+.btn-primary:disabled{opacity:.5;cursor:not-allowed}
+.btn-secondary{
+  width:100%;padding:10px;background:transparent;color:var(--text-2);
+  font-size:13px;border:1.5px solid var(--border);border-radius:var(--r-md);
+  cursor:pointer;margin-top:7px;transition:all .15s;font-family:var(--font);
+}
+.btn-secondary:hover{background:var(--bg)}
+
+/* Setup modal */
+.setup-modal{max-width:500px}
+.setup-step{
+  background:var(--bg);border-radius:var(--r-md);padding:11px 13px;
+  margin-bottom:8px;border-left:3px solid var(--accent);
+}
+.setup-step h4{font-size:13px;font-weight:600;color:var(--text);margin-bottom:3px}
+.setup-step p{font-size:11.5px;color:var(--text-2);margin-bottom:0}
+.setup-step code{
+  font-family:var(--font-mono);font-size:10.5px;
+  background:rgba(0,0,0,.08);padding:1px 5px;border-radius:3px;
+}
+[data-theme=dark] .setup-step code{background:rgba(255,255,255,.08)}
+
+/* ============================================================
+   TOAST
+   ============================================================ */
+.toast-container{
+  position:fixed;bottom:22px;right:22px;z-index:2000;
+  display:flex;flex-direction:column;gap:7px;
+}
+.toast{
+  background:var(--bg-card);border:1.5px solid var(--border);
+  border-radius:var(--r-md);padding:11px 15px;font-size:13px;color:var(--text);
+  box-shadow:var(--shadow-lg);display:flex;align-items:center;gap:9px;
+  animation:slideIn .3s ease,fadeOut .3s ease 3.7s forwards;max-width:300px;
+}
+.toast.success{border-left:3px solid #22c55e}
+.toast.error{border-left:3px solid #ef4444}
+.toast.info{border-left:3px solid var(--accent)}
+@keyframes slideIn{from{opacity:0;transform:translateX(16px)}to{opacity:1;transform:translateX(0)}}
+@keyframes fadeOut{from{opacity:1}to{opacity:0;pointer-events:none}}
+
+/* ============================================================
+   SEARCH HIGHLIGHT
+   ============================================================ */
+mark.hl{background:rgba(20,184,166,.25);border-radius:2px;color:inherit}
+
+/* ============================================================
+   NO RESULTS
+   ============================================================ */
+.no-results{text-align:center;padding:40px 20px;color:var(--text-3);font-size:14px}
+.no-results span{font-size:32px;display:block;margin-bottom:10px}
+
+/* ============================================================
+   MOBILE
+   ============================================================ */
+.mobile-toggle{
+  display:none;position:fixed;bottom:20px;left:20px;z-index:200;
+  width:44px;height:44px;border-radius:50%;background:var(--accent);
+  color:#fff;border:none;cursor:pointer;font-size:18px;box-shadow:var(--shadow-md);
+  align-items:center;justify-content:center;
+}
+.sidebar-overlay{
+  display:none;position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:99;
+}
+@media(max-width:1100px){.right-panel{display:none}}
+@media(max-width:768px){
+  .sidebar{transform:translateX(-100%)}
+  .sidebar.open{transform:translateX(0)}
+  .main{margin-left:0}
+  .mobile-toggle{display:flex}
+  .sidebar-overlay{display:block;opacity:0;pointer-events:none;transition:opacity .3s}
+  .sidebar-overlay.open{opacity:1;pointer-events:all}
+  .page-body{padding:14px}
+  .stats-bar,.overall-progress{padding:12px 14px}
+  .header{padding:0 14px}
+  .search-kbd{display:none}
+}
+::-webkit-scrollbar{width:5px;height:5px}
+::-webkit-scrollbar-track{background:transparent}
+::-webkit-scrollbar-thumb{background:var(--border);border-radius:10px}
+::-webkit-scrollbar-thumb:hover{background:var(--text-3)}
+</style>
+</head>
+<body>
+
+<div class="layout">
+  <!-- SIDEBAR -->
+  <aside class="sidebar" id="main-sidebar">
+    <div class="sidebar-logo">
+      <div class="sidebar-logo-mark">
+        <div class="logo-icon">🧠</div>
+        <div>
+          <h2>Healthcare AI</h2>
+          <p>Research Roadmap</p>
+        </div>
+      </div>
+    </div>
+    <div class="sidebar-section-label">Levels</div>
+    <nav class="sidebar-nav" id="sidebar-nav"></nav>
+    <div class="sidebar-footer">
+      <button onclick="exportProgress()">⬇ Export</button>
+      <button onclick="importProgress()">⬆ Import</button>
+      <button onclick="resetProgress()">↺ Reset</button>
+      <button onclick="showSetupModal()">⚙ Sheets</button>
+    </div>
+  </aside>
+
+  <!-- MAIN -->
+  <div class="main">
+    <!-- HEADER -->
+    <header class="header">
+      <div class="search-wrap">
+        <span class="search-icon">🔍</span>
+        <input type="text" id="search-input" placeholder="Search tasks, levels, resources…" autocomplete="off">
+        <span class="search-kbd">/</span>
+      </div>
+      <div class="header-actions">
+        <button class="btn-icon" onclick="toggleTheme()" id="theme-toggle" title="Toggle theme">🌙</button>
+        <div id="auth-area"></div>
+      </div>
+    </header>
+
+    <!-- STATS BAR -->
+    <div class="stats-bar">
+      <div class="stat-card hi">
+        <div class="stat-val" id="stat-done">0</div>
+        <div class="stat-lbl">Completed</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-val" id="stat-total">0</div>
+        <div class="stat-lbl">Total Tasks</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-val" id="stat-pct">0%</div>
+        <div class="stat-lbl">Progress</div>
+      </div>
+      <div class="stat-card gr">
+        <div class="stat-val" id="stat-levels">0/13</div>
+        <div class="stat-lbl">Levels Done</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-val" id="stat-remaining">0</div>
+        <div class="stat-lbl">Remaining</div>
+      </div>
+    </div>
+
+    <!-- OVERALL PROGRESS -->
+    <div class="overall-progress">
+      <span class="prog-label">Overall Roadmap</span>
+      <div class="prog-track">
+        <div class="prog-fill" id="overall-fill" style="width:0%"></div>
+      </div>
+      <span class="prog-pct" id="overall-pct">0%</span>
+    </div>
+
+    <!-- SYNC BAR -->
+    <div class="sync-bar">
+      <div class="sync-dot" id="sync-dot"></div>
+      <span id="sync-text">Local mode</span>
+      <span style="margin-left:auto;font-size:10px;opacity:.6">Healthcare AI Research Roadmap · Mehedi Hassan</span>
+    </div>
+
+    <!-- PAGE BODY -->
+    <div class="page-body">
+      <div class="levels-wrap">
+        <!-- FOCUS CARD -->
+        <div class="focus-card">
+          <div class="focus-eyebrow" id="focus-label">Current Focus</div>
+          <div class="focus-title" id="focus-title">Loading…</div>
+          <div class="focus-sub" id="focus-goal"></div>
+          <div class="focus-bar-track">
+            <div class="focus-bar-fill" id="focus-fill" style="width:0%"></div>
+          </div>
+          <div class="focus-stats" id="focus-pct"></div>
+        </div>
+
+        <!-- LEVELS -->
+        <div id="levels-container"></div>
+      </div>
+
+      <!-- RIGHT PANEL -->
+      <div class="right-panel">
+        <div class="panel-card">
+          <div class="panel-title">🏅 Achievements</div>
+          <div class="badge-grid" id="achievements-grid"></div>
+        </div>
+        <div class="panel-card">
+          <div class="panel-title">🎯 Milestones</div>
+          <div class="milestone-list">
+            <div class="milestone-item">
+              <div class="milestone-dot" id="ms-0"></div>
+              <div><div class="milestone-text">Master research foundations</div><div class="milestone-year">Level 0–2 done</div></div>
+            </div>
+            <div class="milestone-item">
+              <div class="milestone-dot" id="ms-1"></div>
+              <div><div class="milestone-text">Medical imaging proficiency</div><div class="milestone-year">Level 3–5 done</div></div>
+            </div>
+            <div class="milestone-item">
+              <div class="milestone-dot" id="ms-2"></div>
+              <div><div class="milestone-text">Advanced AI techniques</div><div class="milestone-year">Level 6–9 done</div></div>
+            </div>
+            <div class="milestone-item">
+              <div class="milestone-dot" id="ms-3"></div>
+              <div><div class="milestone-text">Multimodal & frontier AI</div><div class="milestone-year">Level 10–11 done</div></div>
+            </div>
+            <div class="milestone-item">
+              <div class="milestone-dot" id="ms-4"></div>
+              <div><div class="milestone-text">PhD-ready researcher</div><div class="milestone-year">All levels done</div></div>
+            </div>
+          </div>
+        </div>
+        <div class="panel-card">
+          <div class="panel-title">📚 Quick Resources</div>
+          <div class="resource-list">
+            <a class="resource-link" href="https://docs.monai.io" target="_blank">🔬 MONAI Docs</a>
+            <a class="resource-link" href="https://arxiv.org/list/eess.IV/recent" target="_blank">📄 arXiv Medical Imaging</a>
+            <a class="resource-link" href="https://paperswithcode.com/area/medical" target="_blank">💻 Papers With Code</a>
+            <a class="resource-link" href="https://huggingface.co/models?pipeline_tag=text-classification&language=en&sort=downloads" target="_blank">🤗 HuggingFace Models</a>
+            <a class="resource-link" href="https://physionet.org/content/mimiciii/1.4/" target="_blank">🏥 MIMIC-III Access</a>
+            <a class="resource-link" href="https://adni.loni.usc.edu/" target="_blank">🧠 ADNI Dataset</a>
+            <a class="resource-link" href="https://www.youtube.com/@statquest" target="_blank">📊 StatQuest YouTube</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- MOBILE TOGGLE -->
+<button class="mobile-toggle" onclick="toggleSidebar()">☰</button>
+<div class="sidebar-overlay" id="sidebar-overlay" onclick="closeSidebar()"></div>
+
+<!-- TOAST CONTAINER -->
+<div class="toast-container" id="toast-container"></div>
+
+<!-- LOGIN MODAL -->
+<div class="modal-overlay" id="login-modal">
+  <div class="modal">
+    <h2>Welcome back</h2>
+    <p>Sign in to track your research progress and save notes.</p>
+    <div class="form-group">
+      <label class="form-label">Username</label>
+      <input class="form-input" type="text" id="login-username" placeholder="Enter username" autocomplete="username">
+    </div>
+    <div class="form-group">
+      <label class="form-label">Password</label>
+      <input class="form-input" type="password" id="login-password" placeholder="Enter password" autocomplete="current-password">
+    </div>
+    <div class="form-error" id="login-error">Invalid username or password</div>
+    <button class="btn-primary" id="login-btn" onclick="submitLogin()">Login</button>
+    <button class="btn-secondary" onclick="hideLoginModal()">Cancel</button>
+  </div>
+</div>
+
+<!-- SETUP MODAL -->
+<div class="modal-overlay" id="setup-modal">
+  <div class="modal setup-modal">
+    <h2>Google Sheets Sync</h2>
+    <p>Connect your progress to Google Sheets for persistent storage across devices.</p>
+    <div class="setup-step">
+      <h4>Step 1: Create a Google Sheet</h4>
+      <p>Go to sheets.google.com and create a new spreadsheet.</p>
+    </div>
+    <div class="setup-step">
+      <h4>Step 2: Open Apps Script</h4>
+      <p>Extensions → Apps Script. Paste the <code>apps-script.js</code> code.</p>
+    </div>
+    <div class="setup-step">
+      <h4>Step 3: Deploy as Web App</h4>
+      <p>Deploy → New deployment → Web App → Execute as: Me → Anyone can access → Deploy.</p>
+    </div>
+    <div class="setup-step">
+      <h4>Step 4: Paste the Web App URL</h4>
+      <p>Copy the deployment URL and paste it below.</p>
+    </div>
+    <div class="form-group" style="margin-top:14px">
+      <label class="form-label">Google Apps Script URL</label>
+      <input class="form-input" type="url" id="gas-url-input" placeholder="https://script.google.com/macros/s/...">
+    </div>
+    <button class="btn-primary" onclick="saveGasUrl()">Connect & Sync</button>
+    <button class="btn-secondary" onclick="hideSetupModal()">Cancel</button>
+  </div>
+</div>
+
+<script>
+"use strict";
+// ============================================================
+// CREDENTIALS
+// ============================================================
+const VALID_USERNAME = "0mehedihasan";
+// SHA-256 of "research2026!"
+const PASSWORD_HASH = "4f7884c51d13e5f9fa01064085cb63ca1c16cfc92f72daef8c6a93d0ddc6a16c";
+
+// ============================================================
+// CONFIG
+// ============================================================
+const CONFIG = {
+  SESSION_KEY: "hcar_session_v2",
+  THEME_KEY: "hcar_theme_v2",
+  SYNC_DEBOUNCE: 1600,
+};
+
+// ============================================================
+// STATE
+// ============================================================
+const STATE = {
+  isAuthenticated: false,
+  completedTasks: {},
+  notes: {},
+  gasUrl: "",
+  syncStatus: "idle",
+  lastSynced: null,
+  searchQuery: "",
+  theme: "light",
+};
+
+// ============================================================
+// ROADMAP DATA
+// ============================================================
+const LEVELS = [
+  {
+    id: 0, label: "Level 0", title: "Research Foundation",
+    goal: "Become a scientist, not just a coder",
+    color: "#14B8A6", bg: "rgba(20,184,166,0.12)", text: "#0f766e",
+    sections: [
+      { title: "Research Methodology", tasks: [
+        { title: "Hypothesis formulation", desc: "Learn to turn a problem into a testable hypothesis. Practice: given 'MRI can detect Alzheimer's early', write 3 specific testable hypotheses.", tags: ["concept"] },
+        { title: "Research question design", desc: "PICO framework (Population, Intervention, Comparison, Outcome). Write PICO for your cognitive decline paper.", tags: ["concept"] },
+        { title: "Experimental design", desc: "Understand controlled experiments, ablation studies, and baselines. Know why baselines are non-negotiable in ML papers.", tags: ["concept"] },
+        { title: "Internal validity", desc: "Understand confounders, selection bias, data leakage. Why your test set must never touch training.", tags: ["concept"] },
+        { title: "External validity / Generalizability", desc: "Why a model trained on US hospital MRIs may fail in Bangladesh. Learn domain shift and dataset diversity.", tags: ["concept"] },
+        { title: "Literature review methodology", desc: "Use Google Scholar, Semantic Scholar, PubMed. Learn citation tracking (cited by / references chain). Read 1 systematic review in medical AI.", tags: ["resource","tool"] },
+        { title: "Reproducibility principles", desc: "Seeds, environment files, model checkpoints. Read: 'Reproducibility in Machine Learning' checklist by ML Reproducibility Challenge.", tags: ["concept"] },
+      ]},
+      { title: "Statistics — Must Know", tasks: [
+        { title: "Hypothesis testing — p-values, t-test, z-test", desc: "Resource: StatQuest YouTube — 'p-values clearly explained'. Do 5 practice problems.", tags: ["resource"] },
+        { title: "Confidence intervals and bootstrapping", desc: "Why CI matters more than p-value alone in medical AI. Implement bootstrap CI in Python using scipy.", tags: ["concept","tool"] },
+        { title: "ANOVA — one-way and two-way", desc: "When you have 3+ groups to compare (e.g., 3 MRI sequences). StatQuest: 'ANOVA' series.", tags: ["resource"] },
+        { title: "McNemar test", desc: "Used to compare two classifiers on the SAME dataset. Critical for your papers. Must implement manually.", tags: ["concept"] },
+        { title: "DeLong test for AUC comparison", desc: "Compare two models' AUC curves statistically. Use Python: scipy or pingouin library.", tags: ["tool"] },
+        { title: "ROC curve, AUC, sensitivity, specificity", desc: "The clinical metrics. Know how to compute and interpret. Understand operating point selection in clinical settings.", tags: ["concept"] },
+        { title: "Calibration — ECE, reliability diagrams", desc: "A model can have high AUC but be poorly calibrated. Critical in medical AI. Use: netcal Python library.", tags: ["concept","tool"] },
+        { title: "Power analysis and sample size", desc: "How many patients do you need? Use G*Power tool. Important for clinical study design.", tags: ["tool"] },
+      ]},
+      { title: "Scientific Writing", tasks: [
+        { title: "Abstract structure (structured vs unstructured)", desc: "Background / Objective / Methods / Results / Conclusion. Write a structured abstract for one of your existing papers.", tags: ["concept"] },
+        { title: "Introduction — funnel structure", desc: "Broad problem → specific gap → your contribution. Study 3 MICCAI papers' introductions.", tags: ["concept"] },
+        { title: "Related work — thematic grouping", desc: "Don't list papers chronologically. Group by theme. Practice: write related work for your MRI thesis.", tags: ["concept"] },
+        { title: "Methodology — reproducible writing", desc: "Someone must be able to re-implement from your Methods section alone. Include: dataset, preprocessing, architecture, training details, evaluation.", tags: ["concept"] },
+        { title: "Results — tables and figures", desc: "Use LaTeX tables (booktabs style). Every figure needs a caption that stands alone. Use matplotlib/seaborn for clean plots.", tags: ["tool"] },
+        { title: "Discussion — claim only what you showed", desc: "Avoid over-claiming. Use hedging language: 'suggests', 'indicates'. Compare to prior work explicitly.", tags: ["concept"] },
+        { title: "Limitations section", desc: "Required by top venues. Covers: small dataset, single center, retrospective design, class imbalance. Write one for your current work.", tags: ["concept"] },
+        { title: "LaTeX — basic to intermediate", desc: "Use Overleaf. Learn: equations, tables (booktabs), figures, bibliography (BibTeX), cross-referencing. Template: MICCAI or NeurIPS.", tags: ["tool"] },
+        { title: "Peer review — how to review a paper", desc: "Read: 'How to Write a Good Review' (NeurIPS reviewer guidelines). Review one paper from your field critically.", tags: ["resource"] },
+      ]},
+    ],
+    deliverable: "Critically review one published paper from MICCAI or MIDL. Write a structured review (summary, strengths, weaknesses, reproducibility, verdict)."
+  },
+  {
+    id: 1, label: "Level 1", title: "Classical ML & Explainable AI",
+    goal: "Master ML fundamentals with tabular medical data",
+    color: "#3B82F6", bg: "rgba(59,130,246,0.1)", text: "#1d4ed8",
+    sections: [
+      { title: "Classical ML Algorithms", tasks: [
+        { title: "Logistic Regression — theory + implementation", desc: "Understand log-odds, sigmoid, decision boundary. Implement from scratch in NumPy. Then use sklearn.", tags: ["concept","tool"] },
+        { title: "Random Forest — bagging + feature importance", desc: "Understand bootstrap aggregating, out-of-bag error, Gini impurity. Use feature_importances_ for XAI.", tags: ["concept"] },
+        { title: "XGBoost — gradient boosting theory", desc: "Read XGBoost paper (Chen & Guestrin, 2016). Implement on a clinical tabular dataset. Tune: n_estimators, max_depth, learning_rate.", tags: ["resource","tool"] },
+        { title: "LightGBM and CatBoost", desc: "Know when to use each. LightGBM: speed on large data. CatBoost: categorical features. Try both on same dataset.", tags: ["tool"] },
+        { title: "Cross-validation — k-fold, stratified, group k-fold", desc: "Group k-fold critical for patient data (avoid data leakage across patients). Always use stratified for class imbalance.", tags: ["concept"] },
+      ]},
+      { title: "ML Fundamentals", tasks: [
+        { title: "Bias-variance tradeoff", desc: "Plot learning curves for underfitting vs overfitting. Know how model complexity affects each.", tags: ["concept"] },
+        { title: "Feature engineering for clinical data", desc: "Age, BMI, labs, imaging features. Handle missing values: MICE imputation. Know mean/median vs model-based imputation.", tags: ["concept","tool"] },
+        { title: "Data leakage — all types", desc: "Target leakage, temporal leakage, patient leakage. This is the #1 mistake in medical ML. Read: 'Leakage in Data Mining' (Kaufman 2012).", tags: ["concept","resource"] },
+        { title: "Class imbalance handling", desc: "SMOTE, class weights, threshold tuning, precision-recall curves. Know when NOT to use SMOTE (test set must be untouched).", tags: ["concept","tool"] },
+        { title: "Hyperparameter tuning — Optuna or GridSearch", desc: "Prefer Optuna (Bayesian). Know search space design for medical data.", tags: ["tool"] },
+      ]},
+      { title: "Explainable AI (XAI) — Core", tasks: [
+        { title: "SHAP — SHapley Additive exPlanations", desc: "Install shap library. Learn TreeExplainer (fast for tree models), KernelExplainer (model-agnostic). Plot: waterfall, beeswarm, bar, force plots.", tags: ["tool"] },
+        { title: "SHAP for clinical models", desc: "Interpret SHAP for your PPI or cognitive decline paper. What features drive predictions? Validate with clinical domain knowledge.", tags: ["concept"] },
+        { title: "LIME — Local Interpretable Model-agnostic Explanations", desc: "Use lime library. Know the difference: SHAP is global + local; LIME is local only. Know LIME's limitations (instability).", tags: ["tool"] },
+        { title: "Permutation feature importance", desc: "Model-agnostic. Shuffle one feature at a time, measure performance drop. Compare to SHAP.", tags: ["concept"] },
+        { title: "Partial Dependence Plots (PDP) and ICE plots", desc: "Visualize feature effect across its range. Use sklearn's PartialDependenceDisplay.", tags: ["tool"] },
+      ]},
+    ],
+    deliverable: "Reproduce a published clinical ML paper. Add SHAP explanations, McNemar test vs baseline, and CI for AUC."
+  },
+  {
+    id: 2, label: "Level 2", title: "Deep Learning with PyTorch",
+    goal: "Implement any paper from scratch",
+    color: "#6366F1", bg: "rgba(99,102,241,0.1)", text: "#4338ca",
+    sections: [
+      { title: "PyTorch Core", tasks: [
+        { title: "Tensors — creation, operations, broadcasting", desc: "torch.tensor, torch.zeros, torch.randn, einsum. Understand broadcasting rules. Do: 10 tensor operation exercises.", tags: ["tool"] },
+        { title: "Autograd — computational graph, backward()", desc: "Understand how gradients flow. Manually trace gradient of a 2-layer network. No nn.Module yet.", tags: ["concept"] },
+        { title: "nn.Module — custom layers and models", desc: "Write a custom Linear layer from scratch. Understand __init__ vs forward. Compose layers.", tags: ["tool"] },
+        { title: "Dataset and DataLoader", desc: "Custom Dataset class with __len__ and __getitem__. Use DataLoader with num_workers, pin_memory. Handle augmentation inside Dataset.", tags: ["tool"] },
+        { title: "Training loop — from scratch", desc: "optimizer.zero_grad(), loss.backward(), optimizer.step(). Add: validation loop, best model checkpoint, early stopping.", tags: ["concept","tool"] },
+        { title: "Mixed precision training (torch.cuda.amp)", desc: "GradScaler and autocast. Required for 3D MRI models. Reduces memory 2x, speeds training.", tags: ["tool"] },
+        { title: "Learning rate schedulers", desc: "CosineAnnealingLR, ReduceLROnPlateau, OneCycleLR. Know when to use each.", tags: ["concept"] },
+        { title: "Experiment tracking — Weights & Biases or MLflow", desc: "Log: loss, metrics, hyperparameters, gradients. Use wandb.log(). Essential for thesis.", tags: ["tool"] },
+      ]},
+      { title: "CNN Architectures — Understand Not Just Use", tasks: [
+        { title: "AlexNet — read the paper", desc: "Original 2012 paper by Krizhevsky. Understand: ReLU, dropout, data augmentation, weight init. Implement in PyTorch.", tags: ["resource","tool"] },
+        { title: "VGG — depth over width", desc: "VGG16/19. Understand 3x3 conv stacking. Know why it's slow vs modern models.", tags: ["concept"] },
+        { title: "ResNet — residual connections", desc: "Read He et al. 2015. Implement BasicBlock and Bottleneck. Understand identity shortcut vs projection. Most important CNN to understand.", tags: ["resource","concept"] },
+        { title: "DenseNet — dense connectivity", desc: "Read Huang et al. 2017. Each layer connects to all subsequent layers. Important for medical imaging.", tags: ["resource"] },
+        { title: "EfficientNet — compound scaling", desc: "Read Tan & Le 2019. Understand compound coefficient. Use timm library for pretrained EfficientNets.", tags: ["resource","tool"] },
+        { title: "Transfer learning — fine-tuning strategies", desc: "Freeze early layers, fine-tune late layers. Linear probing vs full fine-tuning. Layer-wise LR decay. Critical for medical imaging with small datasets.", tags: ["concept"] },
+      ]},
+    ],
+    deliverable: "Implement ResNet-50 from scratch in PyTorch (no torchvision). Train on medical image dataset. Beat a baseline with transfer learning. Track everything in W&B."
+  },
+  {
+    id: 3, label: "Level 3", title: "Medical Imaging Foundations",
+    goal: "Become fluent in MRI and medical image data",
+    color: "#EC4899", bg: "rgba(236,72,153,0.1)", text: "#be185d",
+    sections: [
+      { title: "MRI Physics & Sequences", tasks: [
+        { title: "MRI basics — magnetic resonance physics", desc: "T1 and T2 relaxation times. Proton density. Why water is bright on T2 and dark on T1. Watch: Khan Academy MRI series.", tags: ["resource"] },
+        { title: "T1-weighted MRI — anatomy", desc: "Fat bright, water dark, gray matter vs white matter. Used for: anatomy, tumor boundaries (with contrast).", tags: ["concept"] },
+        { title: "T2-weighted MRI — pathology detection", desc: "Water bright. Used for: edema, lesions, MS plaques, tumor edema. Know: T2 FLAIR removes CSF signal.", tags: ["concept"] },
+        { title: "FLAIR — Fluid Attenuated Inversion Recovery", desc: "T2 with CSF nulled. Best for: white matter lesions, MS, stroke. Used in BraTS challenge.", tags: ["concept"] },
+        { title: "T1CE — T1 with Contrast Enhancement", desc: "Gadolinium highlights blood-brain barrier breakdown. Used for: active tumor core, metastases, glioblastoma.", tags: ["concept"] },
+        { title: "DWI and ADC — diffusion imaging", desc: "Stroke detection, cellularity in tumors. ADC map quantifies diffusion. Know: restricted diffusion = low ADC = bright DWI.", tags: ["concept"] },
+        { title: "fMRI — functional MRI (bonus)", desc: "BOLD signal, resting-state networks, task-based fMRI. Important for cognitive decline / Alzheimer's research.", tags: ["concept"] },
+      ]},
+      { title: "Other Modalities", tasks: [
+        { title: "CT — Hounsfield Units (HU)", desc: "HU ranges: air=-1000, water=0, bone=+1000, fat=-100 to -50. Know windowing (brain window, lung window, bone window).", tags: ["concept"] },
+        { title: "PET — Metabolic imaging + SUV", desc: "Standardized Uptake Value (SUV). Cancer staging, brain metabolism (FDG-PET for Alzheimer's). PET-CT fusion.", tags: ["concept"] },
+        { title: "Histopathology slides (WSI)", desc: "Whole Slide Imaging. Stains: H&E, IHC. Resolution levels (20x, 40x objective). Patch-based processing. Growing field.", tags: ["concept"] },
+        { title: "Ultrasound", desc: "B-mode, Doppler. Artifacts: shadowing, enhancement. Real-time nature.", tags: ["concept"] },
+      ]},
+      { title: "Medical Data Formats", tasks: [
+        { title: "DICOM — Digital Imaging and Communications in Medicine", desc: "Install pydicom. Read a DICOM file: dcm.pixel_array, dcm.StudyDate, dcm.Modality. Understand DICOM tags. Handle DICOM series (slice ordering).", tags: ["tool"] },
+        { title: "NIfTI — Neuroimaging Informatics Technology Initiative", desc: "Install nibabel. Load: nib.load(). Get: .get_fdata(), .affine, .header. Know voxel size (spacing). Convert DICOM to NIfTI using dcm2niix tool.", tags: ["tool"] },
+        { title: "NRRD format", desc: "Common in 3D Slicer. Use SimpleITK to load. Understand coordinate systems.", tags: ["tool"] },
+        { title: "SimpleITK — the essential preprocessing library", desc: "Resampling, registration, intensity normalization. Use for: spacing normalization, orientation fixes, brain extraction.", tags: ["tool"] },
+        { title: "ITK-SNAP and 3D Slicer", desc: "Visualization tools for MRI. Load your BraTS data. Visualize axial/coronal/sagittal planes. Check your segmentation masks.", tags: ["tool"] },
+        { title: "Dataset: BraTS 2023 Challenge", desc: "Brain Tumor Segmentation. 4 modalities (T1, T1CE, T2, FLAIR) + segmentation labels. Download, load, and visualize. This is your benchmark dataset.", tags: ["resource"] },
+        { title: "Dataset: ADNI — Alzheimer's Disease Neuroimaging Initiative", desc: "Apply for access at adni.loni.usc.edu. Critical for your cognitive decline research.", tags: ["resource"] },
+      ]},
+    ],
+    deliverable: "Load a BraTS MRI case. Display all 4 modalities side by side with tumor mask overlay. Write a Python script that loads any NIfTI, resamples to 1mm isotropic, and normalizes intensity."
+  },
+  {
+    id: 4, label: "Level 4", title: "MONAI — Medical AI Framework",
+    goal: "Build production-ready medical AI pipelines",
+    color: "#10B981", bg: "rgba(16,185,129,0.1)", text: "#047857",
+    sections: [
+      { title: "MONAI Data Pipeline", tasks: [
+        { title: "Install MONAI and understand its design philosophy", desc: "pip install monai. Read MONAI overview docs. Understand: domain-specific, composable, reproducible. Docs: docs.monai.io", tags: ["tool","resource"] },
+        { title: "Dataset vs CacheDataset vs SmartCacheDataset", desc: "Dataset: loads on-the-fly. CacheDataset: caches transformed data in RAM. SmartCache: caches subset. Know when to use each based on RAM + disk speed.", tags: ["concept"] },
+        { title: "PersistentDataset", desc: "Caches to disk. Best for: large datasets with slow CPU transforms. First epoch slow, subsequent epochs fast.", tags: ["tool"] },
+        { title: "DataLoader configuration for MRI", desc: "num_workers, pin_memory, prefetch_factor. For 3D MRI: usually 2-4 workers to avoid RAM explosion. Profile your data loading bottleneck.", tags: ["concept"] },
+      ]},
+      { title: "MONAI Transforms — WHY not just HOW", tasks: [
+        { title: "LoadImaged — why MONAI uses metadata", desc: "Loads image + stores meta_dict (spacing, affine, filename). WHY: spacing info needed for resampling. Always preserve meta_dict.", tags: ["concept"] },
+        { title: "EnsureChannelFirstd", desc: "WHY: MONAI expects (C, H, W, D). Medical files are often (H, W, D) without channel. Always add after LoadImaged.", tags: ["concept"] },
+        { title: "Orientationd — axcodes='RAS'", desc: "WHY: MRI scanners use different coordinate orientations (LPS, RAS, etc.). Standardize to RAS before training. Prevents systematic errors.", tags: ["concept"] },
+        { title: "Spacingd — voxel size normalization", desc: "WHY: MRI voxel size varies across scanners. Models expect uniform spacing. Set pixdim=(1.0, 1.0, 1.0).", tags: ["concept"] },
+        { title: "NormalizeIntensityd and ScaleIntensityRanged", desc: "WHY: MRI has no absolute intensity scale (unlike CT HU). Use z-score norm per-volume. CT: use ScaleIntensityRanged with HU clipping.", tags: ["concept"] },
+        { title: "CropForegroundd — remove empty background", desc: "WHY: MRI volumes have large black borders. Removing reduces computation. Source='label' if using segmentation.", tags: ["concept"] },
+        { title: "RandSpatialCropd and SpatialPadd", desc: "WHY: 3D MRI too large for GPU. Crop random patches during training, pad to fixed size. Balance between context and GPU memory.", tags: ["concept"] },
+        { title: "Data augmentation — RandFlipd, RandRotate90d, RandGaussianNoised", desc: "WHY: Medical datasets small. Augmentation prevents overfitting. Only augment TRAINING set. Seed for reproducibility.", tags: ["concept"] },
+        { title: "Compose — building transform pipelines", desc: "Chain transforms in order. Always: Load → Channel → Orient → Space → Normalize → Crop → Augment. Order matters.", tags: ["concept"] },
+      ]},
+      { title: "MONAI Models", tasks: [
+        { title: "UNet in MONAI", desc: "monai.networks.nets.UNet. Parameters: spatial_dims=3, in_channels, out_channels, channels, strides. Understand skip connections for segmentation.", tags: ["tool"] },
+        { title: "SegResNet — VAE regularization", desc: "Used in BraTS winning solutions. VAE branch adds regularization. Try for tumor segmentation.", tags: ["tool"] },
+        { title: "UNETR — Transformer encoder + CNN decoder", desc: "ViT encoder extracts global features, CNN decoder reconstructs segmentation. Sets new SOTA on BraTS.", tags: ["tool"] },
+        { title: "SwinUNETR — shifted window transformer", desc: "Most efficient transformer for 3D MRI. Current SOTA on multiple benchmarks. Read paper: Hatamizadeh et al. 2022.", tags: ["tool","resource"] },
+        { title: "MONAI loss functions", desc: "DiceLoss, DiceCELoss, FocalLoss. Know: DiceCELoss = weighted sum of Dice + CrossEntropy. Better than Dice alone for class imbalance.", tags: ["concept"] },
+        { title: "MONAI metrics", desc: "DiceMetric, HausdorffDistanceMetric, SurfaceDistanceMetric. Compute per-class. Average at epoch end.", tags: ["tool"] },
+      ]},
+    ],
+    deliverable: "Full MONAI pipeline — Load BraTS → Orient+Resample+Normalize → Train SwinUNETR → Evaluate Dice per tumor region (ET, TC, WT) → Visualize predictions with ITK-SNAP."
+  },
+  {
+    id: 5, label: "Level 5", title: "3D Medical Imaging & Volumetric Learning",
+    goal: "Handle the full 3D nature of MRI",
+    color: "#F59E0B", bg: "rgba(245,158,11,0.1)", text: "#b45309",
+    sections: [
+      { title: "3D Deep Learning Concepts", tasks: [
+        { title: "3D convolutions — memory vs performance", desc: "3D conv memory: O(C_in × C_out × D × H × W). A 3D ResNet-50 on 128³ input = 20GB+. Understand memory budgeting.", tags: ["concept"] },
+        { title: "3D ResNet — R3D and Med3D", desc: "MedicalNet (Tencent) = ResNet pretrained on 8 medical segmentation datasets. Use as feature extractor. GitHub: Tencent/MedicalNet.", tags: ["tool","resource"] },
+        { title: "3D DenseNet", desc: "Dense connections in 3D. Very memory-heavy but strong features. Use with gradient checkpointing to save memory.", tags: ["tool"] },
+        { title: "Patch-based training strategy", desc: "WHY: Full 3D MRI (240×240×155) too large for GPU. Extract random 128³ patches during training. Aggregate predictions at test time.", tags: ["concept"] },
+        { title: "Whole-volume training with sliding window inference", desc: "Train on patches, infer on full volume with sliding window. MONAI sliding_window_inference(). Overlap ratio: 0.5 typical.", tags: ["concept","tool"] },
+        { title: "Gradient checkpointing for memory efficiency", desc: "torch.utils.checkpoint. Trades compute for memory. Enables larger batch sizes or models.", tags: ["tool"] },
+        { title: "Mixed precision (FP16) for 3D models", desc: "Essential. Without it: OOM on a single 3D volume. With it: 2x more memory, 1.5-3x speed. Always use with 3D MRI.", tags: ["concept"] },
+      ]},
+      { title: "3D Classification Projects", tasks: [
+        { title: "MRI-based classification pipeline", desc: "Task: predict age group / cognitive status from MRI. Dataset: ADNI or OASIS. Architecture: 3D ResNet + global average pooling.", tags: ["concept"] },
+        { title: "Multi-scale feature extraction", desc: "Use features from multiple resolutions. FPN (Feature Pyramid Network) for 3D. Captures both local and global brain patterns.", tags: ["concept"] },
+        { title: "Weakly supervised learning — scan-level labels only", desc: "When you only have diagnosis label, not pixel labels. Use: CAM (Class Activation Mapping) or MIL (Multiple Instance Learning).", tags: ["concept"] },
+      ]},
+    ],
+    deliverable: "3D MRI classification model for Alzheimer's detection (NC vs MCI vs AD). Use MedicalNet as backbone. Patch training + sliding window inference. Report: accuracy, AUC, SHAP for clinical features."
+  },
+  {
+    id: 6, label: "Level 6", title: "Medical Image Segmentation",
+    goal: "Master the most important task in medical imaging",
+    color: "#EF4444", bg: "rgba(239,68,68,0.1)", text: "#b91c1c",
+    sections: [
+      { title: "Segmentation Fundamentals", tasks: [
+        { title: "Semantic vs instance vs panoptic segmentation", desc: "Medical: usually semantic (each pixel = class) or instance (each tumor instance labeled separately). Know the difference.", tags: ["concept"] },
+        { title: "Dice loss — derivation and intuition", desc: "Dice = 2TP / (2TP + FP + FN). Handles class imbalance naturally (small tumors). Derive the gradient manually.", tags: ["concept"] },
+        { title: "Hausdorff Distance — clinical relevance", desc: "Measures boundary accuracy. Clinical relevance: surgical planning requires precise tumor boundary. HD95 (95th percentile) preferred.", tags: ["concept"] },
+        { title: "Evaluation: per-class vs average Dice", desc: "BraTS evaluates: ET (enhancing tumor), TC (tumor core), WT (whole tumor). Report all three, not just mean.", tags: ["concept"] },
+      ]},
+      { title: "Segmentation Architectures", tasks: [
+        { title: "U-Net — the original (Ronneberger 2015)", desc: "Read the paper. Implement from scratch. Encoder-decoder with skip connections. Skip connections preserve spatial info. Foundation of all medical segmentation.", tags: ["resource","tool"] },
+        { title: "Attention U-Net", desc: "Adds attention gates to skip connections. Focuses on relevant regions. Read Oktay et al. 2018. Good for small lesions.", tags: ["resource"] },
+        { title: "nnU-Net — the automated pipeline", desc: "Self-configuring segmentation framework. Given dataset → automatically sets preprocessing, architecture, training. SOTA on 23+ medical segmentation tasks. Must use as baseline.", tags: ["tool","resource"] },
+        { title: "TransUNet", desc: "ViT encoder + U-Net decoder. Hybrid CNN-Transformer. Read Chen et al. 2021. Understand patching of 2D feature maps.", tags: ["resource"] },
+        { title: "UNETR and SwinUNETR (repeat from MONAI)", desc: "Train UNETR and SwinUNETR on BraTS. Compare to nnUNet baseline. Document differences.", tags: ["tool"] },
+        { title: "SegFormer — efficient transformer for segmentation", desc: "No positional encoding, hierarchical features, lightweight decoder. Fast and accurate. Try on 2D histopathology.", tags: ["tool"] },
+      ]},
+      { title: "Advanced Segmentation Topics", tasks: [
+        { title: "Semi-supervised segmentation", desc: "Use unlabeled data (abundant) + labeled data (scarce). Methods: pseudo-labeling, consistency regularization, Mean Teacher model.", tags: ["concept"] },
+        { title: "Weakly-supervised segmentation", desc: "Use bounding box or scribble annotations instead of full masks. Cheaper to annotate. Methods: GrabCut, constrained CNNs.", tags: ["concept"] },
+        { title: "Active learning for annotation efficiency", desc: "Select most informative samples for radiologist to annotate. Methods: uncertainty sampling, core-set. Practical for hospital deployment.", tags: ["concept"] },
+        { title: "Test-time augmentation (TTA) for segmentation", desc: "Flip+rotate at inference, average predictions. Improves Dice by 1-3%. Always do TTA in competitions.", tags: ["concept"] },
+      ]},
+    ],
+    deliverable: "Tumor segmentation on BraTS 2023. Pipeline: nnUNet baseline → SwinUNETR → compare with Wilcoxon test → visualize failure cases → discuss clinical implications."
+  },
+  {
+    id: 7, label: "Level 7", title: "Vision Transformers in Medical Imaging",
+    goal: "Modern medical AI — understand attention-based models",
+    color: "#8B5CF6", bg: "rgba(139,92,246,0.1)", text: "#6d28d9",
+    sections: [
+      { title: "Attention Mechanism — Build from Scratch", tasks: [
+        { title: "Scaled dot-product attention", desc: "Attention(Q,K,V) = softmax(QK^T/√d_k)V. Implement in PyTorch without any library. Understand why √d_k scaling.", tags: ["concept"] },
+        { title: "Multi-head attention", desc: "8 or 16 heads. Each head learns different attention patterns. Concatenate and project. Why multi-head: different aspects of the input.", tags: ["concept"] },
+        { title: "Positional encoding — absolute and relative", desc: "Absolute: sine/cosine (original Transformer). Relative: used in Swin Transformer. Medical images need position info (anatomy is position-dependent).", tags: ["concept"] },
+        { title: "Self-attention complexity: O(n²)", desc: "Quadratic in sequence length. 3D MRI patch sequence = very long. This is why efficient attention needed for medical imaging.", tags: ["concept"] },
+      ]},
+      { title: "Vision Transformer Architectures", tasks: [
+        { title: "ViT — Vision Transformer (Dosovitskiy 2020)", desc: "Read the paper. Patch embedding (16x16 patches). CLS token. Standard transformer encoder. Pretrain: need ImageNet-21k. Fine-tune on medical.", tags: ["resource"] },
+        { title: "DeiT — Data-efficient Image Transformers", desc: "ViT without large-scale pretraining data. Uses distillation token. Better for small medical datasets.", tags: ["resource"] },
+        { title: "Swin Transformer — shifted windows", desc: "W-MSA (window attention) + SW-MSA (shifted window). O(n) complexity. Hierarchical features. The current best architecture for medical image segmentation.", tags: ["resource"] },
+        { title: "Comparison study: CNN vs ViT on medical data", desc: "CNN: translation equivariance, less data-hungry. ViT: global context, needs more data or pretraining. Run comparison on your dataset.", tags: ["concept"] },
+        { title: "MAE — Masked Autoencoder pretraining for medical images", desc: "Mask 75% of patches, reconstruct. Learn powerful representations without labels. MedMAE pretrained on medical images. Important for your Level 11.", tags: ["concept"] },
+      ]},
+    ],
+    deliverable: "Experiment report comparing ResNet-50 vs ViT-Base vs SwinTransformer on BraTS. Statistical comparison (DeLong test for AUC). Visualize attention maps."
+  },
+  {
+    id: 8, label: "Level 8", title: "Clinical NLP",
+    goal: "Extract knowledge from clinical text",
+    color: "#84CC16", bg: "rgba(132,204,22,0.1)", text: "#3f6212",
+    sections: [
+      { title: "NLP Foundations", tasks: [
+        { title: "Tokenization — BPE, WordPiece, SentencePiece", desc: "Byte-Pair Encoding: merge frequent character pairs. WordPiece: BERT's method. Know: tokenizer vocabulary, subword units, [UNK] token.", tags: ["concept"] },
+        { title: "Word embeddings — Word2Vec, GloVe, FastText", desc: "Train Word2Vec on clinical notes corpus. Understand: CBOW vs Skip-gram. Know why contextual embeddings (BERT) replace static ones.", tags: ["concept"] },
+        { title: "Sequence tasks in clinical NLP", desc: "NER (named entity recognition), RE (relation extraction), classification, summarization, QA. Know which clinical task maps to which NLP task.", tags: ["concept"] },
+        { title: "Clinical NLP challenges", desc: "Abbreviations (MI=myocardial infarction), negation detection ('no chest pain'), uncertainty ('possible pneumonia'), de-identification (HIPAA). These don't exist in general NLP.", tags: ["concept"] },
+      ]},
+      { title: "BERT and Transformers for Clinical Text", tasks: [
+        { title: "BERT — architecture and pretraining", desc: "Read BERT paper (Devlin 2018). MLM + NSP. 12 layers, 768 hidden, 12 heads for BERT-base.", tags: ["resource"] },
+        { title: "Fine-tuning BERT for classification", desc: "[CLS] token → Linear layer → Softmax. HuggingFace Trainer API. Dataset: MIMIC-III clinical notes (apply for access at physionet.org).", tags: ["tool","resource"] },
+        { title: "BioBERT — pretrained on PubMed + PMC", desc: "Lee et al. 2020. Better than BERT on biomedical NER, RE, QA. Use for research paper NLP.", tags: ["tool","resource"] },
+        { title: "ClinicalBERT — pretrained on MIMIC-III", desc: "Alsentzer et al. 2019. Use for: clinical note classification, discharge summary analysis. Load from HuggingFace: 'emilyalsentzer/Bio_ClinicalBERT'.", tags: ["tool","resource"] },
+        { title: "PubMedBERT — pretrained from scratch on PubMed", desc: "Gu et al. 2021. No general text in pretraining — pure biomedical. SOTA on BioNLP benchmarks.", tags: ["tool","resource"] },
+        { title: "GatorTron — large clinical language model", desc: "45B parameter model trained on de-identified clinical notes. SOTA on clinical NLP. Yang et al. 2022. Read for PhD-level awareness.", tags: ["resource"] },
+        { title: "RoBERTa and ALBERT — improvements to BERT", desc: "RoBERTa: no NSP, larger batches, more data = better. ALBERT: parameter sharing, faster. Know when to use over BERT.", tags: ["concept"] },
+      ]},
+      { title: "HuggingFace Ecosystem", tasks: [
+        { title: "Transformers library — full mastery", desc: "AutoModel, AutoTokenizer, AutoModelForSequenceClassification. pipeline(). Know: from_pretrained(), save_pretrained(), push_to_hub().", tags: ["tool"] },
+        { title: "Datasets library", desc: "load_dataset(), map(), filter(), train_test_split(). Handle MIMIC-III locally as custom dataset.", tags: ["tool"] },
+        { title: "Trainer and TrainingArguments", desc: "Define TrainingArguments: lr, batch_size, epochs, evaluation_strategy, metric_for_best_model. Use compute_metrics callback.", tags: ["tool"] },
+        { title: "Token classification — NER", desc: "AutoModelForTokenClassification. Handle: word-to-subword alignment for labels. Use seqeval for NER metrics (F1, precision, recall).", tags: ["tool"] },
+        { title: "PEFT and LoRA for clinical models", desc: "Parameter-efficient fine-tuning. LoRA: train low-rank update matrices. Use peft library. Reduces training params by 99%.", tags: ["tool"] },
+      ]},
+    ],
+    deliverable: "Fine-tune ClinicalBERT on a clinical text classification task. Report: macro-F1, class-wise metrics, confusion matrix, error analysis."
+  },
+  {
+    id: 9, label: "Level 9", title: "Large Language Models for Healthcare",
+    goal: "Deploy and fine-tune LLMs in medical context",
+    color: "#0EA5E9", bg: "rgba(14,165,233,0.1)", text: "#0369a1",
+    sections: [
+      { title: "LLM Fundamentals", tasks: [
+        { title: "Transformer decoder architecture", desc: "Causal (autoregressive) attention. KV-cache for efficient inference. Understand: next token prediction pretraining.", tags: ["concept"] },
+        { title: "Scale: parameters, tokens, compute (Chinchilla)", desc: "Chinchilla law: optimal model trained on 20x tokens per parameter. Know: GPT-2 (124M) → GPT-3 (175B) → scale effects.", tags: ["concept"] },
+        { title: "Instruction tuning and RLHF", desc: "InstructGPT paper. SFT → Reward Model → PPO. Know: RLHF vs DPO.", tags: ["resource"] },
+        { title: "Context window and long-context strategies", desc: "Clinical notes are long. Position interpolation, RoPE scaling, YaRN. Flash Attention for memory efficiency.", tags: ["concept"] },
+      ]},
+      { title: "Open Source Medical LLMs", tasks: [
+        { title: "Llama 3.1 / 3.2 — Meta's open models", desc: "8B and 70B. Use Ollama locally for 8B. Download from HuggingFace: meta-llama/Meta-Llama-3.1-8B-Instruct.", tags: ["tool"] },
+        { title: "Gemma 2 — Google's efficient models", desc: "2B and 9B. Better than Llama at same size. Medical knowledge strong. Try: google/gemma-2-9b-it.", tags: ["tool"] },
+        { title: "Mistral and Mixtral", desc: "Mistral 7B: beats Llama-2-13B. Mixtral 8x7B: MoE model. Efficient for inference. Try: mistralai/Mistral-7B-Instruct-v0.3.", tags: ["tool"] },
+        { title: "MedLM / Med-PaLM 2 / MedGemini", desc: "Google's medical LLMs. Read papers. MedGemini reaches expert-level on USMLE. Frontier awareness for PhD applications.", tags: ["resource"] },
+        { title: "Meditron — LLaMA fine-tuned on medical guidelines", desc: "EPFL model. Fine-tuned on PubMed + medical guidelines. Good baseline for medical QA.", tags: ["tool","resource"] },
+      ]},
+      { title: "Fine-tuning and Efficient Training", tasks: [
+        { title: "LoRA — Low-Rank Adaptation theory", desc: "W = W₀ + BA where B∈R^(d×r), A∈R^(r×k), r≪min(d,k). Only train A and B. r=8 or 16 typical. Understand: which layers to apply LoRA (q_proj, v_proj).", tags: ["concept"] },
+        { title: "QLoRA — Quantized LoRA", desc: "4-bit NF4 quantization + LoRA. Train 7B model on single 24GB GPU. Use bitsandbytes library + peft. Essential for resource-constrained research.", tags: ["tool"] },
+        { title: "PEFT library — full tutorial", desc: "get_peft_model(), LoraConfig, TaskType.CAUSAL_LM. Merge adapters after training: model.merge_and_unload().", tags: ["tool"] },
+        { title: "RAG — Retrieval Augmented Generation for medical knowledge", desc: "Embed medical textbooks / guidelines. At inference: retrieve relevant chunks, inject into prompt. Use: LangChain + FAISS or ChromaDB.", tags: ["concept","tool"] },
+        { title: "Medical QA datasets — benchmark your model", desc: "MedQA (USMLE), MedMCQA, PubMedQA, BioASQ. Use for evaluation. Compute: accuracy, exact match, F1.", tags: ["resource"] },
+        { title: "Hallucination in medical LLMs — critical issue", desc: "LLMs generate plausible but wrong medical facts. Methods: RAG, grounding, fact-checking layers, uncertainty estimation. This is a major research problem.", tags: ["concept"] },
+      ]},
+    ],
+    deliverable: "Build a Medical QA system using QLoRA fine-tuned Llama-3.1-8B on MedQA dataset. Add RAG with medical guidelines. Compare: base model vs fine-tuned vs RAG augmented."
+  },
+  {
+    id: 10, label: "Level 10", title: "Multimodal Healthcare AI",
+    goal: "Your future PhD direction — fuse imaging + language",
+    color: "#D946EF", bg: "rgba(217,70,239,0.1)", text: "#86198f",
+    sections: [
+      { title: "Multimodal Fusion Theory", tasks: [
+        { title: "Early vs late vs intermediate fusion", desc: "Early: concatenate raw data. Late: ensemble model outputs. Intermediate (cross-attention): most powerful. Know when each is appropriate.", tags: ["concept"] },
+        { title: "Cross-modal attention mechanism", desc: "Query from one modality, Key+Value from another. Allows dynamic alignment. Foundation of modern multimodal models.", tags: ["concept"] },
+        { title: "Contrastive learning — CLIP framework", desc: "Read CLIP paper (Radford 2021). Image encoder + text encoder. Train to maximize cosine similarity of paired (image, text). Enables zero-shot classification.", tags: ["resource"] },
+        { title: "Vision-language alignment challenges in medical domain", desc: "Medical image-report pairs rare. Radiology reports have clinical jargon. Pretraining distribution shift. Your future research area.", tags: ["concept"] },
+      ]},
+      { title: "Medical Multimodal Models", tasks: [
+        { title: "BioViL — BERT + CheXNet for chest X-ray + reports", desc: "Microsoft Research. Contrastive text-image pretraining on MIMIC-CXR. Enables: report generation, visual grounding. Read paper.", tags: ["resource"] },
+        { title: "BiomedCLIP — CLIP pretrained on PMC-15M", desc: "15M biomedical image-text pairs from PubMed Central figures. Zero-shot medical classification. HuggingFace: microsoft/BiomedCLIP-PubMedBERT_256-vit_base_patch16_224.", tags: ["tool","resource"] },
+        { title: "LLaVA — Large Language and Vision Assistant", desc: "Visual instruction tuning. ViT image encoder + LLM. Medical LLaVA: fine-tuned on radiology reports. Architecture: image tokens injected into LLM context.", tags: ["tool","resource"] },
+        { title: "MedGemini and GPT-4V for medical imaging", desc: "Commercial multimodal models. Read benchmark results on medical VQA. Know: RadVQA, PathVQA, SLAKE datasets.", tags: ["resource"] },
+        { title: "MedFlamingo — few-shot medical VQA", desc: "Adapts Flamingo architecture to medical domain. Few-shot learning from clinical examples in context.", tags: ["resource"] },
+      ]},
+      { title: "Your MRI + Clinical Report Projects", tasks: [
+        { title: "MRI + radiology report fusion model", desc: "Task: given MRI + report → predict diagnosis. Architecture: 3D CNN encoder (MRI) + ClinicalBERT (report) → cross-attention fusion → classification.", tags: ["concept"] },
+        { title: "MRI + demographics + clinical variables", desc: "Tabular data fusion. Encode tabular with MLP, fuse with imaging features. Use FiLM (Feature-wise Linear Modulation) for conditioning.", tags: ["concept"] },
+        { title: "MRI + genetics (imaging genomics)", desc: "Predict genetic mutations from MRI. IDH mutation prediction in glioma from MRI. Growing field. Read: imaging genomics review.", tags: ["concept"] },
+        { title: "Multimodal missing modality handling", desc: "Real clinical setting: sometimes MRI missing, sometimes report missing. Methods: masking, modality dropout during training, conditional generation.", tags: ["concept"] },
+        { title: "Report generation from MRI", desc: "Input: MRI volume. Output: structured radiology report. Architecture: CNN/ViT encoder → Transformer decoder. Evaluate with BLEU, ROUGE, CIDEr, RadGraph F1.", tags: ["concept"] },
+      ]},
+    ],
+    deliverable: "MRI + Clinical Report multimodal model. Task: brain tumor grade prediction. Compare: MRI only vs report only vs fusion. Include cross-attention visualization."
+  },
+  {
+    id: 11, label: "Level 11", title: "Advanced Healthcare AI",
+    goal: "State-of-the-art research techniques",
+    color: "#64748B", bg: "rgba(100,116,139,0.1)", text: "#334155",
+    sections: [
+      { title: "Federated Learning for Privacy-Preserving Medical AI", tasks: [
+        { title: "FedAvg — the fundamental algorithm", desc: "McMahan et al. 2017. Each hospital trains locally → sends model updates (not data) → aggregate centrally. Implement FedAvg from scratch.", tags: ["resource","concept"] },
+        { title: "FedProx and FedNova — handling non-IID data", desc: "Medical data is highly non-IID (different scanner, population). FedProx adds proximal term. FedNova normalizes updates. Critical for multi-hospital studies.", tags: ["concept"] },
+        { title: "Differential Privacy in FL", desc: "Add calibrated noise to model updates. Privacy budget (ε, δ). Use: Opacus library (Meta). Trade-off: privacy vs accuracy.", tags: ["tool"] },
+        { title: "NVIDIA FLARE framework", desc: "Production FL framework for healthcare. Used in real hospital federations. Study architecture and run tutorial.", tags: ["tool","resource"] },
+        { title: "Communication efficiency — gradient compression", desc: "FL expensive: send full model gradients. Methods: gradient quantization, sparse updates, model pruning before transmission.", tags: ["concept"] },
+      ]},
+      { title: "Self-Supervised Learning for Medical Imaging", tasks: [
+        { title: "MAE — Masked Autoencoder (He et al. 2022)", desc: "Mask 75% of image patches, reconstruct pixel values. Simple but powerful pretraining. Medical MAE: mask 3D MRI patches.", tags: ["resource"] },
+        { title: "SimCLR — contrastive self-supervised learning", desc: "Augment image twice → embed both → contrastive loss. Medical: careful augmentation (avoid semantically invalid augmentations).", tags: ["resource"] },
+        { title: "DINO — self-distillation with no labels", desc: "Student-teacher framework. Teacher: EMA of student. Produces high-quality features without labels. DINOv2: even better. Medical DINO on histopathology.", tags: ["resource"] },
+        { title: "Self-supervised pretraining on unlabeled MRI", desc: "Hospitals have millions of unlabeled scans. Pretrain on unlabeled, fine-tune with few labeled. Massive opportunity for medical AI research.", tags: ["concept"] },
+        { title: "Model Genesis — general-purpose self-supervised 3D models", desc: "Zhou et al. 2021. Pretrained on multiple medical datasets with multiple pretext tasks. Strong baseline for 3D medical imaging.", tags: ["resource"] },
+      ]},
+      { title: "Medical Foundation Models", tasks: [
+        { title: "MedSAM — Segment Anything for Medical Imaging", desc: "SAM fine-tuned on 1.5M medical image-mask pairs. Supports: CT, MRI, pathology, ultrasound. Use for: interactive segmentation, annotation assistance.", tags: ["tool","resource"] },
+        { title: "BiomedCLIP — foundation model for biomedical vision-language", desc: "Covers: radiology, pathology, ophthalmology. Zero-shot + few-shot. Your multimodal baseline.", tags: ["tool"] },
+        { title: "MedGemma — Google's medical foundation model (2025)", desc: "Released 2025. Fine-tuned Gemma for medical text + imaging. Evaluate on your clinical NLP tasks.", tags: ["tool","resource"] },
+        { title: "Adaptation strategies for foundation models", desc: "Prompt engineering, adapter fine-tuning, LoRA, full fine-tuning. Know cost-performance tradeoff for each. Medical domain usually needs some fine-tuning.", tags: ["concept"] },
+        { title: "Evaluation: foundation models vs task-specific", desc: "When does a fine-tuned small model beat a large foundation model? Usually: when fine-tuning data is domain-specific and large enough.", tags: ["concept"] },
+      ]},
+    ],
+    deliverable: "Run MedSAM on BraTS for interactive tumor segmentation. Compare MedSAM (zero-shot) vs fine-tuned nnUNet. Write a research analysis: where does each succeed/fail and why."
+  },
+  {
+    id: 12, label: "Level 12", title: "Research Excellence & Community",
+    goal: "Build your research identity and output",
+    color: "#14B8A6", bg: "rgba(20,184,166,0.12)", text: "#0f766e",
+    sections: [
+      { title: "Paper Reading System — Weekly Habit", tasks: [
+        { title: "3 medical imaging papers per week", desc: "Sources: MICCAI 2024 proceedings, arXiv cs.CV + eess.IV, Papers With Code medical imaging filter. Track in Notion or Zotero.", tags: ["resource"] },
+        { title: "2 clinical NLP papers per week", desc: "Sources: ACL Anthology, EMNLP, BioNLP workshop, arXiv cs.CL. Focus: clinical notes, EHR, radiology reports.", tags: ["resource"] },
+        { title: "Paper reading structure: 3-pass method", desc: "Pass 1 (5min): title, abstract, headings, conclusion. Pass 2 (1hr): main content, skip proofs. Pass 3 (4hr+): deep read, implement if relevant.", tags: ["concept"] },
+        { title: "Maintain a paper notes database", desc: "Notion or Obsidian. For each paper: problem, method, results, limitations, relevance to your work, follow-up ideas.", tags: ["tool"] },
+      ]},
+      { title: "Conference Strategy", tasks: [
+        { title: "MICCAI — Medical Image Computing and Computer Assisted Intervention", desc: "Top-1 medical imaging venue. Acceptance ~30%. Submit: research papers 8-10 pages. Deadline: Feb/March. Attend: September/October.", tags: ["resource"] },
+        { title: "MIDL — Medical Imaging with Deep Learning", desc: "Accessible to early researchers. Full papers + short papers. Less competitive than MICCAI. Submit here first.", tags: ["resource"] },
+        { title: "ISBI — International Symposium on Biomedical Imaging", desc: "IEEE venue. Good for conference papers. Shorter format. Good first conference publication.", tags: ["resource"] },
+        { title: "NeurIPS, ICLR, ICML — machine learning venues", desc: "Higher bar. Publish here if method is novel beyond medical domain. NeurIPS Datasets/Benchmarks track: good for medical benchmark papers.", tags: ["resource"] },
+        { title: "ACL / EMNLP — for clinical NLP papers", desc: "ACL is top NLP venue. BioNLP workshop at ACL: perfect for biomedical NLP papers. Submit your clinical NLP paper here.", tags: ["resource"] },
+        { title: "arXiv preprint strategy", desc: "Post preprints 2 weeks before submission deadline. Establishes priority. Use: arxiv.org/submit. Include: abstract that stands alone as a social media post.", tags: ["resource"] },
+      ]},
+      { title: "Research Output — 2026 Targets", tasks: [
+        { title: "Complete and publish MRI thesis paper", desc: "Target: ISBI or MIDL 2026. Full pipeline paper. Co-authors: supervisor + collaborators. Draft by March 2026.", tags: ["concept"] },
+        { title: "PPI paper — write and submit", desc: "Protein-Protein Interaction prediction. Target: Bioinformatics journal or RECOMB conference. Add SHAP interpretability.", tags: ["concept"] },
+        { title: "Cognitive decline paper", desc: "ADNI-based. 3D MRI classification. Target: Alzheimer's & Dementia journal or MICCAI 2026. Multi-modal if possible.", tags: ["concept"] },
+        { title: "Clinical NLP paper", desc: "Clinical text classification or NER. Target: ACL BioNLP workshop 2026 or Journal of Biomedical Informatics.", tags: ["concept"] },
+        { title: "GitHub research portfolio", desc: "Each paper has a companion GitHub repo with: README, installation, data download script, trained checkpoints, demo notebook, reproducibility badge.", tags: ["tool"] },
+        { title: "Google Scholar profile and ORCID", desc: "Set up Google Scholar author profile. Get ORCID (orcid.org). Link all publications. Essential for MSc/PhD applications.", tags: ["tool"] },
+      ]},
+      { title: "MSc / Erasmus / PhD Applications — 2027", tasks: [
+        { title: "Target programs — Medical AI / Computational Biomedicine", desc: "MSc: ETH Zurich (Biomedical Engineering), TU Munich (Computational Biology), KTH (Systems Biology), Erasmus Mundus MAIA. Know: GRE not required for Europe.", tags: ["resource"] },
+        { title: "Statement of Purpose (SOP) — write early", desc: "Structure: research interests → past work → specific labs you want to join → why this program. 1-2 pages. Reference your publications directly.", tags: ["concept"] },
+        { title: "Contacting potential supervisors", desc: "Email: short (4 sentences), specific (mention their paper), attach CV + 1 paper. Do not send generic emails. Quality over quantity.", tags: ["concept"] },
+        { title: "DAAD, Erasmus+, IMPRS scholarships", desc: "DAAD: German Academic Exchange Service. IMPRS: Max Planck PhD programs (fully funded). Apply in Nov-Jan for September start.", tags: ["resource"] },
+      ]},
+    ],
+    deliverable: "By end of 2026 — 4 submitted papers, complete GitHub portfolio, Google Scholar profile, 1 MSc/PhD application submitted to target European program."
+  },
+];
+
+// ============================================================
+// SHA-256
+// ============================================================
+async function sha256(msg) {
+  const buf = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(msg));
+  return Array.from(new Uint8Array(buf)).map(b => b.toString(16).padStart(2,"0")).join("");
+}
+
+// ============================================================
+// AUTH
+// ============================================================
+function isAuth() { return sessionStorage.getItem(CONFIG.SESSION_KEY) === "true"; }
+function setAuth(v) {
+  v ? sessionStorage.setItem(CONFIG.SESSION_KEY,"true") : sessionStorage.removeItem(CONFIG.SESSION_KEY);
+  STATE.isAuthenticated = v;
+  updateAuthUI();
+}
+async function attemptLogin(user, pass) {
+  if (user.trim() !== VALID_USERNAME) return false;
+  return (await sha256(pass)) === PASSWORD_HASH;
+}
+function logout() { setAuth(false); showToast("Logged out","info"); renderAll(); }
+
+// ============================================================
+// GOOGLE SHEETS SYNC
+// ============================================================
+let syncTimer = null;
+function getGasUrl() { return localStorage.getItem("hcar_gas_url") || ""; }
+function setGasUrl(url) { localStorage.setItem("hcar_gas_url", url); }
+
+function setSyncStatus(status, msg) {
+  STATE.syncStatus = status;
+  const dot = document.getElementById("sync-dot");
+  const txt = document.getElementById("sync-text");
+  if (!dot||!txt) return;
+  dot.className = "sync-dot" + (status==="syncing"?" syncing":status==="error"?" error":"");
+  if (status==="success") {
+    STATE.lastSynced = new Date();
+    txt.textContent = "Synced " + fmtTimeAgo(STATE.lastSynced);
+  } else if (status==="syncing") {
+    txt.textContent = "Syncing…";
+  } else if (status==="error") {
+    txt.textContent = msg || "Sync error";
+  } else {
+    txt.textContent = getGasUrl() ? "Connected to Google Sheets" : "Local mode (no Google Sheets configured)";
+  }
+}
+
+async function loadFromSheets() {
+  const url = getGasUrl();
+  if (!url) return;
+  setSyncStatus("syncing");
+  try {
+    const res = await fetch(url + "?action=load");
+    const data = await res.json();
+    if (data.success && data.data) {
+      STATE.completedTasks = data.data.completedTasks || {};
+      STATE.notes = data.data.notes || {};
+      if (data.data.lastUpdated) STATE.lastSynced = new Date(data.data.lastUpdated);
+      setSyncStatus("success");
+      renderAll();
+      showToast("Progress loaded from Google Sheets","success");
+    } else { setSyncStatus("error","Load failed"); }
+  } catch(e) { setSyncStatus("error","Connection error"); }
+}
+
+async function saveToSheets() {
+  const url = getGasUrl();
+  if (!url) {
+    localStorage.setItem("hcar_progress", JSON.stringify({
+      completedTasks: STATE.completedTasks, notes: STATE.notes,
+      lastUpdated: new Date().toISOString()
+    }));
+    setSyncStatus("success"); return;
+  }
+  setSyncStatus("syncing");
+  try {
+    const res = await fetch(url, {
+      method:"POST", headers:{"Content-Type":"application/json"},
+      body: JSON.stringify({ action:"save", completedTasks:STATE.completedTasks, notes:STATE.notes, meta:{lastUpdated:new Date().toISOString()} })
+    });
+    const data = await res.json();
+    data.success ? setSyncStatus("success") : setSyncStatus("error","Save failed");
+  } catch(e) {
+    localStorage.setItem("hcar_progress", JSON.stringify({
+      completedTasks:STATE.completedTasks, notes:STATE.notes,
+      lastUpdated: new Date().toISOString()
+    }));
+    setSyncStatus("error","Saved locally (offline)");
+  }
+}
+
+function debounceSave() {
+  clearTimeout(syncTimer);
+  syncTimer = setTimeout(() => saveToSheets(), CONFIG.SYNC_DEBOUNCE);
+}
+
+function loadLocalProgress() {
+  const saved = localStorage.getItem("hcar_progress");
+  if (saved) {
+    try {
+      const d = JSON.parse(saved);
+      STATE.completedTasks = d.completedTasks || {};
+      STATE.notes = d.notes || {};
+    } catch(e) {}
+  }
+}
+
+// ============================================================
+// HELPERS
+// ============================================================
+function taskKey(lvlId, si, ti) { return `${lvlId}-${si}-${ti}`; }
+
+function countLevel(lvl) {
+  let total=0,done=0;
+  lvl.sections.forEach((sec,si) => {
+    sec.tasks.forEach((_,ti) => {
+      total++;
+      if (STATE.completedTasks[taskKey(lvl.id,si,ti)]) done++;
+    });
+  });
+  return {total,done};
+}
+
+function countAll() {
+  let total=0,done=0;
+  LEVELS.forEach(l => { const c=countLevel(l); total+=c.total; done+=c.done; });
+  return {total,done};
+}
+
+function activeFocus() {
+  for (const l of LEVELS) {
+    const {total,done} = countLevel(l);
+    if (done<total) return l;
+  }
+  return LEVELS[LEVELS.length-1];
+}
+
+function fmtTimeAgo(d) {
+  if (!d) return "never";
+  const s = Math.floor((Date.now()-d)/1000);
+  if (s<60) return "just now";
+  if (s<3600) return Math.floor(s/60)+"m ago";
+  return Math.floor(s/3600)+"h ago";
+}
+
+function esc(s) {
+  return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
+}
+function escRe(s) { return s.replace(/[.*+?^${}()|[\]\\]/g,"\\$&"); }
+
+function hl(text, q) {
+  if (!q) return esc(text);
+  const e = esc(text);
+  return e.replace(new RegExp("("+escRe(esc(q))+")","gi"), '<mark class="hl">$1</mark>');
+}
+
+// ============================================================
+// RENDER
+// ============================================================
+function renderAll() {
+  renderStats();
+  renderFocus();
+  renderNav();
+  renderLevels();
+  updateAuthUI();
+}
+
+function renderStats() {
+  const {total,done} = countAll();
+  const pct = total>0 ? Math.round(done/total*100) : 0;
+  const lvlsDone = LEVELS.filter(l => { const c=countLevel(l); return c.done===c.total; }).length;
+
+  document.getElementById("stat-done").textContent = done;
+  document.getElementById("stat-total").textContent = total;
+  document.getElementById("stat-pct").textContent = pct+"%";
+  document.getElementById("stat-levels").textContent = lvlsDone+"/"+LEVELS.length;
+  document.getElementById("stat-remaining").textContent = total-done;
+  document.getElementById("overall-fill").style.width = pct+"%";
+  document.getElementById("overall-pct").textContent = pct+"%";
+
+  // milestones
+  const lvl2done = LEVELS.slice(0,3).every(l=>{const c=countLevel(l);return c.done===c.total;});
+  const lvl5done = LEVELS.slice(3,6).every(l=>{const c=countLevel(l);return c.done===c.total;});
+  const lvl9done = LEVELS.slice(6,10).every(l=>{const c=countLevel(l);return c.done===c.total;});
+  const lvl11done = LEVELS.slice(10,12).every(l=>{const c=countLevel(l);return c.done===c.total;});
+  const alldone = pct===100;
+  ["ms-0","ms-1","ms-2","ms-3","ms-4"].forEach((id,i)=>{
+    const el = document.getElementById(id);
+    if (el) el.classList.toggle("done",[lvl2done,lvl5done,lvl9done,lvl11done,alldone][i]);
+  });
+
+  renderAchievements(done, lvlsDone, pct);
+}
+
+function renderFocus() {
+  const lvl = activeFocus();
+  const {total,done} = countLevel(lvl);
+  const pct = total>0 ? Math.round(done/total*100) : 100;
+  document.getElementById("focus-label").textContent = lvl.label;
+  document.getElementById("focus-title").textContent = lvl.title;
+  document.getElementById("focus-goal").textContent = lvl.goal;
+  document.getElementById("focus-fill").style.width = pct+"%";
+  document.getElementById("focus-fill").style.background = lvl.color;
+  document.getElementById("focus-pct").textContent = pct+"% complete · "+(total-done)+" tasks remaining";
+}
+
+function renderNav() {
+  const nav = document.getElementById("sidebar-nav");
+  nav.innerHTML = "";
+  LEVELS.forEach(lvl => {
+    const {total,done} = countLevel(lvl);
+    const pct = total>0 ? Math.round(done/total*100) : 0;
+    const isDone = done===total;
+    const btn = document.createElement("button");
+    btn.className = "nav-item" + (isDone?" done":"");
+    btn.dataset.levelId = lvl.id;
+    btn.innerHTML = `
+      <span class="nav-dot" style="background:${lvl.color}"></span>
+      <span style="flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:11.5px">${lvl.label}: ${lvl.title}</span>
+      <span class="nav-badge">${done}/${total}</span>`;
+    btn.onclick = () => scrollToLevel(lvl.id);
+    nav.appendChild(btn);
+  });
+}
+
+function renderLevels() {
+  const container = document.getElementById("levels-container");
+  const q = STATE.searchQuery.toLowerCase();
+  container.innerHTML = "";
+
+  if (q) {
+    let count = 0;
+    LEVELS.forEach(lvl => {
+      const lvlMatch = lvl.title.toLowerCase().includes(q) || lvl.goal.toLowerCase().includes(q);
+      const matchSecs = lvl.sections.map(sec => {
+        const secMatch = sec.title.toLowerCase().includes(q);
+        const tasks = sec.tasks.filter(t =>
+          t.title.toLowerCase().includes(q) || t.desc.toLowerCase().includes(q) || t.tags.some(tg=>tg.includes(q))
+        );
+        return {sec, tasks: lvlMatch||secMatch ? sec.tasks : tasks, hasMatch: secMatch||tasks.length>0||lvlMatch};
+      }).filter(s=>s.hasMatch);
+      if (lvlMatch||matchSecs.length>0) {
+        count++;
+        const card = buildCard(lvl, matchSecs.map(s=>({...s.sec,_tasks:s.tasks})), q);
+        card.querySelector(".level-body").classList.add("open");
+        card.querySelector(".chevron").classList.add("open");
+        container.appendChild(card);
+      }
+    });
+    if (!count) container.innerHTML = `<div class="no-results"><span>🔍</span>No results for "${esc(q)}"</div>`;
+    return;
+  }
+
+  LEVELS.forEach(lvl => container.appendChild(buildCard(lvl, lvl.sections, "")));
+}
+
+function buildCard(lvl, sections, q) {
+  const {total,done} = countLevel(lvl);
+  const pct = total>0 ? Math.round(done/total*100) : 0;
+  const isDone = done===total;
+  const inProg = done>0&&done<total;
+
+  const card = document.createElement("div");
+  card.className = "level-card"+(isDone?" completed":inProg?" in-progress":"");
+  card.id = "level-card-"+lvl.id;
+
+  card.innerHTML = `
+    <div class="level-header" onclick="toggleLevel(${lvl.id})">
+      <div class="level-badge" style="background:${lvl.bg};color:${lvl.text}">
+        ${isDone ? "✓" : "L"+lvl.id}
+      </div>
+      <div class="level-meta">
+        <div class="level-title-text">${hl(lvl.label+": "+lvl.title,q)}</div>
+        <div class="level-goal">${hl(lvl.goal,q)}</div>
+      </div>
+      <div class="level-right">
+        <div class="mini-prog">
+          <div class="mini-track">
+            <div class="mini-fill" style="width:${pct}%;background:${lvl.color}"></div>
+          </div>
+          <span class="mini-count">${done}/${total}</span>
+        </div>
+        <span class="chevron" id="chev-${lvl.id}">▾</span>
+      </div>
+    </div>
+    <div class="level-body" id="body-${lvl.id}">
+      ${sections.map((sec,si) => {
+        const tasks = sec._tasks || sec.tasks;
+        const origSec = lvl.sections.find(s=>s.title===sec.title);
+        const origSi = lvl.sections.indexOf(origSec);
+        return `
+        <div class="section">
+          <div class="section-title">${hl(sec.title,q)}</div>
+          ${tasks.map((task,ti) => {
+            const origTi = origSec ? origSec.tasks.indexOf(task) : ti;
+            const key = taskKey(lvl.id, origSi>=0?origSi:si, origTi>=0?origTi:ti);
+            const checked = !!STATE.completedTasks[key];
+            const authOk = STATE.isAuthenticated;
+            return `
+            <div class="task-item" id="task-${key}">
+              <div class="task-cb${checked?" checked":""}${!authOk?" auth-req":""}"
+                   onclick="${authOk?`toggleTask('${key}',${lvl.id})`:"showLoginModal()"}"
+                   title="${!authOk?"Login to track progress":""}">
+              </div>
+              <div class="task-info">
+                <div class="task-title-text${checked?" done":""}">${hl(task.title,q)}</div>
+                <div class="task-desc">${hl(task.desc,q)}</div>
+                <div class="task-tags">${task.tags.map(t=>`<span class="tag tag-${t}">${t==="concept"?"💡":t==="tool"?"🔧":"📄"} ${t}</span>`).join("")}</div>
+              </div>
+            </div>`;
+          }).join("")}
+        </div>`;
+      }).join("")}
+      <div class="section">
+        <div class="deliverable">
+          <div class="deliverable-icon">🏆</div>
+          <div class="deliverable-text"><strong>Deliverable:</strong> ${esc(lvl.deliverable)}</div>
+        </div>
+        <div class="notes-section">
+          <div class="notes-lbl">📝 Level Notes</div>
+          <textarea class="notes-ta"
+            ${!STATE.isAuthenticated?`disabled placeholder="Login to add notes"`:`placeholder="Add notes for ${esc(lvl.title)}…"`}
+            id="notes-${lvl.id}"
+            onblur="saveNotes(${lvl.id})">${esc(STATE.notes[lvl.id]||"")}</textarea>
+          <div class="notes-status" id="nstatus-${lvl.id}"></div>
+        </div>
+      </div>
+    </div>`;
+  return card;
+}
+
+// ============================================================
+// TOGGLE / SCROLL
+// ============================================================
+function toggleLevel(id) {
+  const body = document.getElementById("body-"+id);
+  const chev = document.getElementById("chev-"+id);
+  if (!body) return;
+  const open = body.classList.contains("open");
+  body.classList.toggle("open",!open);
+  chev.classList.toggle("open",!open);
+}
+
+function scrollToLevel(id) {
+  const card = document.getElementById("level-card-"+id);
+  if (!card) return;
+  card.scrollIntoView({behavior:"smooth",block:"start"});
+  const body = document.getElementById("body-"+id);
+  if (body&&!body.classList.contains("open")) toggleLevel(id);
+  document.querySelectorAll(".nav-item").forEach(el=>el.classList.toggle("active",el.dataset.levelId==id));
+  if (window.innerWidth<=768) closeSidebar();
+}
+
+// ============================================================
+// TASK TOGGLE
+// ============================================================
+function toggleTask(key, levelId) {
+  if (!STATE.isAuthenticated) { showLoginModal(); return; }
+  STATE.completedTasks[key] = !STATE.completedTasks[key];
+  if (!STATE.completedTasks[key]) delete STATE.completedTasks[key];
+
+  const row = document.getElementById("task-"+key);
+  if (row) {
+    row.querySelector(".task-cb")?.classList.toggle("checked",!!STATE.completedTasks[key]);
+    row.querySelector(".task-title-text")?.classList.toggle("done",!!STATE.completedTasks[key]);
+  }
+
+  const lvl = LEVELS.find(l=>l.id===levelId);
+  if (lvl) {
+    const {total,done} = countLevel(lvl);
+    const pct = total>0?Math.round(done/total*100):0;
+    const card = document.getElementById("level-card-"+levelId);
+    card?.querySelector(".mini-fill")?.style.setProperty("width",pct+"%");
+    const cnt = card?.querySelector(".mini-count");
+    if (cnt) cnt.textContent = done+"/"+total;
+    card?.classList.toggle("completed",done===total);
+    card?.classList.toggle("in-progress",done>0&&done<total);
+    const badge = card?.querySelector(".level-badge");
+    if (badge) badge.textContent = done===total ? "✓" : "L"+levelId;
+  }
+
+  renderStats(); renderFocus(); renderNav(); debounceSave();
+}
+
+// ============================================================
+// NOTES
+// ============================================================
+function saveNotes(levelId) {
+  if (!STATE.isAuthenticated) return;
+  const ta = document.getElementById("notes-"+levelId);
+  if (!ta) return;
+  STATE.notes[levelId] = ta.value.replace(/<[^>]*>/g,"");
+  const st = document.getElementById("nstatus-"+levelId);
+  if (st) st.textContent = "Saving…";
+  debounceSave();
+  setTimeout(()=>{ if(st){st.textContent="Saved";setTimeout(()=>{if(st)st.textContent=""},2000);} }, CONFIG.SYNC_DEBOUNCE+300);
+}
+
+// ============================================================
+// AUTH UI
+// ============================================================
+function updateAuthUI() {
+  const area = document.getElementById("auth-area");
+  if (!area) return;
+  area.innerHTML = STATE.isAuthenticated
+    ? `<div class="auth-status"><div class="auth-dot"></div><span>Mehedi</span><button class="btn-logout" onclick="logout()">Logout</button></div>`
+    : `<button class="btn-login" onclick="showLoginModal()">Login</button>`;
+}
+
+function showLoginModal() {
+  document.getElementById("login-modal").classList.add("open");
+  setTimeout(()=>document.getElementById("login-username")?.focus(),80);
+}
+function hideLoginModal() {
+  document.getElementById("login-modal").classList.remove("open");
+  document.getElementById("login-error").classList.remove("show");
+  document.getElementById("login-username").value="";
+  document.getElementById("login-password").value="";
+}
+
+async function submitLogin() {
+  const btn = document.getElementById("login-btn");
+  const err = document.getElementById("login-error");
+  const user = document.getElementById("login-username").value;
+  const pass = document.getElementById("login-password").value;
+  btn.disabled=true; btn.textContent="Verifying…"; err.classList.remove("show");
+  const ok = await attemptLogin(user,pass);
+  if (ok) {
+    setAuth(true); hideLoginModal();
+    showToast("Welcome back, Mehedi! 🎉","success");
+    renderAll();
+    if (getGasUrl()) loadFromSheets();
+  } else {
+    err.classList.add("show");
+    btn.disabled=false; btn.textContent="Login";
+  }
+}
+
+function showSetupModal() {
+  document.getElementById("setup-modal").classList.add("open");
+  document.getElementById("gas-url-input").value = getGasUrl();
+}
+function hideSetupModal() { document.getElementById("setup-modal").classList.remove("open"); }
+
+function saveGasUrl() {
+  const url = document.getElementById("gas-url-input").value.trim();
+  setGasUrl(url); hideSetupModal();
+  if (url) { showToast("Google Sheets connected!","success"); loadFromSheets(); }
+  else { setSyncStatus("idle"); showToast("Running in local mode","info"); }
+}
+
+// ============================================================
+// EXPORT / IMPORT / RESET
+// ============================================================
+function exportProgress() {
+  const data = { completedTasks:STATE.completedTasks, notes:STATE.notes, exportedAt:new Date().toISOString(), version:"2.0" };
+  const url = URL.createObjectURL(new Blob([JSON.stringify(data,null,2)],{type:"application/json"}));
+  const a = document.createElement("a");
+  a.href=url; a.download="healthcare-ai-roadmap-"+new Date().toISOString().slice(0,10)+".json";
+  a.click(); URL.revokeObjectURL(url);
+  showToast("Progress exported","success");
+}
+
+function importProgress() {
+  if (!STATE.isAuthenticated) { showLoginModal(); return; }
+  const input = document.createElement("input");
+  input.type="file"; input.accept=".json";
+  input.onchange = async e => {
+    const file = e.target.files[0]; if(!file) return;
+    try {
+      const d = JSON.parse(await file.text());
+      if (d.completedTasks) {
+        STATE.completedTasks=d.completedTasks; STATE.notes=d.notes||{};
+        debounceSave(); renderAll();
+        showToast("Progress imported!","success");
+      } else showToast("Invalid file format","error");
+    } catch { showToast("Failed to parse file","error"); }
+  };
+  input.click();
+}
+
+function resetProgress() {
+  if (!STATE.isAuthenticated) { showLoginModal(); return; }
+  if (!confirm("Reset ALL progress? This cannot be undone.")) return;
+  STATE.completedTasks={}; STATE.notes={};
+  debounceSave(); renderAll();
+  showToast("Progress reset","info");
+}
+
+// ============================================================
+// ACHIEVEMENTS
+// ============================================================
+const ACHV = [
+  {icon:"🌱",name:"First Step",cond:(d)=>d>=1},
+  {icon:"🔟",name:"Ten Down",cond:(d)=>d>=10},
+  {icon:"🔬",name:"Scientist",cond:(_,l)=>l>=1},
+  {icon:"🤖",name:"ML Ready",cond:(_,l)=>l>=2},
+  {icon:"⚡",name:"Halfway",cond:(_,__,p)=>p>=50},
+  {icon:"🧠",name:"3D Expert",cond:(_,l)=>l>=6},
+  {icon:"🎯",name:"Almost",cond:(_,__,p)=>p>=90},
+  {icon:"🏆",name:"PhD Ready",cond:(_,__,p)=>p>=100},
+];
+
+function renderAchievements(done, lvls, pct) {
+  const grid = document.getElementById("achievements-grid");
+  if (!grid) return;
+  grid.innerHTML = ACHV.map(a => {
+    const earned = a.cond(done,lvls,pct);
+    return `<div class="achieve-badge${earned?" earned":""}" title="${a.name}">
+      <div class="badge-icon">${a.icon}</div>
+      <div class="badge-name">${a.name}</div>
+    </div>`;
+  }).join("");
+}
+
+// ============================================================
+// THEME
+// ============================================================
+function initTheme() {
+  const t = localStorage.getItem(CONFIG.THEME_KEY) || "light";
+  applyTheme(t);
+}
+function applyTheme(t) {
+  STATE.theme=t;
+  document.documentElement.dataset.theme=t;
+  localStorage.setItem(CONFIG.THEME_KEY,t);
+  const btn = document.getElementById("theme-toggle");
+  if (btn) btn.textContent = t==="dark"?"☀️":"🌙";
+}
+function toggleTheme() { applyTheme(STATE.theme==="dark"?"light":"dark"); }
+
+// ============================================================
+// SEARCH
+// ============================================================
+function initSearch() {
+  const inp = document.getElementById("search-input");
+  if (!inp) return;
+  inp.addEventListener("input",()=>{ STATE.searchQuery=inp.value; renderLevels(); });
+  document.addEventListener("keydown",e=>{
+    if (e.key==="/"&&document.activeElement!==inp) { e.preventDefault(); inp.focus(); }
+    if (e.key==="Escape") { inp.value=""; STATE.searchQuery=""; renderLevels(); }
+  });
+}
+
+// ============================================================
+// TOAST
+// ============================================================
+function showToast(msg, type="info") {
+  const c = document.getElementById("toast-container");
+  const t = document.createElement("div");
+  t.className = "toast "+type; t.textContent = msg;
+  c.appendChild(t);
+  setTimeout(()=>t.remove(),4300);
+}
+
+// ============================================================
+// SIDEBAR MOBILE
+// ============================================================
+function toggleSidebar() {
+  document.getElementById("main-sidebar").classList.toggle("open");
+  document.getElementById("sidebar-overlay").classList.toggle("open");
+}
+function closeSidebar() {
+  document.getElementById("main-sidebar").classList.remove("open");
+  document.getElementById("sidebar-overlay").classList.remove("open");
+}
+
+// ============================================================
+// PERIODIC SYNC LABEL
+// ============================================================
+setInterval(()=>{
+  if (STATE.lastSynced&&STATE.syncStatus==="success") {
+    const el = document.getElementById("sync-text");
+    if (el) el.textContent = "Synced "+fmtTimeAgo(STATE.lastSynced);
+  }
+},30000);
+
+// ============================================================
+// BOOT
+// ============================================================
+document.addEventListener("DOMContentLoaded",()=>{
+  initTheme();
+  STATE.isAuthenticated = isAuth();
+  loadLocalProgress();
+  initSearch();
+  renderAll();
+  setSyncStatus("idle");
+  if (getGasUrl()) loadFromSheets();
+
+  document.getElementById("login-password")?.addEventListener("keydown",e=>{
+    if(e.key==="Enter") submitLogin();
+  });
+  document.getElementById("login-username")?.addEventListener("keydown",e=>{
+    if(e.key==="Enter") document.getElementById("login-password")?.focus();
+  });
+});
+
+// Globals for inline handlers
+Object.assign(window,{
+  toggleLevel,scrollToLevel,toggleTask,showLoginModal,hideLoginModal,submitLogin,
+  showSetupModal,hideSetupModal,saveGasUrl,logout,toggleTheme,toggleSidebar,
+  closeSidebar,exportProgress,importProgress,resetProgress,saveNotes
+});
+</script>
+</body>
+</html>
