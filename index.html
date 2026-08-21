@@ -251,8 +251,464 @@ mark.hl{background:rgba(20,184,166,.25);border-radius:2px;color:inherit}
 ::-webkit-scrollbar-thumb{background:var(--border);border-radius:10px}
 ::-webkit-scrollbar-thumb:hover{background:var(--text-3)}
 </style>
+
+<style id="parallel-track-ui">
+.parallel-toolbar{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:12px}
+.parallel-toolbar button{font:600 11px var(--font);padding:7px 10px;border:1.5px solid var(--border);border-radius:var(--r-sm);background:var(--bg-card);color:var(--text-2);cursor:pointer}
+.parallel-toolbar button:hover{border-color:var(--accent);color:var(--accent)}
+.parallel-shell{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;align-items:start}
+.parallel-track{background:var(--bg-card);border:1.5px solid var(--border);border-radius:var(--r-lg);overflow:hidden;box-shadow:var(--shadow-sm)}
+.parallel-track.industry{border-top:4px solid #2563eb}.parallel-track.academic{border-top:4px solid #7c3aed}
+.parallel-head{padding:16px 18px;background:var(--bg)}
+.parallel-head h2{font-size:17px;font-weight:700}.parallel-head p{font-size:11px;color:var(--text-2);margin-top:2px}
+.parallel-pct{font:700 13px var(--font-mono);margin-top:9px}.industry .parallel-pct{color:#2563eb}.academic .parallel-pct{color:#7c3aed}
+.parallel-bar{height:5px;background:var(--border);border-radius:9px;overflow:hidden;margin-top:6px}.parallel-bar div{height:100%;width:0;transition:width .35s}
+.industry .parallel-bar div{background:#2563eb}.academic .parallel-bar div{background:#7c3aed}
+.parallel-body{padding:12px}.parallel-phase{border:1px solid var(--border);border-radius:12px;overflow:hidden;margin-bottom:8px}
+.parallel-phase summary{list-style:none;cursor:pointer;padding:11px 13px;font-size:12px;font-weight:700;display:flex;justify-content:space-between;gap:8px}
+.parallel-phase summary::-webkit-details-marker{display:none}.parallel-phase summary:hover{background:var(--bg)}
+.parallel-count{font:10px var(--font-mono);color:var(--text-3)}
+.parallel-task{display:flex;gap:9px;padding:9px 12px;border-top:1px solid var(--border-2);font-size:11px}
+.parallel-task input{margin-top:3px;cursor:pointer}.parallel-task label{cursor:pointer}.parallel-task small{display:block;color:var(--text-3);font-size:10px;margin-top:2px}
+.parallel-task.done label{text-decoration:line-through;color:var(--text-3)}
+.parallel-legend{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:10px;font-size:10px;color:var(--text-3)}
+.parallel-legend span{display:flex;gap:5px;align-items:center}.parallel-legend i{width:7px;height:7px;border-radius:50%}.blue-dot{background:#2563eb}.purple-dot{background:#7c3aed}
+.parallel-note{padding:11px 13px;background:var(--bg);border-top:1px solid var(--border-2);font-size:10px;color:var(--text-2)}
+.parallel-note b{color:var(--text)}
+.weekly-parallel{margin-top:16px;background:var(--bg-card);border:1.5px solid var(--border);border-radius:var(--r-lg);padding:16px}
+.weekly-parallel h2{font-size:16px}.weekly-parallel p{font-size:11px;color:var(--text-2);margin:3px 0 11px}
+.week-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.week-box{border:1px solid var(--border);border-radius:12px;padding:12px}.week-box.i{border-left:3px solid #2563eb}.week-box.a{border-left:3px solid #7c3aed}
+.week-box h3{font-size:12px}.week-box p{font-size:10px;margin:3px 0 0}
+@media(max-width:980px){.parallel-shell{grid-template-columns:1fr}}
+@media(max-width:600px){.week-grid{grid-template-columns:1fr}}
+</style>
+
+<style id="time-tracker-ui">
+.time-tracker{margin-top:16px;background:var(--bg-card);border:1.5px solid var(--border);border-radius:var(--r-lg);padding:16px;box-shadow:var(--shadow-sm)}
+.time-tracker-head{display:flex;justify-content:space-between;gap:12px;align-items:flex-start;margin-bottom:12px}
+.time-tracker-head h2{font-size:16px;font-weight:700}.time-tracker-head p{font-size:10.5px;color:var(--text-2);margin-top:2px}
+.timer-status{font:600 10px var(--font-mono);padding:5px 8px;border:1px solid var(--border);border-radius:999px;color:var(--text-2);white-space:nowrap}
+.timer-status.running{color:#16a34a;border-color:#86efac;background:#f0fdf4}.timer-status.paused{color:#d97706;border-color:#fcd34d;background:#fffbeb}
+.timer-grid{display:grid;grid-template-columns:1.25fr 1fr 1fr 1fr;gap:9px}
+.timer-main{border:1px solid var(--border);border-radius:12px;padding:14px;background:var(--bg)}
+.timer-clock{font:700 30px var(--font-mono);letter-spacing:.04em}.timer-label{font-size:10px;color:var(--text-3);margin-top:2px}
+.timer-controls{display:flex;gap:7px;margin-top:11px;flex-wrap:wrap}
+.timer-btn{border:1px solid var(--border);background:var(--bg-card);color:var(--text);border-radius:9px;padding:7px 11px;font:600 10.5px var(--font);cursor:pointer}
+.timer-btn.primary{background:var(--accent);color:var(--accent-text);border-color:var(--accent)}
+.timer-btn.danger{color:#dc2626}.timer-stat{border:1px solid var(--border);border-radius:12px;padding:13px}.timer-stat .v{font:700 18px var(--font-mono)}.timer-stat .l{font-size:9.5px;color:var(--text-3);margin-top:3px}
+.timer-progress{height:6px;background:var(--border);border-radius:8px;overflow:hidden;margin-top:11px}.timer-progress div{height:100%;width:0;background:var(--accent);transition:width .25s}
+.timer-session{display:flex;gap:8px;align-items:center;margin-top:10px;flex-wrap:wrap}
+.timer-session select{border:1px solid var(--border);border-radius:8px;background:var(--bg-card);color:var(--text);padding:6px 8px;font-size:10px}
+.timer-note{font-size:9.5px;color:var(--text-3);margin-top:9px}
+@media(max-width:850px){.timer-grid{grid-template-columns:1fr 1fr}.timer-main{grid-column:span 2}}
+@media(max-width:520px){.timer-grid{grid-template-columns:1fr}.timer-main{grid-column:span 1}}
+</style>
+
+
+
+<style id="ux-onboarding-style">
+.ux-onboarding{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:11px 13px;margin:0 0 12px;border:1px solid var(--border);border-radius:12px;background:var(--accent-bg-subtle);color:var(--text)}
+.ux-onboarding strong{font-size:11.5px;margin-right:7px}.ux-onboarding span{font-size:10.5px;color:var(--text-2)}
+.ux-onboarding-actions{display:flex;gap:6px;flex:0 0 auto}.ux-onboarding button{border:1px solid var(--border);background:var(--bg-card);color:var(--text);border-radius:8px;padding:6px 9px;font-size:10px;font-weight:600;cursor:pointer}.ux-onboarding button:first-child{background:var(--accent);color:var(--accent-text);border-color:var(--accent)}
+@media(max-width:650px){.ux-onboarding{align-items:flex-start;flex-direction:column}.ux-onboarding-actions{width:100%}.ux-onboarding button{flex:1}}
+</style>
+
+
+
+
+
+
+
+
+
+<style id="final-product-ui">
+:root{
+ --industry:#2563eb;--industry-soft:#eff6ff;
+ --academic:#7c3aed;--academic-soft:#f5f3ff;
+ --success:#16a34a;--warning:#d97706;
+}
+html,body{max-width:100%;overflow-x:hidden}
+body{background:var(--bg);color:var(--text)}
+.main{min-width:0;width:100%;overflow-x:clip}
+.header{position:sticky;top:0;z-index:40;backdrop-filter:blur(14px);background:color-mix(in srgb,var(--bg-card) 88%,transparent)}
+.search-wrap{min-width:0;max-width:620px}.search-wrap input{min-width:0;width:100%}
+.stats-bar{grid-template-columns:repeat(5,minmax(0,1fr));gap:10px}
+.stat-card{min-width:0;transition:transform .18s,box-shadow .18s}.stat-card:hover{transform:translateY(-2px);box-shadow:var(--shadow-md)}
+.page-body{width:100%;min-width:0}
+.levels-wrap{width:100%;min-width:0}
+.focus-card{position:relative;overflow:hidden}
+.focus-card:after{content:"";position:absolute;width:150px;height:150px;border-radius:50%;right:-50px;top:-65px;background:var(--accent-bg-subtle);pointer-events:none}
+.parallel-toolbar{display:flex;flex-wrap:wrap;gap:7px;margin-bottom:10px}
+.parallel-toolbar button{border:1px solid var(--border);background:var(--bg-card);color:var(--text-2);border-radius:9px;padding:7px 10px;font-size:10.5px;font-weight:650;cursor:pointer}
+.parallel-toolbar button:hover{border-color:var(--accent);color:var(--accent);transform:translateY(-1px)}
+.parallel-legend{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 11px;font-size:10px;color:var(--text-3)}
+.parallel-shell{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;width:100%;min-width:0}
+.parallel-track{min-width:0;width:100%;overflow:hidden;background:var(--bg-card);border:1.5px solid var(--border);border-radius:var(--r-lg);box-shadow:var(--shadow-sm);transition:box-shadow .2s,transform .2s}
+.parallel-track:hover{box-shadow:var(--shadow-md);transform:translateY(-1px)}
+.parallel-track.industry{border-top:4px solid var(--industry)}
+.parallel-track.academic{border-top:4px solid var(--academic)}
+.parallel-head{padding:15px 17px;background:var(--bg)}
+.parallel-head h2{font-size:16px}.parallel-head p{font-size:10.5px;line-height:1.4;color:var(--text-2);margin-top:2px}
+.parallel-body{padding:10px;min-width:0}
+.parallel-phase{width:100%;min-width:0;border:1px solid var(--border);border-radius:11px;overflow:hidden;margin-bottom:8px;background:var(--bg-card)}
+.parallel-phase summary{display:flex!important;align-items:center;justify-content:space-between;gap:10px;min-height:52px;padding:9px 11px!important;cursor:pointer;list-style:none!important}
+.parallel-phase summary::-webkit-details-marker{display:none!important}
+.parallel-phase summary:hover{background:var(--bg)}
+.parallel-summary-left{display:flex;align-items:center;gap:8px;min-width:0;flex:1}
+.parallel-stage{flex:0 0 auto;font:700 8.5px var(--font-mono);text-transform:uppercase;letter-spacing:.06em;padding:4px 6px;border-radius:6px}
+.industry .parallel-stage{background:var(--industry-soft);color:var(--industry)}
+.academic .parallel-stage{background:var(--academic-soft);color:var(--academic)}
+.parallel-stage-title{font-size:11.5px;font-weight:700;line-height:1.3;overflow-wrap:anywhere}
+.parallel-summary-right{display:flex;align-items:center;gap:7px;flex:0 0 auto}
+.parallel-count{font:600 9.5px var(--font-mono);color:var(--text-3);white-space:nowrap}
+.parallel-chevron{font-size:15px;color:var(--text-3);transition:transform .2s}.parallel-phase[open] .parallel-chevron{transform:rotate(180deg)}
+.parallel-phase-body{border-top:1px solid var(--border-2)}
+.parallel-section-title{padding:8px 11px 5px;background:var(--bg);font-size:9px;font-weight:750;color:var(--text-2);text-transform:uppercase;letter-spacing:.08em}
+.parallel-task{display:flex;align-items:flex-start;gap:9px;padding:10px 11px;border-top:1px solid var(--border-2);cursor:pointer;min-width:0;transition:background .15s,transform .15s}
+.parallel-task:hover{background:var(--bg);transform:translateX(2px)}
+.parallel-task input{width:17px;height:17px;flex:0 0 auto;margin:1px 0 0;cursor:pointer}
+.parallel-task-content{min-width:0;flex:1}.parallel-task label{display:block;font-size:11px;font-weight:600;line-height:1.35;overflow-wrap:anywhere;cursor:pointer}
+.parallel-task small{display:block;margin-top:3px;font-size:9.5px;line-height:1.4;color:var(--text-3);overflow-wrap:anywhere}
+.parallel-task.done label{text-decoration:line-through;color:var(--text-3)}.parallel-task.done{opacity:.78}
+.parallel-note{padding:10px 12px;border-top:1px solid var(--border-2);background:var(--bg);font-size:9.5px;line-height:1.45;color:var(--text-2)}
+.weekly-parallel{margin-top:15px}
+.week-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.week-box{min-width:0}.week-box p{overflow-wrap:anywhere}
+.time-tracker{margin-top:15px;scroll-margin-top:75px}
+.timer-grid{display:grid;grid-template-columns:minmax(260px,1.6fr) repeat(3,minmax(105px,1fr));gap:9px}
+.timer-main,.timer-stat{min-width:0}
+.timer-clock{font-size:clamp(25px,4vw,38px);font-variant-numeric:tabular-nums}
+.timer-controls{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:12px}
+.timer-btn{min-height:36px;white-space:nowrap}
+.timer-session{display:grid;grid-template-columns:auto minmax(100px,1fr) auto minmax(120px,1fr);gap:6px;align-items:center}
+.timer-session select{min-width:0;width:100%}
+.timer-stat{display:flex;flex-direction:column;justify-content:center;min-height:90px}
+.timer-stat .v{font-size:17px}
+.time-analytics{margin-top:10px;border-top:1px solid var(--border);padding-top:10px}
+.time-history{display:grid;gap:6px;max-height:190px;overflow:auto}
+.time-entry{display:flex;justify-content:space-between;gap:10px;padding:8px 9px;border:1px solid var(--border);border-radius:8px;font-size:9.5px}
+.time-entry .left{min-width:0}.time-entry .title{font-weight:650}.time-entry .meta{color:var(--text-3);margin-top:2px}
+.time-entry .duration{font:650 10px var(--font-mono);white-space:nowrap}
+.hour-target{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
+.hour-target-card{padding:9px;border:1px solid var(--border);border-radius:9px}
+.hour-target-card .v{font:700 13px var(--font-mono)}.hour-target-card .l{font-size:9px;color:var(--text-3)}
+.hour-progress{height:5px;background:var(--border);border-radius:7px;overflow:hidden;margin-top:6px}.hour-progress div{height:100%;background:var(--accent);transition:width .3s}
+.next-actions{margin-top:15px;display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.next-card{border:1px solid var(--border);border-radius:12px;padding:12px;background:var(--bg-card)}
+.next-card .eyebrow{font-size:8.5px;text-transform:uppercase;letter-spacing:.08em;color:var(--text-3);font-weight:750}.next-card h3{font-size:12px;margin-top:4px}.next-card p{font-size:9.5px;color:var(--text-2);margin-top:3px}
+.next-card button{margin-top:8px;border:1px solid var(--border);background:var(--bg);border-radius:8px;padding:6px 8px;font-size:9.5px;font-weight:650;cursor:pointer}
+.next-card.ind{border-left:3px solid var(--industry)}.next-card.acad{border-left:3px solid var(--academic)}
+.sidebar{transition:transform .28s cubic-bezier(.4,0,.2,1),width .28s ease}
+.sidebar-hide-btn{position:absolute;right:9px;top:10px;width:30px;height:30px;border:1px solid var(--border);border-radius:8px;background:var(--bg-card);color:var(--text-2);cursor:pointer;z-index:5}
+.sidebar-hide-btn:hover{color:var(--accent);border-color:var(--accent)}
+.sidebar-show-btn{position:fixed;left:11px;top:11px;z-index:100;width:37px;height:37px;border:1px solid var(--border);border-radius:9px;background:var(--bg-card);color:var(--text);box-shadow:var(--shadow-sm);cursor:pointer;display:none;align-items:center;justify-content:center}
+.sidebar-collapsed .sidebar{width:72px}.sidebar-collapsed .sidebar-logo h2,.sidebar-collapsed .sidebar-logo p,.sidebar-collapsed .sidebar-section-label,.sidebar-collapsed .nav-item span:not(.nav-dot),.sidebar-collapsed .sidebar-footer{display:none}.sidebar-collapsed .nav-item{justify-content:center}.sidebar-collapsed .sidebar-show-btn{display:flex}
+.sidebar-collapsed .main{margin-left:72px}
+.roadmap-stat-ring{width:42px;height:42px;border-radius:50%;display:grid;place-items:center;font:700 9px var(--font-mono);background:conic-gradient(var(--accent) var(--p,0%),var(--border) 0);position:relative}
+.roadmap-stat-ring:after{content:"";position:absolute;width:31px;height:31px;border-radius:50%;background:var(--bg-card)}
+.roadmap-stat-ring span{position:relative;z-index:1}
+.ux-fade{animation:uxFade .4s both}@keyframes uxFade{from{opacity:0;transform:translateY(7px)}to{opacity:1;transform:none}}
+@media(max-width:1100px){
+ .sidebar{position:fixed;left:0;top:0;bottom:0;z-index:100;transform:translateX(-105%);width:260px}
+ .sidebar.open{transform:translateX(0)}
+ .sidebar-overlay.open{display:block}
+ .main{margin-left:0!important}
+ .sidebar-hide-btn{display:none}
+ .header{padding-left:55px}
+ .parallel-shell{grid-template-columns:1fr}
+ .right-panel{display:none!important}
+}
+@media(min-width:1101px){.mobile-toggle,.sidebar-overlay{display:none!important}}
+@media(max-width:800px){
+ .stats-bar{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+ .stats-bar .stat-card:last-child{grid-column:1/-1}
+ .timer-grid{grid-template-columns:1fr 1fr}
+ .timer-main{grid-column:1/-1}
+ .timer-controls{grid-template-columns:repeat(2,1fr)}
+ .timer-session{grid-template-columns:1fr 1fr}
+ .next-actions{grid-template-columns:1fr}
+}
+@media(max-width:520px){
+ .header{padding:9px 9px 9px 52px}
+ .stats-bar{padding:9px;gap:7px}
+ .overall-progress,.sync-bar{margin-left:9px;margin-right:9px}
+ .page-body{padding:9px}
+ .parallel-toolbar{display:grid;grid-template-columns:1fr 1fr}
+ .parallel-toolbar button{min-width:0}
+ .parallel-summary{min-height:50px}
+ .parallel-stage-title{font-size:10.5px}
+ .parallel-task{padding:9px}
+ .timer-grid{grid-template-columns:1fr}
+ .timer-main{grid-column:auto}
+ .timer-controls{grid-template-columns:1fr 1fr}
+ .timer-controls .timer-btn:last-child{grid-column:1/-1}
+ .timer-session{grid-template-columns:1fr}
+ .week-grid{grid-template-columns:1fr}
+ .hour-target{grid-template-columns:1fr 1fr}
+}
+@media(max-width:370px){
+ .stats-bar{grid-template-columns:1fr!important}
+ .stats-bar .stat-card:last-child{grid-column:auto}
+ .parallel-toolbar{grid-template-columns:1fr}
+ .timer-controls{grid-template-columns:1fr}
+ .timer-controls .timer-btn:last-child{grid-column:auto}
+}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+
+<style id="advanced-animation-system">
+/* ===== Advanced UI Motion System ===== */
+:root{
+  --motion-fast:160ms;
+  --motion-med:320ms;
+  --motion-slow:650ms;
+}
+
+/* Ambient background */
+body::before{
+  content:"";
+  position:fixed;
+  inset:0;
+  pointer-events:none;
+  z-index:-2;
+  background:
+    radial-gradient(circle at 12% 18%, color-mix(in srgb,var(--accent) 7%,transparent), transparent 24%),
+    radial-gradient(circle at 86% 22%, rgba(124,58,237,.06), transparent 23%),
+    radial-gradient(circle at 58% 88%, rgba(37,99,235,.05), transparent 25%);
+  animation:ambientShift 14s ease-in-out infinite alternate;
+}
+@keyframes ambientShift{
+  0%{transform:scale(1) translate3d(0,0,0)}
+  100%{transform:scale(1.06) translate3d(-8px,5px,0)}
+}
+
+/* Page entrance */
+.page-body>*{
+  animation:sectionReveal .55s cubic-bezier(.2,.8,.2,1) both;
+}
+.page-body>*:nth-child(1){animation-delay:.04s}
+.page-body>*:nth-child(2){animation-delay:.09s}
+.page-body>*:nth-child(3){animation-delay:.14s}
+.page-body>*:nth-child(4){animation-delay:.19s}
+@keyframes sectionReveal{
+  from{opacity:0;transform:translateY(14px)}
+  to{opacity:1;transform:translateY(0)}
+}
+
+/* Sidebar */
+.sidebar{
+  transition:transform var(--motion-med) cubic-bezier(.22,1,.36,1),
+             width var(--motion-med) cubic-bezier(.22,1,.36,1),
+             box-shadow var(--motion-med);
+}
+.sidebar .nav-item{
+  transition:transform var(--motion-fast),background var(--motion-fast),color var(--motion-fast);
+}
+.sidebar .nav-item:hover{
+  transform:translateX(4px);
+}
+.sidebar .nav-item::after{
+  content:"";
+  position:absolute;
+  left:0;
+  top:50%;
+  width:3px;
+  height:0;
+  border-radius:0 4px 4px 0;
+  background:var(--accent);
+  transform:translateY(-50%);
+  transition:height var(--motion-fast);
+}
+.sidebar .nav-item:hover::after{height:60%}
+
+/* Dashboard cards */
+.stat-card,.next-card,.parallel-track,.time-tracker,.weekly-parallel{
+  transition:
+    transform var(--motion-med) cubic-bezier(.2,.8,.2,1),
+    box-shadow var(--motion-med),
+    border-color var(--motion-fast);
+}
+.stat-card:hover,.next-card:hover{
+  transform:translateY(-4px);
+}
+.parallel-track:hover{
+  transform:translateY(-2px);
+}
+
+/* Animated progress */
+.prog-fill,.track-fill,.hour-progress div,.timer-progress div{
+  position:relative;
+  overflow:hidden;
+}
+.prog-fill::after,.track-fill::after,.hour-progress div::after,.timer-progress div::after{
+  content:"";
+  position:absolute;
+  inset:0;
+  background:linear-gradient(
+    110deg,
+    transparent 0%,
+    rgba(255,255,255,.24) 45%,
+    transparent 70%
+  );
+  transform:translateX(-120%);
+  animation:progressShimmer 2.4s ease-in-out infinite;
+}
+@keyframes progressShimmer{
+  0%,35%{transform:translateX(-120%)}
+  75%,100%{transform:translateX(120%)}
+}
+
+/* Stage accordion */
+.parallel-phase{
+  transition:
+    transform var(--motion-fast),
+    box-shadow var(--motion-fast),
+    border-color var(--motion-fast);
+}
+.parallel-phase:hover{
+  box-shadow:0 5px 18px rgba(0,0,0,.045);
+}
+.parallel-phase summary{
+  transition:background var(--motion-fast);
+}
+.parallel-chevron{
+  transition:transform var(--motion-med) cubic-bezier(.2,.8,.2,1);
+}
+
+/* Task completion */
+.parallel-task{
+  transition:
+    background var(--motion-fast),
+    transform var(--motion-fast),
+    opacity var(--motion-med);
+}
+.parallel-task input{
+  accent-color:var(--accent);
+  transition:transform var(--motion-fast);
+}
+.parallel-task input:active{
+  transform:scale(1.25);
+}
+.parallel-task.done{
+  animation:taskComplete .4s ease-out;
+}
+@keyframes taskComplete{
+  0%{background:color-mix(in srgb,var(--success) 13%,transparent)}
+  100%{background:transparent}
+}
+
+/* Timer */
+.timer-clock{
+  font-variant-numeric:tabular-nums;
+  transition:transform var(--motion-fast);
+}
+.timer-status.running{
+  animation:statusPulse 1.7s ease-in-out infinite;
+}
+@keyframes statusPulse{
+  0%,100%{box-shadow:0 0 0 0 rgba(22,163,74,0)}
+  50%{box-shadow:0 0 0 5px rgba(22,163,74,.10)}
+}
+.timer-btn.primary{
+  position:relative;
+  overflow:hidden;
+}
+.timer-btn.primary::after{
+  content:"";
+  position:absolute;
+  top:0;
+  bottom:0;
+  width:45%;
+  left:-70%;
+  background:linear-gradient(90deg,transparent,rgba(255,255,255,.22),transparent);
+  transform:skewX(-18deg);
+  animation:buttonShine 3.5s ease-in-out infinite;
+}
+@keyframes buttonShine{
+  0%,55%{left:-70%}
+  78%,100%{left:130%}
+}
+
+/* Recent session insertion */
+.time-entry{
+  animation:entryReveal .35s cubic-bezier(.2,.8,.2,1) both;
+}
+@keyframes entryReveal{
+  from{opacity:0;transform:translateX(-8px)}
+  to{opacity:1;transform:translateX(0)}
+}
+
+/* Number/status emphasis */
+.stat-val{
+  transition:transform var(--motion-fast);
+}
+.stat-card:hover .stat-val{
+  transform:scale(1.035);
+}
+
+/* Floating decorative particles */
+.motion-particle{
+  position:fixed;
+  width:5px;
+  height:5px;
+  border-radius:50%;
+  pointer-events:none;
+  opacity:.14;
+  z-index:-1;
+  animation:particleFloat linear infinite;
+}
+@keyframes particleFloat{
+  0%{transform:translate3d(0,20px,0);opacity:0}
+  15%{opacity:.15}
+  50%{transform:translate3d(24px,-45vh,0);opacity:.12}
+  85%{opacity:.08}
+  100%{transform:translate3d(-12px,-100vh,0);opacity:0}
+}
+
+/* Toast entrance */
+.toast,.notification{
+  animation:toastIn .35s cubic-bezier(.2,.8,.2,1) both;
+}
+@keyframes toastIn{
+  from{opacity:0;transform:translateY(12px) scale(.97)}
+  to{opacity:1;transform:translateY(0) scale(1)}
+}
+
+/* Modal */
+.modal,.modal-content{
+  animation:modalIn .28s cubic-bezier(.2,.8,.2,1) both;
+}
+@keyframes modalIn{
+  from{opacity:0;transform:translateY(12px) scale(.97)}
+  to{opacity:1;transform:translateY(0) scale(1)}
+}
+
+/* Buttons */
+button{
+  transition:transform var(--motion-fast),box-shadow var(--motion-fast),border-color var(--motion-fast);
+}
+button:hover:not(:disabled){
+  transform:translateY(-1px);
+}
+button:active:not(:disabled){
+  transform:translateY(0) scale(.98);
+}
+
+/* Respect accessibility */
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{
+    animation-duration:.001ms!important;
+    animation-iteration-count:1!important;
+    transition-duration:.001ms!important;
+    scroll-behavior:auto!important;
+  }
+}
+</style>
 </head>
-<body>
+<body><button class="sidebar-show-btn" id="sidebar-show-btn" title="Show sidebar" aria-label="Show sidebar">☰</button>
+<div class="ambient-orb one"></div><div class="ambient-orb two"></div>
+
+
 
 <!-- LOADING OVERLAY -->
 <div class="loading-overlay" id="loading-overlay">
@@ -281,7 +737,7 @@ mark.hl{background:rgba(20,184,166,.25);border-radius:2px;color:inherit}
     <header class="header">
       <div class="search-wrap">
         <span class="search-icon">🔍</span>
-        <input type="text" id="search-input" placeholder="Search tasks, levels, resources…" autocomplete="off">
+        <input type="text" id="search-input" aria-label="Search roadmap" placeholder="Search tasks, levels, resources…" autocomplete="off">
         <span class="search-kbd">/</span>
       </div>
       <div class="header-actions">
@@ -291,15 +747,15 @@ mark.hl{background:rgba(20,184,166,.25);border-radius:2px;color:inherit}
     </header>
 
     <div class="stats-bar">
-      <div class="stat-card hi"><div class="stat-val" id="stat-done">0</div><div class="stat-lbl">Completed</div></div>
-      <div class="stat-card"><div class="stat-val" id="stat-total">0</div><div class="stat-lbl">Total Tasks</div></div>
-      <div class="stat-card"><div class="stat-val" id="stat-pct">0%</div><div class="stat-lbl">Progress</div></div>
-      <div class="stat-card gr"><div class="stat-val" id="stat-levels">0/13</div><div class="stat-lbl">Levels Done</div></div>
+      <div class="stat-card hi"><div class="stat-val" id="stat-pct">0%</div><div class="stat-lbl">Overall</div></div>
+      <div class="stat-card"><div class="stat-val" id="stat-industry">0%</div><div class="stat-lbl">Industry</div></div>
+      <div class="stat-card"><div class="stat-val" id="stat-academic">0%</div><div class="stat-lbl">Academic</div></div>
+      <div class="stat-card gr"><div class="stat-val" id="stat-done">0</div><div class="stat-lbl">Completed</div></div>
       <div class="stat-card"><div class="stat-val" id="stat-remaining">0</div><div class="stat-lbl">Remaining</div></div>
     </div>
 
     <div class="overall-progress">
-      <span class="prog-label">Overall Roadmap</span>
+      <span class="prog-label">Parallel Roadmap</span>
       <div class="prog-track"><div class="prog-fill" id="overall-fill" style="width:0%"></div></div>
       <span class="prog-pct" id="overall-pct">0%</span>
     </div>
@@ -307,10 +763,21 @@ mark.hl{background:rgba(20,184,166,.25);border-radius:2px;color:inherit}
     <div class="sync-bar">
       <div class="sync-dot" id="sync-dot"></div>
       <span id="sync-text">Connecting…</span>
-      <span style="margin-left:auto;font-size:10px;opacity:.6">Healthcare AI Research Roadmap · Mehedi Hassan</span>
+      <span style="margin-left:auto;font-size:10px;opacity:.6">Industry + Academic AI Roadmap · Mehedi Hasan</span>
     </div>
 
-    <div class="page-body">
+    
+<div class="ux-onboarding" id="ux-onboarding">
+  <div>
+    <strong>Start here</strong>
+    <span>Pick one task, start the timer, finish the task, then move to the next.</span>
+  </div>
+  <div class="ux-onboarding-actions">
+    <button type="button" id="ux-start-timer">▶ Start Focus</button>
+    <button type="button" id="ux-dismiss">Got it</button>
+  </div>
+</div>
+<div class="page-body">
       <div class="levels-wrap">
         <div class="focus-card">
           <div class="focus-eyebrow" id="focus-label">Current Focus</div>
@@ -319,7 +786,67 @@ mark.hl{background:rgba(20,184,166,.25);border-radius:2px;color:inherit}
           <div class="focus-bar-track"><div class="focus-bar-fill" id="focus-fill" style="width:0%"></div></div>
           <div class="focus-stats" id="focus-pct"></div>
         </div>
-        <div id="levels-container"></div>
+
+        <div class="parallel-toolbar">
+          <button onclick="setTrackView('both')">Both Tracks</button>
+          <button onclick="setTrackView('industry')">Industry Only</button>
+          <button onclick="setTrackView('academic')">Academic Only</button>
+          <button onclick="parallelOpen(true)">Expand All</button>
+          <button onclick="parallelOpen(false)">Collapse All</button>
+        </div>
+
+        <div class="parallel-legend">
+          <span><i class="blue-dot"></i> Industry: Annotation → Data → ML Engineering → LLM/AI → Research</span>
+          <span><i class="purple-dot"></i> Academic: Research → Medical AI → Publications → MSc/PhD</span>
+        </div>
+
+        <div class="parallel-shell" id="parallel-shell">
+          <section class="parallel-track industry" id="industry-track">
+            <div class="parallel-head">
+              <h2>Industry Track</h2>
+              <p>Build directly from your Data Annotation Analyst role toward advanced AI/ML positions.</p>
+              <div class="parallel-pct" id="industry-pct">0%</div>
+              <div class="parallel-bar"><div id="industry-bar"></div></div>
+            </div>
+            <div class="parallel-body" id="industry-body"></div>
+            <div class="parallel-note"><b>Industry objective:</b> become strong enough to move from data operations into analytics, ML engineering, LLM/AI engineering and applied research.</div>
+          </section>
+
+          <section class="parallel-track academic" id="academic-track">
+            <div class="parallel-head">
+              <h2>Academic Track</h2>
+              <p>Continue your Healthcare AI research path toward publications, MSc and PhD/Industrial PhD.</p>
+              <div class="parallel-pct" id="academic-pct">0%</div>
+              <div class="parallel-bar"><div id="academic-bar"></div></div>
+            </div>
+            <div class="parallel-body" id="academic-body"></div>
+            <div class="parallel-note"><b>Academic objective:</b> turn research experience into stronger experiments, publications, collaborations and funded MSc/PhD applications.</div>
+          </section>
+        </div>
+
+        
+<section class="next-actions" id="next-actions">
+  <div class="next-card ind">
+    <div class="eyebrow">Next Industry Action</div>
+    <h3 id="next-industry-title">Loading…</h3>
+    <p id="next-industry-desc"></p>
+    <button onclick="startTaskTimer('industry')">▶ Start Focus</button>
+  </div>
+  <div class="next-card acad">
+    <div class="eyebrow">Next Academic Action</div>
+    <h3 id="next-academic-title">Loading…</h3>
+    <p id="next-academic-desc"></p>
+    <button onclick="startTaskTimer('academic')">▶ Start Focus</button>
+  </div>
+</section>
+<section class="weekly-parallel">
+          <h2>Two-Off-Day Weekly System</h2>
+          <p>Keep the two tracks parallel. Use one off day for industry depth and the other for academic depth.</p>
+          <div class="week-grid">
+            <div class="week-box i"><h3>Off Day 1 · Industry</h3><p>4–5 focused hours: SQL, analytics, ML, ML engineering, LLM/RAG, LangChain/LangGraph, deployment and portfolio work.</p></div>
+            <div class="week-box a"><h3>Off Day 2 · Academic</h3><p>4–5 focused hours: mathematics, paper reading, experiments, scientific writing, publication and MSc/PhD preparation.</p></div>
+          </div>
+        </section>
       </div>
 
       <div class="right-panel">
@@ -328,13 +855,13 @@ mark.hl{background:rgba(20,184,166,.25);border-radius:2px;color:inherit}
           <div class="badge-grid" id="achievements-grid"></div>
         </div>
         <div class="panel-card">
-          <div class="panel-title">🎯 Milestones</div>
+          <div class="panel-title">🎯 Parallel Milestones</div>
           <div class="milestone-list">
-            <div class="milestone-item"><div class="milestone-dot" id="ms-0"></div><div><div class="milestone-text">Master research foundations</div><div class="milestone-year">Level 0–2 done</div></div></div>
-            <div class="milestone-item"><div class="milestone-dot" id="ms-1"></div><div><div class="milestone-text">Medical imaging proficiency</div><div class="milestone-year">Level 3–5 done</div></div></div>
-            <div class="milestone-item"><div class="milestone-dot" id="ms-2"></div><div><div class="milestone-text">Advanced AI techniques</div><div class="milestone-year">Level 6–9 done</div></div></div>
-            <div class="milestone-item"><div class="milestone-dot" id="ms-3"></div><div><div class="milestone-text">Multimodal & frontier AI</div><div class="milestone-year">Level 10–11 done</div></div></div>
-            <div class="milestone-item"><div class="milestone-dot" id="ms-4"></div><div><div class="milestone-text">PhD-ready researcher</div><div class="milestone-year">All levels done</div></div></div>
+            <div class="milestone-item"><div class="milestone-dot" id="ms-0"></div><div><div class="milestone-text">Industry foundation</div><div class="milestone-year">Annotation + Data Analytics</div></div></div>
+            <div class="milestone-item"><div class="milestone-dot" id="ms-1"></div><div><div class="milestone-text">ML engineering</div><div class="milestone-year">ML systems + deployment</div></div></div>
+            <div class="milestone-item"><div class="milestone-dot" id="ms-2"></div><div><div class="milestone-text">Research depth</div><div class="milestone-year">Medical AI + advanced methods</div></div></div>
+            <div class="milestone-item"><div class="milestone-dot" id="ms-3"></div><div><div class="milestone-text">Publication profile</div><div class="milestone-year">Papers + research portfolio</div></div></div>
+            <div class="milestone-item"><div class="milestone-dot" id="ms-4"></div><div><div class="milestone-text">MSc / PhD ready</div><div class="milestone-year">Strong industry + academic profile</div></div></div>
           </div>
         </div>
         <div class="panel-card">
@@ -343,14 +870,14 @@ mark.hl{background:rgba(20,184,166,.25);border-radius:2px;color:inherit}
             <a class="resource-link" href="https://docs.monai.io" target="_blank">🔬 MONAI Docs</a>
             <a class="resource-link" href="https://arxiv.org/list/eess.IV/recent" target="_blank">📄 arXiv Medical Imaging</a>
             <a class="resource-link" href="https://paperswithcode.com/area/medical" target="_blank">💻 Papers With Code</a>
-            <a class="resource-link" href="https://huggingface.co/models?pipeline_tag=text-classification&language=en&sort=downloads" target="_blank">🤗 HuggingFace Models</a>
-            <a class="resource-link" href="https://physionet.org/content/mimiciii/1.4/" target="_blank">🏥 MIMIC-III Access</a>
-            <a class="resource-link" href="https://adni.loni.usc.edu/" target="_blank">🧠 ADNI Dataset</a>
-            <a class="resource-link" href="https://www.youtube.com/@statquest" target="_blank">📊 StatQuest YouTube</a>
+            <a class="resource-link" href="https://huggingface.co/" target="_blank">🤗 Hugging Face</a>
+            <a class="resource-link" href="https://www.langchain.com/" target="_blank">🔗 LangChain</a>
+            <a class="resource-link" href="https://mlflow.org/" target="_blank">⚙️ MLflow</a>
+            <a class="resource-link" href="https://www.youtube.com/@statquest" target="_blank">📊 StatQuest</a>
           </div>
         </div>
       </div>
-    </div>
+    </div></div>
   </div>
 </div>
 
@@ -1387,6 +1914,286 @@ setInterval(() => {
 // ============================================================
 // BOOT — load from Sheets on every page open
 // ============================================================
+
+const INDUSTRY_TRACK = [
+ {id:0,label:"Stage 1",title:"Data Annotation Analyst",goal:"Become excellent at industrial AI data operations",
+  sections:[
+   {title:"Annotation Fundamentals",tasks:[
+    {title:"Annotation guidelines",desc:"Interpret labeling instructions and maintain consistent decisions."},
+    {title:"Image / video annotation",desc:"Classification, bounding boxes, polygons, segmentation and frame-level labeling."},
+    {title:"Text annotation",desc:"NER, classification, intent, sentiment and structured labeling."},
+    {title:"Annotation QA",desc:"Agreement, adjudication, consistency checks and error analysis."}
+   ]},
+   {title:"Data Operations",tasks:[
+    {title:"Python for data workflows",desc:"Pandas, NumPy, CSV/JSON handling and validation scripts."},
+    {title:"SQL fundamentals",desc:"SELECT, JOIN, GROUP BY, CTEs and window functions."},
+    {title:"Git and documentation",desc:"Version control, issue tracking and reproducible workflow documentation."}
+   ]}
+ ]},
+ {id:1,label:"Stage 2",title:"Data Analyst",goal:"Turn raw data into reliable decisions",
+  sections:[
+   {title:"Analytics Core",tasks:[
+    {title:"Advanced SQL",desc:"CTEs, window functions, subqueries and analytical queries."},
+    {title:"Excel",desc:"Pivot tables, lookup functions, Power Query and data cleaning."},
+    {title:"Power BI",desc:"Data modeling, Power Query, DAX and dashboards."},
+    {title:"Statistics",desc:"Distributions, confidence intervals, hypothesis testing and correlation."}
+   ]},
+   {title:"Portfolio",tasks:[
+    {title:"End-to-end analytics project",desc:"Clean, analyze and visualize a realistic dataset."},
+    {title:"Data storytelling",desc:"Explain findings and convert analysis into actionable conclusions."}
+   ]}
+ ]},
+ {id:2,label:"Stage 3",title:"Machine Learning Engineer",goal:"Build, deploy and maintain ML systems",
+  sections:[
+   {title:"Machine Learning",tasks:[
+    {title:"scikit-learn pipelines",desc:"Preprocessing, cross-validation, model selection and evaluation."},
+    {title:"XGBoost / LightGBM / CatBoost",desc:"Strong tabular modeling and tuning."},
+    {title:"Feature engineering",desc:"Useful features, leakage prevention and robust validation."},
+    {title:"Model evaluation",desc:"ROC-AUC, PR-AUC, F1, MCC, calibration and error analysis."}
+   ]},
+   {title:"Engineering / MLOps",tasks:[
+    {title:"FastAPI model serving",desc:"Expose inference through production-style APIs."},
+    {title:"Docker",desc:"Containerize ML applications."},
+    {title:"MLflow",desc:"Experiment tracking, artifacts and model registry."},
+    {title:"CI/CD basics",desc:"Testing, packaging and deployment workflows."}
+   ]}
+ ]},
+ {id:3,label:"Stage 4",title:"LLM / AI Engineer",goal:"Build modern LLM and intelligent applications",
+  sections:[
+   {title:"LLM Core",tasks:[
+    {title:"Transformers",desc:"Attention, embeddings, tokenization and generation."},
+    {title:"Hugging Face",desc:"Models, datasets, inference and fine-tuning."},
+    {title:"Embeddings and vector search",desc:"Semantic representations and retrieval."},
+    {title:"Prompt engineering",desc:"Structured prompts, few-shot methods and tool use."}
+   ]},
+   {title:"RAG / Agents",tasks:[
+    {title:"RAG pipeline",desc:"Ingestion, chunking, embeddings, retrieval and grounded generation."},
+    {title:"LangChain / LangGraph",desc:"Structured LLM workflows, tools and agents."},
+    {title:"LLM evaluation",desc:"Faithfulness, relevance, correctness, latency and cost."}
+   ]}
+ ]},
+ {id:4,label:"Stage 5",title:"ML Researcher / Applied Scientist",goal:"Move from implementation to novel methodology",
+  sections:[
+   {title:"Research Engineering",tasks:[
+    {title:"Systematic paper reading",desc:"Extract problem, gap, method, assumptions, experiments and limitations."},
+    {title:"Paper reproduction",desc:"Reimplement published methods and compare against baselines."},
+    {title:"Ablation studies",desc:"Test which components actually contribute."},
+    {title:"Reproducible research code",desc:"Seeds, configs, checkpoints and experiment tracking."}
+   ]},
+   {title:"Research Output",tasks:[
+    {title:"Research hypothesis",desc:"Identify a specific gap and formulate a testable question."},
+    {title:"Research manuscript",desc:"Methods, experiments, results, discussion and limitations."},
+    {title:"Open-source research project",desc:"Release reproducible code and documentation."}
+   ]}
+ ]},
+ {id:5,label:"Stage 6",title:"Data Scientist",goal:"Combine statistics, ML and decision science",
+  sections:[
+   {title:"Advanced Modeling",tasks:[
+    {title:"Time series",desc:"Trend, seasonality and forecasting validation."},
+    {title:"Causal thinking",desc:"Confounding, causal graphs and treatment effects."},
+    {title:"Advanced experimentation",desc:"A/B testing, power analysis and effect sizes."}
+   ]},
+   {title:"Decision Science",tasks:[
+    {title:"Model-to-decision translation",desc:"Connect model performance to measurable outcomes."},
+    {title:"Stakeholder communication",desc:"Explain technical conclusions clearly."}
+   ]}
+ ]}
+];
+
+const INDUSTRY_PREFIX="IND-";
+const ACADEMIC_PREFIX="ACAD-";
+
+function industryKey(li,si,ti){return INDUSTRY_PREFIX+li+"-"+si+"-"+ti;}
+function academicKey(li,si,ti){return ACADEMIC_PREFIX+taskKey(LEVELS[li].id,si,ti);}
+function trackTasks(levels,prefix,industry=false){
+  const out=[];
+  levels.forEach((lvl,li)=>lvl.sections.forEach((sec,si)=>sec.tasks.forEach((t,ti)=>{
+    out.push({task:t,li,si,ti,key:industry?industryKey(li,si,ti):academicKey(li,si,ti),phase:lvl.title,level:lvl});
+  })));
+  return out;
+}
+function trackStats(items){
+  const total=items.length, done=items.filter(x=>!!STATE.completedTasks[x.key]).length;
+  return {total,done,pct:total?Math.round(done/total*100):0};
+}
+function renderParallelTrack(levels,items,track,containerId){
+  const root=document.getElementById(containerId);
+  if(!root)return;
+  root.innerHTML="";
+
+  levels.forEach((lvl,li)=>{
+    const its=items.filter(x=>x.li===li);
+    const doneCount=its.filter(x=>!!STATE.completedTasks[x.key]).length;
+
+    const box=document.createElement("details");
+    box.className="parallel-phase";
+    box.dataset.phase=track+"-"+li;
+    box.open = li===0; // Stage 1 is visible by default.
+
+    const summary=document.createElement("summary");
+    summary.className="parallel-summary";
+
+    const left=document.createElement("div");
+    left.className="parallel-summary-left";
+
+    const stage=document.createElement("span");
+    stage.className="parallel-stage";
+    stage.textContent=lvl.label;
+
+    const title=document.createElement("span");
+    title.className="parallel-stage-title";
+    title.textContent=lvl.title;
+
+    left.append(stage,title);
+
+    const right=document.createElement("div");
+    right.className="parallel-summary-right";
+
+    const count=document.createElement("span");
+    count.className="parallel-count";
+    count.textContent=doneCount+"/"+its.length;
+
+    const chevron=document.createElement("span");
+    chevron.className="parallel-chevron";
+    chevron.textContent="⌄";
+
+    right.append(count,chevron);
+    summary.append(left,right);
+
+    const body=document.createElement("div");
+    body.className="parallel-phase-body";
+
+    lvl.sections.forEach((sec,si)=>{
+      const secIts=its.filter(x=>x.si===si);
+      if(!secIts.length)return;
+
+      const sectionTitle=document.createElement("div");
+      sectionTitle.className="parallel-section-title";
+      sectionTitle.textContent=sec.title;
+      body.appendChild(sectionTitle);
+
+      secIts.forEach(x=>{
+        const row=document.createElement("div");
+        row.className="parallel-task";
+        row.dataset.search=(x.task.title+" "+(x.task.desc||"")+" "+sec.title+" "+lvl.title).toLowerCase();
+
+        const cb=document.createElement("input");
+        cb.type="checkbox";
+        cb.checked=!!STATE.completedTasks[x.key];
+        cb.disabled=!STATE.isAuthenticated;
+        cb.setAttribute("aria-label","Complete "+x.task.title);
+
+        const content=document.createElement("div");
+        content.className="parallel-task-content";
+
+        const label=document.createElement("label");
+        label.textContent=x.task.title;
+
+        const small=document.createElement("small");
+        small.textContent=x.task.desc||"";
+
+        content.append(label,small);
+        row.append(cb,content);
+
+        if(cb.checked)row.classList.add("done");
+
+        cb.addEventListener("change",()=>{
+          if(!STATE.isAuthenticated){
+            cb.checked=!cb.checked;
+            if(typeof showLoginModal==="function")showLoginModal();
+            return;
+          }
+          STATE.completedTasks[x.key]=cb.checked;
+          row.classList.toggle("done",cb.checked);
+          saveDebouncedParallel();
+          updateParallel();
+          updatePhaseCounter(box,its);
+        });
+
+        row.addEventListener("click",(e)=>{
+          if(e.target===cb)return;
+          if(!STATE.isAuthenticated){
+            if(typeof showLoginModal==="function")showLoginModal();
+            return;
+          }
+          cb.checked=!cb.checked;
+          cb.dispatchEvent(new Event("change"));
+        });
+
+        body.appendChild(row);
+      });
+    });
+
+    box.append(summary,body);
+    root.appendChild(box);
+  });
+}
+
+function updatePhaseCounter(box,items){
+  const c=box.querySelector(".parallel-count");
+  if(c){
+    const d=items.filter(x=>!!STATE.completedTasks[x.key]).length;
+    c.textContent=d+"/"+items.length;
+  }
+}
+
+function renderAcademicItems(){return trackTasks(LEVELS,ACADEMIC_PREFIX);}
+function renderIndustryItems(){return trackTasks(INDUSTRY_TRACK,INDUSTRY_PREFIX,true);}
+function updateParallel(){
+  const ii=renderIndustryItems(), ai=renderAcademicItems();
+  const is=trackStats(ii), as=trackStats(ai), overall=Math.round((is.pct+as.pct)/2);
+  document.getElementById("industry-pct").textContent=is.pct+"%";
+  document.getElementById("academic-pct").textContent=as.pct+"%";
+  document.getElementById("industry-bar").style.width=is.pct+"%";
+  document.getElementById("academic-bar").style.width=as.pct+"%";
+  document.getElementById("stat-industry").textContent=is.pct+"%";
+  document.getElementById("stat-academic").textContent=as.pct+"%";
+  document.getElementById("stat-pct").textContent=overall+"%";
+  document.getElementById("stat-done").textContent=is.done+as.done;
+  document.getElementById("stat-remaining").textContent=is.total+as.total-is.done-as.done;
+  document.getElementById("overall-fill").style.width=overall+"%";
+  document.getElementById("overall-pct").textContent=overall+"%";
+  const next=[...ii.map(x=>({...x,track:"Industry"})),...ai.map(x=>({...x,track:"Academic"}))].find(x=>!STATE.completedTasks[x.key]);
+  document.getElementById("focus-label").textContent=next?next.track:"Roadmap";
+  document.getElementById("focus-title").textContent=next?next.task.title:"All tracked tasks completed";
+  document.getElementById("focus-goal").textContent=next?`${next.phase} · ${next.task.desc||""}`:"Excellent progress across both tracks.";
+  document.getElementById("focus-fill").style.width=overall+"%";
+  document.getElementById("focus-pct").textContent=overall+"% overall · "+(is.total+as.total-is.done-as.done)+" tasks remaining";
+  renderParallelNav();
+}
+function renderParallelNav(){
+  const nav=document.getElementById("sidebar-nav"); nav.innerHTML="";
+  const is=trackStats(renderIndustryItems()),as=trackStats(renderAcademicItems());
+  [["Industry",is,"#2563eb"],["Academic",as,"#7c3aed"]].forEach(([name,s,color])=>{
+    const b=document.createElement("button"); b.className="nav-item";
+    b.innerHTML=`<span class="nav-dot" style="background:${color}"></span><span style="flex:1">${name} Track</span><span class="nav-badge">${s.pct}%</span>`;
+    b.onclick=()=>setTrackView(name.toLowerCase()); nav.appendChild(b);
+  });
+}
+let parallelSaveTimer=null;
+function saveDebouncedParallel(){
+  clearTimeout(parallelSaveTimer);
+  setSyncStatus("syncing");
+  parallelSaveTimer=setTimeout(async()=>{ if(STATE.isAuthenticated){await saveToSheets();} else {setSyncStatus("idle","Login required");}},CONFIG.SYNC_DEBOUNCE);
+}
+function renderAll(){
+  if(typeof updateAuthUI==="function") updateAuthUI();
+  const ii=renderIndustryItems(), ai=renderAcademicItems();
+  renderParallelTrack(INDUSTRY_TRACK,ii,"industry","industry-body");
+  renderParallelTrack(LEVELS,ai,"academic","academic-body");
+  updateParallel();
+  if(typeof renderAchievements==="function") renderAchievements(trackStats(ai).done,LEVELS.filter((l,i)=>countLevel(l).done===countLevel(l).total).length,trackStats(ai).pct);
+}
+function setTrackView(v){
+  document.getElementById("industry-track").style.display=v==="academic"?"none":"block";
+  document.getElementById("academic-track").style.display=v==="industry"?"none":"block";
+}
+function parallelOpen(open){
+  document.querySelectorAll(".parallel-phase").forEach(x=>{
+    x.open=Boolean(open);
+  });
+}
+
 document.addEventListener("DOMContentLoaded", () => {
   initTheme();
   STATE.isAuthenticated = isAuth();
@@ -1412,6 +2219,488 @@ Object.assign(window, {
   submitLogin, logout, toggleTheme, toggleSidebar, closeSidebar,
   exportProgress, importProgress, resetProgress, saveNotes, retrySave
 });
+
+document.addEventListener("DOMContentLoaded",()=>{
+  const inp=document.getElementById("search-input");
+  if(inp){
+    inp.oninput=()=>{
+      const q=inp.value.toLowerCase().trim();
+      document.querySelectorAll(".parallel-phase").forEach(p=>{
+        const ok=!q||p.innerText.toLowerCase().includes(q);
+        p.style.display=ok?"":"none";
+        if(q&&ok)p.open=true;
+      });
+    };
+  }
+});
+
+/* Focus Time Tracker */
+(function(){
+  const TIMER_KEY = "mehedi_focus_time_tracker_v1";
+  let timerData = {totalMs:0,sessions:[],running:false,startedAt:null,accumulatedMs:0,track:"industry",goal:"custom"};
+  let timerInterval = null;
+
+  function timerLoad(){
+    try{
+      const saved=localStorage.getItem(TIMER_KEY);
+      if(saved) timerData=Object.assign(timerData,JSON.parse(saved));
+    }catch(e){}
+    if(timerData.running && timerData.startedAt){
+      startTicker();
+    }
+    timerRender();
+  }
+  function timerSave(){localStorage.setItem(TIMER_KEY,JSON.stringify(timerData));}
+  function elapsedNow(){
+    return timerData.accumulatedMs + (timerData.running && timerData.startedAt ? Date.now()-timerData.startedAt : 0);
+  }
+  function formatDuration(ms){
+    const sec=Math.floor(ms/1000), h=Math.floor(sec/3600), m=Math.floor((sec%3600)/60), s=sec%60;
+    return `${String(h).padStart(2,"0")}:${String(m).padStart(2,"0")}:${String(s).padStart(2,"0")}`;
+  }
+  function compact(ms){
+    const min=Math.floor(ms/60000), h=Math.floor(min/60), m=min%60;
+    return `${h}h ${m}m`;
+  }
+  function dayStart(ts){
+    const d=new Date(ts); d.setHours(0,0,0,0); return d.getTime();
+  }
+  function weekStart(ts){
+    const d=new Date(ts); const day=d.getDay(); const diff=(day+6)%7;
+    d.setDate(d.getDate()-diff); d.setHours(0,0,0,0); return d.getTime();
+  }
+  function completedForRange(start,end){
+    let sum=0;
+    (timerData.sessions||[]).forEach(s=>{
+      const a=Math.max(s.start,start), b=Math.min(s.end,end);
+      if(b>a) sum+=b-a;
+    });
+    if(timerData.running && timerData.startedAt){
+      const a=Math.max(timerData.startedAt,start), b=Math.min(Date.now(),end);
+      if(b>a) sum+=b-a;
+    }
+    return sum;
+  }
+  function timerRender(){
+    const clock=document.getElementById("timer-clock");
+    if(!clock)return;
+    clock.textContent=formatDuration(elapsedNow());
+    document.getElementById("timer-today").textContent=compact(completedForRange(dayStart(Date.now()),Date.now()));
+    document.getElementById("timer-week").textContent=compact(completedForRange(weekStart(Date.now()),Date.now()));
+    document.getElementById("timer-total").textContent=compact(timerData.totalMs + elapsedNow() - timerData.accumulatedMs);
+    document.getElementById("timer-track").value=timerData.track||"industry";
+    document.getElementById("timer-goal").value=timerData.goal||"custom";
+    const status=document.getElementById("timer-status");
+    status.textContent=timerData.running?"RUNNING":(timerData.accumulatedMs>0?"PAUSED":"READY");
+    status.className="timer-status "+(timerData.running?"running":(timerData.accumulatedMs>0?"paused":""));
+    document.getElementById("timer-note").textContent=timerData.running
+      ? `Active ${timerData.track} session · ${timerData.goal} · Keep the timer running while you are genuinely working.`
+      : (timerData.accumulatedMs>0 ? "Session paused. Resume to continue, or Finish to add it to your completed hours." : "Timer is inactive. Press Start when you actually begin a focused session.");
+    const target=4*60*60*1000;
+    document.getElementById("timer-bar").style.width=Math.min(100,completedForRange(dayStart(Date.now()),Date.now())/target*100)+"%";
+  }
+  function startTicker(){
+    clearInterval(timerInterval);
+    timerInterval=setInterval(timerRender,1000);
+  }
+  function startTimer(){
+    if(timerData.running)return;
+    timerData.running=true;
+    timerData.startedAt=Date.now();
+    timerData.track=document.getElementById("timer-track").value;
+    timerData.goal=document.getElementById("timer-goal").value;
+    timerSave();startTicker();timerRender();
+  }
+  function pauseTimer(){
+    if(!timerData.running)return;
+    timerData.accumulatedMs+=Date.now()-timerData.startedAt;
+    timerData.running=false;timerData.startedAt=null;
+    timerSave();clearInterval(timerInterval);timerRender();
+  }
+  function finishTimer(){
+    if(timerData.running) pauseTimer();
+    if(timerData.accumulatedMs<=0)return;
+    const end=Date.now(), start=end-timerData.accumulatedMs;
+    timerData.sessions.push({start,end,duration:timerData.accumulatedMs,track:timerData.track,goal:timerData.goal});
+    timerData.totalMs+=timerData.accumulatedMs;
+    timerData.accumulatedMs=0;timerData.startedAt=null;timerData.running=false;
+    timerSave();timerRender();
+    const note=document.getElementById("timer-note");
+    note.textContent=`Session saved: ${compact(end-start)} · ${timerData.track} · ${timerData.goal}`;
+    if(typeof showToast==="function")showToast("Focus session saved");
+  }
+  function resetTimer(){
+    if(!confirm("Reset the current timer session? Your already completed sessions will remain."))return;
+    timerData.running=false;timerData.startedAt=null;timerData.accumulatedMs=0;
+    timerSave();clearInterval(timerInterval);timerRender();
+  }
+  document.addEventListener("DOMContentLoaded",()=>{
+    document.getElementById("timer-start")?.addEventListener("click",startTimer);
+    document.getElementById("timer-pause")?.addEventListener("click",pauseTimer);
+    document.getElementById("timer-stop")?.addEventListener("click",finishTimer);
+    document.getElementById("timer-reset")?.addEventListener("click",resetTimer);
+    document.getElementById("timer-track")?.addEventListener("change",e=>{timerData.track=e.target.value;timerSave();});
+    document.getElementById("timer-goal")?.addEventListener("change",e=>{timerData.goal=e.target.value;timerSave();});
+    timerLoad();
+  });
+})();
+
+(function(){
+  const DISMISS_KEY="mehedi_ux_onboarding_v1";
+  function initUX(){
+    const bar=document.getElementById("ux-onboarding");
+    const dismiss=document.getElementById("ux-dismiss");
+    const start=document.getElementById("ux-start-timer");
+    if(localStorage.getItem(DISMISS_KEY)==="1" && bar) bar.style.display="none";
+    dismiss?.addEventListener("click",()=>{
+      if(bar) bar.style.display="none";
+      localStorage.setItem(DISMISS_KEY,"1");
+    });
+    start?.addEventListener("click",()=>{
+      document.getElementById("time-tracker")?.scrollIntoView({behavior:"smooth",block:"start"});
+      setTimeout(()=>document.getElementById("timer-start")?.click(),450);
+    });
+  }
+  if(document.readyState==="loading") document.addEventListener("DOMContentLoaded",initUX,{once:true});
+  else initUX();
+})();
+</script>
+
+<script id="responsive-behavior-v4">
+(function(){
+  const OPEN_KEY="mehedi_parallel_open_phases_v4";
+  function rememberOpen(){
+    const open=[...document.querySelectorAll(".parallel-phase[open]")].map(x=>x.dataset.phase);
+    try{sessionStorage.setItem(OPEN_KEY,JSON.stringify(open));}catch(e){}
+  }
+  function restoreOpen(){
+    let open=[];
+    try{open=JSON.parse(sessionStorage.getItem(OPEN_KEY)||"[]");}catch(e){}
+    document.querySelectorAll(".parallel-phase").forEach(x=>{x.open=open.includes(x.dataset.phase);});
+  }
+  document.addEventListener("click",e=>{
+    if(e.target.closest(".parallel-phase summary")){
+      setTimeout(rememberOpen,0);
+    }
+  });
+  window.addEventListener("resize",()=>{
+    document.documentElement.style.setProperty("--viewport-width",window.innerWidth+"px");
+  },{passive:true});
+  document.addEventListener("DOMContentLoaded",()=>{
+    restoreOpen();
+    document.documentElement.style.setProperty("--viewport-width",window.innerWidth+"px");
+  });
+})();
+</script>
+
+
+
+<script id="sidebar-animation-v5-js">
+(function(){
+  const KEY="mehedi_sidebar_collapsed_v5";
+  function root(){return document.body}
+  function setCollapsed(v){
+    root().classList.toggle("sidebar-collapsed",v);
+    try{localStorage.setItem(KEY,v?"1":"0")}catch(e){}
+  }
+  function initSidebar(){
+    const hide=document.getElementById("sidebar-hide-btn");
+    const show=document.getElementById("sidebar-show-btn");
+    let collapsed=false;
+    try{collapsed=localStorage.getItem(KEY)==="1"}catch(e){}
+    if(window.innerWidth>1100)setCollapsed(collapsed);
+    hide?.addEventListener("click",()=>setCollapsed(true));
+    show?.addEventListener("click",()=>setCollapsed(false));
+  }
+  window.addEventListener("resize",()=>{
+    if(window.innerWidth<=1100)document.body.classList.remove("sidebar-collapsed");
+  });
+  if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",initSidebar,{once:true});
+  else initSidebar();
+})();
+</script>
+
+<script id="integrated-time-tracker">
+(function(){
+ const KEY="mehedi_time_tracker_v2";
+ const WEEK_TARGET=10*60*60*1000;
+ let data={totalMs:0,sessions:[],running:false,startedAt:null,accumulatedMs:0,track:"industry",goal:"custom"};
+ let interval=null;
+
+ function load(){
+  try{data=Object.assign(data,JSON.parse(localStorage.getItem(KEY)||"{}"));}catch(e){}
+  if(!Array.isArray(data.sessions))data.sessions=[];
+  if(data.running&&data.startedAt)startTicker();
+  render();
+ }
+ function save(){localStorage.setItem(KEY,JSON.stringify(data));}
+ function elapsed(){return data.accumulatedMs+(data.running&&data.startedAt?Date.now()-data.startedAt:0)}
+ function fmt(ms){let s=Math.floor(ms/1000),h=Math.floor(s/3600),m=Math.floor(s%3600/60),x=s%60;return String(h).padStart(2,"0")+":"+String(m).padStart(2,"0")+":"+String(x).padStart(2,"0")}
+ function compact(ms){let m=Math.floor(ms/60000),h=Math.floor(m/60);return h+"h "+(m%60)+"m"}
+ function dayStart(t){let d=new Date(t);d.setHours(0,0,0,0);return d.getTime()}
+ function weekStart(t){let d=new Date(t),n=(d.getDay()+6)%7;d.setDate(d.getDate()-n);d.setHours(0,0,0,0);return d.getTime()}
+ function rangeSum(a,b,track){
+  let n=0;
+  data.sessions.forEach(s=>{if(track&&s.track!==track)return;let x=Math.max(a,s.start),y=Math.min(b,s.end);if(y>x)n+=y-x});
+  if(data.running&&data.startedAt){let x=Math.max(a,data.startedAt),y=Math.min(b,Date.now());if(y>x&&(!track||data.track===track))n+=y-x}
+  return n;
+ }
+ function renderHistory(){
+  const el=document.getElementById("time-history");if(!el)return;
+  const arr=data.sessions.slice(-12).reverse();
+  if(!arr.length){el.innerHTML='<div style="font-size:9.5px;color:var(--text-3);padding:8px">No completed sessions yet. Start your first focus session above.</div>';return}
+  el.innerHTML="";
+  arr.forEach(s=>{
+   const row=document.createElement("div");row.className="time-entry";
+   const left=document.createElement("div");left.className="left";
+   const title=document.createElement("div");title.className="title";title.textContent=(s.track||"general").toUpperCase()+" · "+(s.goal||"work");
+   const meta=document.createElement("div");meta.className="meta";meta.textContent=new Date(s.start).toLocaleString([], {month:"short",day:"numeric",hour:"2-digit",minute:"2-digit"});
+   left.append(title,meta);
+   const dur=document.createElement("div");dur.className="duration";dur.textContent=compact(s.duration);
+   row.append(left,dur);el.appendChild(row);
+  });
+ }
+ function render(){
+  const clock=document.getElementById("timer-clock");if(!clock)return;
+  const e=elapsed();clock.textContent=fmt(e);
+  const today=rangeSum(dayStart(Date.now()),Date.now());
+  const week=rangeSum(weekStart(Date.now()),Date.now());
+  const total=data.totalMs+e-data.accumulatedMs;
+  const i=rangeSum(weekStart(Date.now()),Date.now(),"industry");
+  const a=rangeSum(weekStart(Date.now()),Date.now(),"academic");
+  document.getElementById("timer-today").textContent=compact(today);
+  document.getElementById("timer-week").textContent=compact(week);
+  document.getElementById("timer-total").textContent=compact(total);
+  document.getElementById("industry-hours").textContent=compact(i);
+  document.getElementById("academic-hours").textContent=compact(a);
+  document.getElementById("week-target-label").textContent=compact(week)+" / 10h";
+  document.getElementById("week-target-bar").style.width=Math.min(100,week/WEEK_TARGET*100)+"%";
+  document.getElementById("timer-bar").style.width=Math.min(100,today/(4*3600000)*100)+"%";
+  const st=document.getElementById("timer-status");st.textContent=data.running?"RUNNING":(data.accumulatedMs?"PAUSED":"READY");st.className="timer-status "+(data.running?"running":data.accumulatedMs?"paused":"");
+  document.getElementById("timer-note").textContent=data.running?"Focus session running. Work until you pause or finish.":data.accumulatedMs?"Session paused. Resume or Finish to save it.":"Ready. Start when you begin focused work.";
+  renderHistory();
+ }
+ function startTicker(){clearInterval(interval);interval=setInterval(render,1000)}
+ function start(){
+  if(data.running)return;
+  data.running=true;data.startedAt=Date.now();
+  data.track=document.getElementById("timer-track").value;
+  data.goal=document.getElementById("timer-goal").value;
+  save();startTicker();render();
+ }
+ function pause(){
+  if(!data.running)return;
+  data.accumulatedMs+=Date.now()-data.startedAt;data.running=false;data.startedAt=null;save();clearInterval(interval);render();
+ }
+ function finish(){
+  if(data.running)pause();
+  if(data.accumulatedMs<=0)return;
+  const end=Date.now(),duration=data.accumulatedMs,start=end-duration;
+  data.sessions.push({start,end,duration,track:data.track,goal:data.goal});
+  data.totalMs+=duration;data.accumulatedMs=0;data.running=false;data.startedAt=null;save();render();
+  if(typeof showToast==="function")showToast("Focus session saved: "+compact(duration));
+ }
+ function reset(){if(!confirm("Reset the current unfinished session?"))return;data.running=false;data.startedAt=null;data.accumulatedMs=0;save();clearInterval(interval);render()}
+ function clearHistory(){if(!confirm("Clear completed timer history?"))return;data.sessions=[];data.totalMs=0;save();render()}
+ window.startTaskTimer=function(track){
+  const sel=document.getElementById("timer-track");if(sel)sel.value=track;
+  document.getElementById("time-tracker")?.scrollIntoView({behavior:"smooth",block:"start"});
+  setTimeout(start,450);
+ }
+ document.addEventListener("DOMContentLoaded",()=>{
+  document.getElementById("timer-start")?.addEventListener("click",start);
+  document.getElementById("timer-pause")?.addEventListener("click",pause);
+  document.getElementById("timer-stop")?.addEventListener("click",finish);
+  document.getElementById("timer-reset")?.addEventListener("click",reset);
+  document.getElementById("clear-history")?.addEventListener("click",clearHistory);
+  document.getElementById("timer-track")?.addEventListener("change",e=>{data.track=e.target.value;save();});
+  document.getElementById("timer-goal")?.addEventListener("change",e=>{data.goal=e.target.value;save();});
+  load();
+ });
+})();
+</script>
+
+<script id="unified-sidebar">
+(function(){
+ const KEY="mehedi_sidebar_v2";
+ function init(){
+  const hide=document.getElementById("sidebar-hide-btn"),show=document.getElementById("sidebar-show-btn"),side=document.getElementById("sidebar");
+  function desktop(v){document.body.classList.toggle("sidebar-collapsed",v);localStorage.setItem(KEY,v?"1":"0")}
+  hide?.addEventListener("click",()=>{if(innerWidth>1100)desktop(true);else side?.classList.remove("open")});
+  show?.addEventListener("click",()=>desktop(false));
+  try{if(innerWidth>1100&&localStorage.getItem(KEY)==="1")desktop(true)}catch(e){}
+  document.querySelectorAll(".sidebar .nav-item a").forEach(a=>a.addEventListener("click",()=>{if(innerWidth<=1100)side?.classList.remove("open")}));
+ }
+ if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",init,{once:true});else init();
+})();
+</script>
+
+<script id="next-actions">
+(function(){
+ function nextFor(levels){
+  if(!levels||typeof STATE==="undefined")return null;
+  for(let li=0;li<levels.length;li++){
+   const l=levels[li];
+   for(let si=0;si<l.sections.length;si++){
+    const s=l.sections[si];
+    for(let ti=0;ti<s.tasks.length;ti++){
+     const key=typeof taskKey==="function"?taskKey(l.id,si,ti):("task-"+l.id+"-"+si+"-"+ti);
+     if(!STATE.completedTasks[key])return {title:s.tasks[ti].title,desc:s.tasks[ti].desc||""};
+    }
+   }
+  }
+  return null;
+ }
+ function render(){
+  const i=nextFor(typeof INDUSTRY_TRACK!=="undefined"?INDUSTRY_TRACK:[]);
+  const a=nextFor(typeof LEVELS!=="undefined"?LEVELS:[]);
+  const it=document.getElementById("next-industry-title"),id=document.getElementById("next-industry-desc");
+  const at=document.getElementById("next-academic-title"),ad=document.getElementById("next-academic-desc");
+  if(it)it.textContent=i?i.title:"Industry track completed";
+  if(id)id.textContent=i?i.desc:"Start an advanced project.";
+  if(at)at.textContent=a?a.title:"Academic track completed";
+  if(ad)ad.textContent=a?a.desc:"Move to your next research milestone.";
+ }
+ document.addEventListener("DOMContentLoaded",render);
+})();
+</script>
+
+<script id="advanced-animation-system-js">
+(function(){
+  function createParticles(){
+    const count = window.innerWidth < 600 ? 5 : 10;
+    const frag=document.createDocumentFragment();
+    for(let i=0;i<count;i++){
+      const p=document.createElement("span");
+      p.className="motion-particle";
+      p.style.left=(Math.random()*100)+"vw";
+      p.style.bottom=(-5-Math.random()*15)+"vh";
+      p.style.animationDuration=(9+Math.random()*10)+"s";
+      p.style.animationDelay=(Math.random()*7)+"s";
+      p.style.opacity=(.06+Math.random()*.10).toFixed(2);
+      frag.appendChild(p);
+    }
+    document.body.appendChild(frag);
+  }
+
+  function animateProgressNumbers(){
+    document.querySelectorAll(".stat-val,.parallel-count").forEach(el=>{
+      if(el.dataset.motionReady)return;
+      el.dataset.motionReady="1";
+      el.style.willChange="transform";
+    });
+  }
+
+  function observeNewTasks(){
+    const root=document.querySelector(".parallel-shell");
+    if(!root || !window.MutationObserver)return;
+    const observer=new MutationObserver(()=>{
+      document.querySelectorAll(".parallel-task:not([data-motion-ready])").forEach((row,i)=>{
+        row.dataset.motionReady="1";
+        row.style.animationDelay=Math.min(i*18,180)+"ms";
+      });
+      animateProgressNumbers();
+    });
+    observer.observe(root,{childList:true,subtree:true});
+  }
+
+  function init(){
+    createParticles();
+    animateProgressNumbers();
+    observeNewTasks();
+
+    document.addEventListener("click",e=>{
+      const btn=e.target.closest("button");
+      if(!btn || window.matchMedia("(prefers-reduced-motion: reduce)").matches)return;
+
+      btn.animate(
+        [
+          {transform:"scale(1)"},
+          {transform:"scale(.97)"},
+          {transform:"scale(1)"}
+        ],
+        {duration:160,easing:"ease-out"}
+      );
+    });
+
+    document.addEventListener("change",e=>{
+      if(!e.target.matches(".parallel-task input"))return;
+      if(!e.target.checked)return;
+      const row=e.target.closest(".parallel-task");
+      if(!row)return;
+      row.animate(
+        [
+          {transform:"scale(1)"},
+          {transform:"scale(1.012)"},
+          {transform:"scale(1)"}
+        ],
+        {duration:280,easing:"ease-out"}
+      );
+    });
+  }
+
+  if(document.readyState==="loading"){
+    document.addEventListener("DOMContentLoaded",init,{once:true});
+  }else{
+    init();
+  }
+})();
 </script>
 </body>
-</html>
+</html
+<section class="time-tracker" id="time-tracker">
+  <div class="time-tracker-head">
+    <div><h2>⏱ Focus Time Tracker</h2><p>Start a session when you begin studying. The timer records active learning time and updates your completed hours automatically.</p></div>
+    <span class="timer-status" id="timer-status">READY</span>
+  </div>
+  <div class="timer-grid">
+    <div class="timer-main">
+      <div class="timer-clock" id="timer-clock">00:00:00</div>
+      <div class="timer-label">Current active session</div>
+      <div class="timer-controls">
+        <button class="timer-btn primary" id="timer-start" title="Start the active focus session">▶ Start</button>
+        <button class="timer-btn" id="timer-pause" title="Pause the active focus session">Ⅱ Pause</button>
+        <button class="timer-btn" id="timer-stop" title="Finish and save this session">■ Finish</button>
+        <button class="timer-btn danger" id="timer-reset" title="Reset the current unfinished session">↺ Reset</button>
+      </div>
+      <div class="timer-session">
+        <label for="timer-track" class="timer-label">Track</label>
+        <select id="timer-track">
+          <option value="industry">Industry</option>
+          <option value="academic">Academic</option>
+          <option value="both">Both / General</option>
+        </select>
+        <label for="timer-goal" class="timer-label">Session goal</label>
+        <select id="timer-goal">
+          <option value="custom">Study / Work Session</option>
+          <option value="offday">Deep Work</option>
+          <option value="paper">Paper / Research</option>
+          <option value="project">Project / Portfolio</option>
+        </select>
+      </div>
+      <div class="timer-progress"><div id="timer-bar"></div></div>
+<div class="time-analytics">
+  <div style="display:flex;justify-content:space-between;align-items:center;gap:8px">
+    <strong style="font-size:11px">This Week</strong>
+    <span id="week-target-label" style="font:600 9px var(--font-mono);color:var(--text-3)">0h / 10h</span>
+  </div>
+  <div class="hour-progress"><div id="week-target-bar" style="width:0%"></div></div>
+  <div class="hour-target">
+    <div class="hour-target-card"><div class="v" id="industry-hours">0h 0m</div><div class="l">INDUSTRY</div></div>
+    <div class="hour-target-card"><div class="v" id="academic-hours">0h 0m</div><div class="l">ACADEMIC</div></div>
+  </div>
+  <div style="display:flex;justify-content:space-between;align-items:center;margin-top:12px">
+    <strong style="font-size:11px">Recent Sessions</strong>
+    <button id="clear-history" class="timer-btn" style="min-height:28px;padding:4px 7px;font-size:9px">Clear History</button>
+  </div>
+  <div class="time-history" id="time-history"></div>
+</div>
+
+    </div>
+    <div class="timer-stat"><div class="v" id="timer-today">0h 0m</div><div class="l">TODAY</div></div>
+    <div class="timer-stat"><div class="v" id="timer-week">0h 0m</div><div class="l">THIS WEEK</div></div>
+    <div class="timer-stat"><div class="v" id="timer-total">0h 0m</div><div class="l">TOTAL COMPLETED</div></div>
+  </div>
+  <div class="timer-note" id="timer-note">Timer is inactive. Press Start when you actually begin a focused session.</div>
+</section>
+>
